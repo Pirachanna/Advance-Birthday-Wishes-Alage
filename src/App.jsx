@@ -4,12 +4,13 @@ import './Model4.css'
 const targetTime = Date.parse('2027-02-02T18:30:00Z')
 const backgroundImage = `${import.meta.env.BASE_URL}model-3-background.jpg`
 const messages = [
-  'Every second brings me closer to celebrating you. ♥',
-  'You make ordinary moments feel magical.',
-  "If I could choose again, I'd still choose you.",
-  'Some people make the whole world feel brighter.',
-  'Counting every moment until your special day.',
-  'You deserve all the happiness in this universe.',
+  'Advance Happy Birthday di En Alagu Bhuvaneswari 💖',
+  'Advance Happy Birthday di En Alagu Bhuvanavey 🥰',
+  'Advance Happy Birthday di En Alagu Pondatiyeee 💞',
+  'Advance Happy Birthday Alage 🌹',
+  'Advance Happy Birthday Chellame 💕',
+  'Advance Happy Birthday Thangame 💗',
+  'Advance Happy Birthday Hermy Alagi 😘',
 ]
 
 const petals = [
@@ -78,8 +79,7 @@ function App() {
       </div>
 
       <header className="scene-heading">
-        <p className="scene-eyebrow">A LITTLE SOMETHING SPECIAL</p>
-        <h1>Someone special&apos;s day is getting closer...</h1>
+        <h1>Mine&apos;s special day is getting <span className="heading-ending">closer 💖</span></h1>
       </header>
 
       <section className="countdown-dock" aria-label="Birthday countdown">
