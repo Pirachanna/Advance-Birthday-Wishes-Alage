@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './Model4.css'
 
 const targetTime = Date.parse('2027-02-02T18:30:00Z')
+const backgroundImage = `${import.meta.env.BASE_URL}model-3-background.jpg`
 const messages = [
   'Every second brings me closer to celebrating you. ♥',
   'You make ordinary moments feel magical.',
@@ -62,8 +63,8 @@ function App() {
   return (
     <main className="model-three">
       <div className="image-backdrop" aria-hidden="true">
-        <img className="image-backdrop-fill" src="/model-3-background.jpg" alt="" />
-        <img className="image-backdrop-full" src="/model-3-background.jpg" alt="" />
+        <img className="image-backdrop-fill" src={backgroundImage} alt="" />
+        <img className="image-backdrop-full" src={backgroundImage} alt="" />
       </div>
       <div className="scene-shade" aria-hidden="true" />
       <div className="petal-field" aria-hidden="true">
