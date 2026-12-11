@@ -1,0 +1,59 @@
+@import './Model3.css';
+
+.image-backdrop-fill {
+  display: none;
+}
+
+.image-backdrop-full {
+  object-fit: cover;
+  object-position: center 47%;
+  filter: brightness(0.82) saturate(0.96);
+}
+
+.scene-shade {
+  background:
+    linear-gradient(180deg, rgba(10, 5, 15, 0.44) 0%, transparent 20%, transparent 56%, rgba(12, 5, 13, 0.18) 68%, rgba(8, 3, 9, 0.78) 100%),
+    radial-gradient(ellipse at center, transparent 38%, rgba(9, 5, 14, 0.28) 100%);
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+  .image-backdrop-full {
+    object-position: center 50%;
+  }
+}
+
+@media (min-aspect-ratio: 5 / 4) {
+  .image-backdrop-full {
+    object-position: center 60%;
+  }
+}
+
+@media (min-width: 1000px) and (min-height: 521px) and (min-aspect-ratio: 5 / 4) {
+  .scene-heading {
+    top: auto;
+    bottom: clamp(24px, 5vh, 52px);
+    left: clamp(24px, 4vw, 64px);
+    width: min(30vw, 400px);
+    align-items: flex-start;
+    text-align: left;
+    transform: none;
+  }
+
+  .scene-heading h1 {
+    font-size: clamp(30px, 3.2vw, 44px);
+  }
+
+  .countdown-dock {
+    top: auto;
+    right: clamp(24px, 4vw, 64px);
+    bottom: clamp(24px, 5vh, 52px);
+    left: auto;
+    width: min(42vw, 560px);
+  }
+}
+
+@media (max-height: 520px) {
+  .image-backdrop-full {
+    object-position: center 48%;
+  }
+}
