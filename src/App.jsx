@@ -26,8 +26,8 @@ const messages = [
   'Love You Di En Alagu Pondatiyeeeeeeeeeee',
 ]
 const initialMessageEmojis = [
-  '💖', '🥰', '💞', '💝', '💗', '💓', '😘', '💕', '💌', '🫶',
-  '😍', '💋', '❤️', '💟', '🩷', '✨', '🌸', '💐', '🌷', '💘',
+  '💖', '🥰', '💞', '💝', '💗', '💓', '😘', '💕', '😍', '💋',
+  '❤️', '💘', '❣️', '💓', '💖', '💞', '💗', '❤️', '💝', '💕',
 ]
 
 function shuffleEmojis(previous, previousLastEmoji) {
@@ -38,7 +38,12 @@ function shuffleEmojis(previous, previousLastEmoji) {
       ;[shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]]
     }
 
-    if (shuffled[0] !== previousLastEmoji && shuffled.every((emoji, index) => emoji !== previous[index])) {
+    const hasNoAdjacentRepeats = shuffled.every((emoji, index) => index === 0 || emoji !== shuffled[index - 1])
+    if (
+      shuffled[0] !== previousLastEmoji
+      && hasNoAdjacentRepeats
+      && shuffled.every((emoji, index) => emoji !== previous[index])
+    ) {
       return shuffled
     }
   }
