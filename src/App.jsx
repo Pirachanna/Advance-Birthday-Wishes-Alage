@@ -4,15 +4,17 @@ import './Model4.css'
 const targetTime = Date.parse('2027-02-02T18:30:00Z')
 const backgroundImage = `${import.meta.env.BASE_URL}p-model-2-background-hd-v2.jpg`
 const messages = [
+  'Advance Happy Birthday Hermy Alagi',
   'Advance Happy Birthday Di En Alagu Bhuvaneswari',
   'Advance Happy Birthday Di En Alagu Bhuvanavey',
+  'Advance Happy Birthday Prachu Bhuvana',
+  'Advance Happy Birthday Prachu Bhuvaneswari',
+  'Advance Happy Birthday Pirachanna Bhuvaneswari',
+  'Advance Happy Birthday Pirachanna Bhuvana',
   'Advance Happy Birthday Di En Alagu Pondatiyeee',
   'Advance Happy Birthday Alage',
   'Advance Happy Birthday Chellame',
   'Advance Happy Birthday Thangame',
-  'Advance Happy Birthday Hermy Alagi',
-  'Advance Happy Birthday Prachu Bhuvana',
-  'Advance Happy Birthday Pirachanna Bhuvaneswari',
   'Advance Happy Birthday En Alagi',
   'Advance Happy Birthday Ennavaley',
   'Advance Happy Birthday En Alagu Chellame',
@@ -27,7 +29,7 @@ const messages = [
 ]
 const initialMessageEmojis = [
   '💖', '🥰', '💞', '💝', '💗', '💓', '😘', '💕', '😍', '💋',
-  '❤️', '💘', '❣️', '💓', '💖', '💞', '💗', '❤️', '💝', '💕',
+  '❤️', '💘', '❣️', '💓', '💖', '💞', '💗', '❤️', '💝', '💕', '💖', '💗',
 ]
 
 function shuffleEmojis(previous, previousLastEmoji) {
@@ -66,12 +68,27 @@ function Heart({ className, style }) {
   )
 }
 
+function HeartbeatAccent({ side }) {
+  const waveform = 'M0 24H27L35 24L42 18L48 31L55 8L62 30L69 24H71C68 19 71 13 76 13C78 13 80 15 80 17C80 15 82 13 84 13C89 13 92 19 89 24C87 28 82 32 80 34C78 32 73 28 71 24M89 24H96L103 24L110 18L116 31L123 8L130 30L137 24H160'
+
+  return (
+    <span className={`scene-heartbeat scene-heartbeat-${side}`} aria-hidden="true">
+      <svg className="scene-heartbeat-line" viewBox="0 0 160 48" preserveAspectRatio="none">
+        <path className="scene-heartbeat-wave" d={waveform} pathLength="100" />
+        <path className="scene-heartbeat-trace" d={waveform} pathLength="100" />
+      </svg>
+    </span>
+  )
+}
+
 function App() {
   const [remaining, setRemaining] = useState(() => Math.max(0, targetTime - Date.now()))
   const [messageIndex, setMessageIndex] = useState(0)
   const [messageEmojis, setMessageEmojis] = useState(initialMessageEmojis)
   const [messageVisible, setMessageVisible] = useState(true)
   const messageIndexRef = useRef(0)
+  const messageRowRef = useRef(null)
+  const messageTextRef = useRef(null)
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -97,6 +114,50 @@ function App() {
 
     return () => window.clearInterval(rotation)
   }, [])
+
+  useEffect(() => {
+    const row = messageRowRef.current
+    const message = messageTextRef.current
+    if (!row || !message || typeof ResizeObserver === 'undefined') return undefined
+
+    const alignHeartbeats = () => {
+      const range = document.createRange()
+      range.selectNodeContents(message)
+      const fragments = [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0)
+      const lines = new Map()
+
+      fragments.forEach((rect) => {
+        const lineTop = Math.round(rect.top)
+        const line = lines.get(lineTop) ?? { left: rect.left, right: rect.right }
+        line.left = Math.min(line.left, rect.left)
+        line.right = Math.max(line.right, rect.right)
+        lines.set(lineTop, line)
+      })
+
+      if (lines.size < 2) {
+        row.classList.remove('has-multiline-wish')
+        row.style.setProperty('--wish-line-inset', '0px')
+        return
+      }
+
+      const widestLine = Math.max(...[...lines.values()].map((line) => line.right - line.left))
+      const unusedSideSpace = Math.max(0, (message.getBoundingClientRect().width - widestLine) / 2)
+      row.style.setProperty('--wish-line-inset', `${unusedSideSpace}px`)
+      row.classList.add('has-multiline-wish')
+    }
+
+    let frame = window.requestAnimationFrame(alignHeartbeats)
+    const observer = new ResizeObserver(() => {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(alignHeartbeats)
+    })
+    observer.observe(row)
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [messageIndex])
 
   const totalSeconds = Math.floor(remaining / 1000)
   const units = [
@@ -128,9 +189,21 @@ function App() {
       </header>
 
       <section className="countdown-dock" aria-label="Birthday countdown">
-        <p className={messageVisible ? 'scene-message is-visible' : 'scene-message'} aria-live="polite">
-          “{messages[messageIndex]} <span className="scene-message-emoji" aria-hidden="true">{messageEmojis[messageIndex]}</span>”
-        </p>
+        <div
+          ref={messageRowRef}
+          className="scene-message-row"
+          style={{ '--wish-hue': `${330 + ((messageIndex * 11) % 50)}deg` }}
+        >
+          <HeartbeatAccent side="left" />
+          <p
+            ref={messageTextRef}
+            className={messageVisible ? 'scene-message is-visible' : 'scene-message'}
+            aria-live="polite"
+          >
+            “{messages[messageIndex]} <span className="scene-message-emoji" aria-hidden="true">{messageEmojis[messageIndex]}</span>”
+          </p>
+          <HeartbeatAccent side="right" />
+        </div>
         <div className="scene-timer-grid" aria-label="Time remaining">
           {units.map(([label, value]) => (
             <article className="scene-timer-unit" key={label} aria-label={`${value} ${label.toLowerCase()}`}>
