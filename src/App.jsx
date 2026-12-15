@@ -186,7 +186,7 @@ function App() {
     return (
       <GiftBox
         title={giftTitleVisible ? 'Oiii En Alagu Pondatiyeee... 💖' : ' '}
-        invitationText="Something special is waiting for you 💖"
+        invitationText="I Love You Di En Alagu Bhuvaneswariii eh... 💖"
         buttonLabel="Open the gift"
         sealMonogram="PB"
         sealLabel="I Love You Alage... 💖"
