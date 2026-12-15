@@ -85,6 +85,7 @@ function HeartbeatAccent({ side }) {
 
 function App() {
   const [giftOpened, setGiftOpened] = useState(false)
+  const [giftTitleVisible, setGiftTitleVisible] = useState(true)
   const hasCompletedGiftRef = useRef(false)
   const [remaining, setRemaining] = useState(() => Math.max(0, targetTime - Date.now()))
   const [messageIndex, setMessageIndex] = useState(0)
@@ -98,6 +99,10 @@ function App() {
     if (hasCompletedGiftRef.current) return
     hasCompletedGiftRef.current = true
     setGiftOpened(true)
+  }
+
+  const handleGiftStageChange = (stage) => {
+    if (stage !== 'closed') setGiftTitleVisible(false)
   }
 
   useEffect(() => {
@@ -180,7 +185,7 @@ function App() {
   if (!giftOpened) {
     return (
       <GiftBox
-        title="Oiii En Alagu Pondatiyeee... 💖"
+        title={giftTitleVisible ? 'Oiii En Alagu Pondatiyeee... 💖' : ' '}
         invitationText="Something special is waiting for you 💖"
         buttonLabel="Open the gift"
         sealMonogram="PB"
@@ -189,6 +194,7 @@ function App() {
         untyingText=""
         openingText=""
         enableSound={false}
+        onStageChange={handleGiftStageChange}
         onOpenComplete={handleGiftOpenComplete}
       />
     )
