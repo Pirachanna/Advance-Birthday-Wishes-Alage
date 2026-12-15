@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './Model4.css'
+import './GiftExperience.css'
+import GiftBox from './components/GiftBox/'
 
 const targetTime = Date.parse('2027-02-02T18:30:00Z')
 const backgroundImage = `${import.meta.env.BASE_URL}p-model-2-background-hd-v2.jpg`
@@ -82,6 +84,8 @@ function HeartbeatAccent({ side }) {
 }
 
 function App() {
+  const [giftOpened, setGiftOpened] = useState(false)
+  const hasCompletedGiftRef = useRef(false)
   const [remaining, setRemaining] = useState(() => Math.max(0, targetTime - Date.now()))
   const [messageIndex, setMessageIndex] = useState(0)
   const [messageEmojis, setMessageEmojis] = useState(initialMessageEmojis)
@@ -89,6 +93,12 @@ function App() {
   const messageIndexRef = useRef(0)
   const messageRowRef = useRef(null)
   const messageTextRef = useRef(null)
+
+  const handleGiftOpenComplete = () => {
+    if (hasCompletedGiftRef.current) return
+    hasCompletedGiftRef.current = true
+    setGiftOpened(true)
+  }
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -167,8 +177,25 @@ function App() {
     ['SECONDS', totalSeconds % 60],
   ]
 
+  if (!giftOpened) {
+    return (
+      <GiftBox
+        title="Oiii En Alagu Pondatiyeee... 💖"
+        invitationText="Something special is waiting for you 💖"
+        buttonLabel="Open the gift"
+        sealMonogram="PB"
+        sealLabel="I Love You Alage... 💖"
+        hintText=""
+        untyingText=""
+        openingText=""
+        enableSound={false}
+        onOpenComplete={handleGiftOpenComplete}
+      />
+    )
+  }
+
   return (
-    <main className="model-three">
+    <main className="model-three birthday-experience-reveal">
       <div className="image-backdrop" aria-hidden="true">
         <img className="image-backdrop-fill" src={backgroundImage} alt="" />
         <img className="image-backdrop-full" src={backgroundImage} alt="" />

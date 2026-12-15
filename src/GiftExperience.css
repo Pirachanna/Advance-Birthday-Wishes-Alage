@@ -1,0 +1,38 @@
+.ms-gift-root .ms-gift-title {
+  margin-top: 0.625rem;
+  font-family: var(--ms-font-display);
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  color: #f7e4bc;
+}
+
+.ms-gift-root .ms-gift-footer {
+  min-height: 0;
+}
+
+.ms-gift-root .ms-gift-action-wrap {
+  display: none;
+}
+
+.birthday-experience-reveal {
+  animation: birthday-experience-reveal 700ms ease both;
+}
+
+@keyframes birthday-experience-reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-experience-reveal {
+    animation-duration: 1ms;
+  }
+}
