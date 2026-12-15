@@ -34,18 +34,8 @@
 }
 
 .birthday-experience-reveal .petal {
-  color: #ff789e;
-  filter: drop-shadow(0 0 8px rgba(255, 120, 158, 0.72));
-}
-
-.birthday-experience-reveal .petal:nth-child(3n + 2) {
-  color: #ffe0e8;
-  filter: drop-shadow(0 0 8px rgba(255, 224, 232, 0.62));
-}
-
-.birthday-experience-reveal .petal:nth-child(3n) {
-  color: #ffd080;
-  filter: drop-shadow(0 0 8px rgba(255, 208, 128, 0.64));
+  color: #9f3d58;
+  filter: drop-shadow(0 0 7px rgba(159, 61, 88, 0.56));
 }
 
 .birthday-experience-reveal .scene-heading h1 {
