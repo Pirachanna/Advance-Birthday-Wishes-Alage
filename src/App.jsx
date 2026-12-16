@@ -23,7 +23,7 @@ const messages = [
   'Advance Happy Birthday En Alagu Thangame',
   'Advance Happy Birthday Papaaaaaa',
   'Advance Happy Birthday Kutty Pisku',
-  'Ummmmmmmmmmmaaaaa Papaaaaaaaa',
+  'Ummmmaaaa Papaaaa',
   'Oiii Angaium Ummmmmaa Papaaaaaaaaaa',
   'Ma Love You',
   'Love You Alage',
@@ -98,6 +98,7 @@ function App() {
   const handleGiftOpenComplete = () => {
     if (hasCompletedGiftRef.current) return
     hasCompletedGiftRef.current = true
+    setMessageVisible(true)
     setGiftOpened(true)
   }
 
@@ -114,9 +115,11 @@ function App() {
   }, [])
 
   useEffect(() => {
+    if (!giftOpened) return undefined
+
     const rotation = window.setInterval(() => {
       setMessageVisible(false)
-      window.setTimeout(() => {
+      const reveal = window.setTimeout(() => {
         const nextIndex = (messageIndexRef.current + 1) % messages.length
         if (nextIndex === 0) {
           setMessageEmojis((current) => shuffleEmojis(current, current[current.length - 1]))
@@ -125,10 +128,15 @@ function App() {
         setMessageIndex(nextIndex)
         setMessageVisible(true)
       }, 800)
+      timeouts.push(reveal)
     }, 4500)
 
-    return () => window.clearInterval(rotation)
-  }, [])
+    const timeouts = []
+    return () => {
+      window.clearInterval(rotation)
+      timeouts.forEach(window.clearTimeout)
+    }
+  }, [giftOpened])
 
   useEffect(() => {
     const row = messageRowRef.current

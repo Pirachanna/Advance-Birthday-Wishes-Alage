@@ -113,7 +113,7 @@
 }
 
 .birthday-experience-reveal {
-  animation: birthday-experience-reveal 700ms ease both;
+  animation: birthday-experience-reveal 180ms ease both;
 }
 
 @keyframes birthday-experience-reveal {
