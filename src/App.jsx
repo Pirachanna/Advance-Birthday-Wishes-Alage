@@ -17,12 +17,20 @@ const messages = [
   'Advance Happy Birthday Alage',
   'Advance Happy Birthday Chellame',
   'Advance Happy Birthday Thangame',
-  'Advance Happy Birthday En Alagi',
-  'Advance Happy Birthday Ennavaley',
-  'Advance Happy Birthday En Alagu Chellame',
-  'Advance Happy Birthday En Alagu Thangame',
+  'Advance Happy Birthday Di En Alagi',
+  'Advance Happy Birthday Di En Hermy Alagi',
+  'Advance Happy Birthday Di Ennavaley',
+  'Advance Happy Birthday Di En Alagu Chellame',
+  'Advance Happy Birthday Di En Alagu Thangame',
+  'Advance Happy Birthday Di En Alagu Papaaa',
   'Advance Happy Birthday Papaaaaaa',
   'Advance Happy Birthday Kutty Pisku',
+  'Advance Happy Birthday Di En Alagu Kutty Chellame',
+  'Advance Happy Birthday Di En Alagu Kutty Thangame',
+  'Advance Happy Birthday Di En Uyirey',
+  'Advance Happy Birthday Di En Uyirilum Melanavaley',
+  'Advance Happy Birthday Di En Alagu Dhevathaiyeee',
+  'Advance Happy Birthday Di En Alagiyeee',
   'Ummmmaaaa Papaaaa',
   'Oiii Angaium Ummmmmaa Papaaaaaaaaaa',
   'Ma Love You',
@@ -30,10 +38,10 @@ const messages = [
   'Love You Di En Alagu Pondatiyeeeeeeeeeee',
 ]
 const initialMessageEmojis = [
-  '💖', '🥰', '💞', '💝', '💗', '💓', '😘', '💕', '😍', '💋',
-  '❤️', '💘', '❣️', '💓', '💖', '💞', '💗', '❤️', '💝', '💕', '💖', '💗',
+  '💖', '🥰', '💞', '💝', '💗', '💓', '😘', '💕', '😍', '💋', '❤️', '💘',
+  '💌', '💟', '💓', '💖', '💝', '💞', '💗', '💋', '💘', '💐', '💓', '😘',
+  '💞', '❤️', '💝', '💕', '💖', '💗',
 ]
-
 function shuffleEmojis(previous, previousLastEmoji) {
   for (let attempt = 0; attempt < 100; attempt += 1) {
     const shuffled = [...previous]
@@ -193,9 +201,9 @@ function App() {
   if (!giftOpened) {
     return (
       <GiftBox
-        title={giftTitleVisible ? 'Oiii En Alagu Pondatiyeee... 💖' : ' '}
-        invitationText="I Love You Di En Alagu Bhuvaneswariii eh... 💖"
-        buttonLabel="Open the gift"
+        title={giftTitleVisible ? 'Oii En Alagiye... 🥰' : ' '}
+        invitationText="I Love You Di En Alagu Dhevatha Chella Thanga Peralagi Pondatiyeee... 💋"
+        buttonLabel="Open Panri Ennavaley... 😍"
         sealMonogram="PB"
         sealLabel="I Love You Alage... 💖"
         hintText=""

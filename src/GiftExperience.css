@@ -109,7 +109,8 @@
 }
 
 .ms-gift-root .ms-gift-action-wrap {
-  display: none;
+  display: flex;
+  justify-content: center;
 }
 
 .birthday-experience-reveal {

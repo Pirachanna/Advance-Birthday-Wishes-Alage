@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import AtmosphereLayer from './AtmosphereLayer.jsx';
 import { playBoxRevealChime, playRibbonChime } from './giftChime.js';
 import './GiftBox.css';
@@ -18,35 +18,14 @@ const RISING_SPARKLES = [
   { x: '132px', y: '-130px', size: 3.5, delay: '0.28s', color: '#F2A6C0' },
 ];
 
-function SparklesIcon({ className }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-      <path d="M20 3v4" />
-      <path d="M22 5h-4" />
-      <path d="M4 17v2" />
-      <path d="M5 18H3" />
-    </svg>
-  );
-}
-
 /**
  * Standalone, reusable 3D Midnight Surprise Gift Box component.
  *
  * Stages:
- * 1. 'closed'   — Closed velvet box with champagne satin bow and invitation CTA.
- * 2. 'untying'  — Ribbon & 3D bow smoothly loosen and drift away (0ms–1250ms).
- * 3. 'opening'  — Hinged velvet lid lifts and rotates backwards with interior rose-gold glow & sparkles (1250ms–3050ms).
- * 4. 'opened'   — Animation completes and triggers `onOpenComplete()`.
+ * 1. 'closed'   â€” Closed velvet box with champagne satin bow and invitation CTA.
+ * 2. 'untying'  â€” Ribbon & 3D bow smoothly loosen and drift away (0msâ€“1250ms).
+ * 3. 'opening'  â€” Hinged velvet lid lifts and rotates backwards with interior rose-gold glow & sparkles (1250msâ€“3050ms).
+ * 4. 'opened'   â€” Animation completes and triggers `onOpenComplete()`.
  *
  * @param {object} [props]
  * @param {string} [props.title]
@@ -260,6 +239,7 @@ export default function GiftBox({
                     {/* Box Base Faces (Midnight Sapphire Velvet) */}
                     <div className="ms-box-face ms-box-velvet-sapphire ms-box-face--front">
                       <div className="ms-box-inner-rim" />
+                      {/* Box Base Vertical Satin Bands (inside front, back, left, and right faces) */}
                       <div
                         className={`ms-ribbon-band-v ms-satin-gold-vertical ${
                           isUntied ? 'ms-ribbon-band-v--loose' : ''
@@ -305,6 +285,7 @@ export default function GiftBox({
                             : 'ms-lid-hinge--closed'
                       }`}
                     >
+                      {/* Lid Side Vertical Satin Bands (inside lid front, back, left, and right faces) */}
                       <div className="ms-lid-face ms-lid-velvet-burgundy ms-lid-face--front">
                         <div
                           className={`ms-ribbon-band-lid-v ms-satin-gold-vertical ${
@@ -337,6 +318,7 @@ export default function GiftBox({
                         />
                       </div>
 
+                      {/* Lid Top Crossed Satin Bands (inside .ms-lid-face--top) */}
                       <div className="ms-lid-face ms-lid-velvet-burgundy ms-lid-face--top">
                         <div
                           className={`ms-ribbon-band-lid-v ms-satin-gold-vertical ${
@@ -354,28 +336,604 @@ export default function GiftBox({
 
                       {/* Sculpted 3D Champagne Gold Satin Bow */}
                       <div className={`ms-bow-stage ${isUntied ? 'ms-bow-untied' : ''}`}>
-                        <div className="ms-bow-loop ms-bow-loop--left-outer" />
-                        <div className="ms-bow-loop ms-bow-loop--right-outer" />
-                        <div className="ms-bow-loop ms-bow-loop--left-inner" />
-                        <div className="ms-bow-loop ms-bow-loop--right-inner" />
-                        <div className="ms-bow-tail ms-bow-tail--left" />
-                        <div className="ms-bow-tail ms-bow-tail--right" />
-                        <div className="ms-bow-knot" />
+                        {/* Left Continuous Satin Loop (Folding Back Into Centre Knot) */}
+                        <div className="ms-bow-loop ms-bow-loop--left">
+                          <svg
+                            viewBox="0 0 134 84"
+                            className="ms-bow-svg"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <pattern
+                                id="ms-weave-l"
+                                width="3"
+                                height="3"
+                                patternUnits="userSpaceOnUse"
+                              >
+                                <path
+                                  d="M0 1.5 H3 M1.5 0 V3"
+                                  stroke="#FFF8E8"
+                                  strokeWidth="0.35"
+                                  strokeOpacity="0.14"
+                                />
+                              </pattern>
+                              {/* Shaded interior hollow of the folded ribbon loop */}
+                              <linearGradient id="ms-loop-l-inner" x1="0%" y1="10%" x2="100%" y2="90%">
+                                <stop offset="0%" stopColor="#6E4E20" />
+                                <stop offset="42%" stopColor="#422B0D" />
+                                <stop offset="100%" stopColor="#241504" />
+                              </linearGradient>
+                              {/* Upper back ribbon wall curving out from the knot */}
+                              <linearGradient id="ms-loop-l-back" x1="8%" y1="0%" x2="92%" y2="100%">
+                                <stop offset="0%" stopColor="#FAF0D4" />
+                                <stop offset="32%" stopColor="#E1BF81" />
+                                <stop offset="72%" stopColor="#AE823F" />
+                                <stop offset="100%" stopColor="#654619" />
+                              </linearGradient>
+                              {/* Front folded return edge returning to the knot */}
+                              <linearGradient id="ms-loop-l-front" x1="15%" y1="0%" x2="88%" y2="100%">
+                                <stop offset="0%" stopColor="#FFF7E3" />
+                                <stop offset="28%" stopColor="#EBCFA0" />
+                                <stop offset="68%" stopColor="#BC914B" />
+                                <stop offset="100%" stopColor="#6E4D1E" />
+                              </linearGradient>
+                              {/* Soft satin sheen across the rounded loop curve */}
+                              <linearGradient id="ms-loop-l-sheen" x1="0%" y1="0%" x2="100%" y2="65%">
+                                <stop offset="0%" stopColor="#FFFDF6" stopOpacity="0.82" />
+                                <stop offset="48%" stopColor="#ECCF99" stopOpacity="0.28" />
+                                <stop offset="100%" stopColor="#583C15" stopOpacity="0.72" />
+                              </linearGradient>
+                            </defs>
+
+                            {/* Back half of the continuous ribbon arching up & outward */}
+                            <path
+                              d="M128 48 C102 18, 60 4, 27 12 C9 17, 3 34, 11 50 C20 66, 62 72, 126 57 Z"
+                              fill="url(#ms-loop-l-back)"
+                              stroke="rgba(255, 246, 224, 0.34)"
+                              strokeWidth="0.85"
+                            />
+
+                            {/* Hollow interior pocket where the ribbon turns back inside itself */}
+                            <path
+                              d="M122 52 C92 64, 42 66, 20 50 C10 42, 12 24, 30 20 C54 15, 92 31, 124 47 Z"
+                              fill="url(#ms-loop-l-inner)"
+                            />
+                            <path
+                              d="M118 50 C88 57, 48 56, 28 45 C20 40, 22 30, 34 27 C54 23, 86 35, 119 48 Z"
+                              fill="#1E1103"
+                              opacity="0.74"
+                            />
+
+                            {/* Front ribbon fold curving back into the central knot */}
+                            <path
+                              d="M129 45 C106 16, 60 3, 27 11 C7 17, 2 37, 13 55 C26 73, 72 74, 127 59 C114 55, 86 52, 60 52 C35 52, 23 44, 26 34 C30 23, 64 25, 129 50 Z"
+                              fill="url(#ms-loop-l-front)"
+                              stroke="rgba(255, 247, 226, 0.38)"
+                              strokeWidth="0.9"
+                            />
+                            <path
+                              d="M129 45 C106 16, 60 3, 27 11 C7 17, 2 37, 13 55 C26 73, 72 74, 127 59 C114 55, 86 52, 60 52 C35 52, 23 44, 26 34 C30 23, 64 25, 129 50 Z"
+                              fill="url(#ms-weave-l)"
+                            />
+
+                            {/* Soft satin crest highlight along the arched fold */}
+                            <path
+                              d="M122 43 C97 19, 57 9, 29 15 C17 18, 12 29, 17 39 C27 25, 62 19, 122 46 Z"
+                              fill="url(#ms-loop-l-sheen)"
+                            />
+
+                            {/* Lower folded lip highlight returning to knot */}
+                            <path
+                              d="M25 61 C54 70, 92 67, 124 57"
+                              stroke="#FFF4DA"
+                              strokeWidth="1.1"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.45"
+                            />
+
+                            {/* Natural fabric tension pleats compressed as loop enters the knot */}
+                            <path
+                              d="M128 47 Q108 42 90 41 M128 52 Q106 53 86 55 M126 57 Q107 61 92 63"
+                              stroke="#4E3310"
+                              strokeWidth="1.25"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.68"
+                            />
+                            <path
+                              d="M127 49.5 Q109 47 93 47"
+                              stroke="#FFF7E2"
+                              strokeWidth="0.9"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.52"
+                            />
+                          </svg>
+                        </div>
+
+                        {/* Right Continuous Satin Loop (Slight Hand-Tied Asymmetry) */}
+                        <div className="ms-bow-loop ms-bow-loop--right">
+                          <svg
+                            viewBox="0 0 136 86"
+                            className="ms-bow-svg"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <pattern
+                                id="ms-weave-r"
+                                width="3"
+                                height="3"
+                                patternUnits="userSpaceOnUse"
+                              >
+                                <path
+                                  d="M0 1.5 H3 M1.5 0 V3"
+                                  stroke="#FFF8E8"
+                                  strokeWidth="0.35"
+                                  strokeOpacity="0.14"
+                                />
+                              </pattern>
+                              <linearGradient id="ms-loop-r-inner" x1="0%" y1="10%" x2="100%" y2="90%">
+                                <stop offset="0%" stopColor="#241504" />
+                                <stop offset="56%" stopColor="#4A3010" />
+                                <stop offset="100%" stopColor="#775422" />
+                              </linearGradient>
+                              <linearGradient id="ms-loop-r-back" x1="12%" y1="0%" x2="88%" y2="100%">
+                                <stop offset="0%" stopColor="#FAF0D4" />
+                                <stop offset="34%" stopColor="#DFBC7D" />
+                                <stop offset="74%" stopColor="#A87D3A" />
+                                <stop offset="100%" stopColor="#614217" />
+                              </linearGradient>
+                              <linearGradient id="ms-loop-r-front" x1="14%" y1="0%" x2="86%" y2="100%">
+                                <stop offset="0%" stopColor="#FFF7E3" />
+                                <stop offset="30%" stopColor="#E6C58B" />
+                                <stop offset="70%" stopColor="#B48842" />
+                                <stop offset="100%" stopColor="#67481B" />
+                              </linearGradient>
+                              <linearGradient id="ms-loop-r-sheen" x1="15%" y1="0%" x2="95%" y2="75%">
+                                <stop offset="0%" stopColor="#FFFDF6" stopOpacity="0.78" />
+                                <stop offset="50%" stopColor="#E4C184" stopOpacity="0.24" />
+                                <stop offset="100%" stopColor="#543813" stopOpacity="0.75" />
+                              </linearGradient>
+                            </defs>
+
+                            {/* Back ribbon wall */}
+                            <path
+                              d="M8 49 C34 19, 77 5, 110 13 C128 18, 134 36, 125 52 C116 68, 74 74, 10 58 Z"
+                              fill="url(#ms-loop-r-back)"
+                              stroke="rgba(255, 246, 224, 0.32)"
+                              strokeWidth="0.85"
+                            />
+
+                            {/* Shaded inner loop pocket */}
+                            <path
+                              d="M14 53 C44 66, 94 67, 116 51 C126 43, 124 25, 106 21 C82 16, 44 32, 12 48 Z"
+                              fill="url(#ms-loop-r-inner)"
+                            />
+                            <path
+                              d="M18 51 C48 58, 88 57, 108 46 C116 41, 114 31, 102 28 C82 24, 50 36, 17 49 Z"
+                              fill="#1E1103"
+                              opacity="0.76"
+                            />
+
+                            {/* Front returning satin fold */}
+                            <path
+                              d="M7 46 C30 16, 77 4, 110 12 C130 18, 135 38, 124 56 C111 74, 64 75, 9 60 C22 56, 50 53, 76 53 C101 53, 113 45, 110 35 C106 24, 72 26, 7 51 Z"
+                              fill="url(#ms-loop-r-front)"
+                              stroke="rgba(255, 247, 226, 0.35)"
+                              strokeWidth="0.9"
+                            />
+                            <path
+                              d="M7 46 C30 16, 77 4, 110 12 C130 18, 135 38, 124 56 C111 74, 64 75, 9 60 C22 56, 50 53, 76 53 C101 53, 113 45, 110 35 C106 24, 72 26, 7 51 Z"
+                              fill="url(#ms-weave-r)"
+                            />
+
+                            {/* Soft upper satin highlight */}
+                            <path
+                              d="M14 44 C39 20, 79 10, 107 16 C119 19, 124 30, 119 40 C109 26, 74 20, 14 47 Z"
+                              fill="url(#ms-loop-r-sheen)"
+                            />
+
+                            {/* Lower folded lip highlight */}
+                            <path
+                              d="M12 58 C44 68, 82 71, 111 62"
+                              stroke="#FFF4DA"
+                              strokeWidth="1.05"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.4"
+                            />
+
+                            {/* Tension pleats pinched into the central knot */}
+                            <path
+                              d="M8 48 Q28 43 46 42 M8 53 Q30 54 50 56 M10 58 Q29 62 44 64"
+                              stroke="#4E3310"
+                              strokeWidth="1.25"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.68"
+                            />
+                            <path
+                              d="M9 50.5 Q27 48 43 48"
+                              stroke="#FFF7E2"
+                              strokeWidth="0.9"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.48"
+                            />
+                          </svg>
+                        </div>
+
+                        {/* Draped Left Hanging Ribbon Tail */}
+                        <div className="ms-bow-tail ms-bow-tail--left">
+                          <svg
+                            viewBox="0 0 54 148"
+                            className="ms-bow-svg"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <pattern
+                                id="ms-weave-tl"
+                                width="3"
+                                height="3"
+                                patternUnits="userSpaceOnUse"
+                              >
+                                <path
+                                  d="M0 1.5 H3 M1.5 0 V3"
+                                  stroke="#FFF8E8"
+                                  strokeWidth="0.35"
+                                  strokeOpacity="0.16"
+                                />
+                              </pattern>
+                              <linearGradient id="ms-tl-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stopColor="#7A5724" />
+                                <stop offset="22%" stopColor="#E6C78E" />
+                                <stop offset="48%" stopColor="#FFF5DD" />
+                                <stop offset="76%" stopColor="#C79B54" />
+                                <stop offset="100%" stopColor="#65461A" />
+                              </linearGradient>
+                              <linearGradient id="ms-tl-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stopColor="#FFF8E6" stopOpacity="0.55" />
+                                <stop offset="50%" stopColor="#E2BE7F" stopOpacity="0.12" />
+                                <stop offset="100%" stopColor="#4F340F" stopOpacity="0.45" />
+                              </linearGradient>
+                              <linearGradient id="ms-tl-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stopColor="#1D1003" stopOpacity="0.92" />
+                                <stop offset="18%" stopColor="#4A3211" stopOpacity="0.32" />
+                                <stop offset="100%" stopColor="#4A3211" stopOpacity="0" />
+                              </linearGradient>
+                            </defs>
+                            {/* Main curved satin ribbon tail with deep swallowtail V-notch */}
+                            <path
+                              d="M19 2 C15 34, 7 74, 4 138 L24 112 L44 144 C46 84, 45 38, 37 2 Z"
+                              fill="url(#ms-tl-grad)"
+                              stroke="rgba(255, 247, 224, 0.36)"
+                              strokeWidth="0.85"
+                            />
+                            <path
+                              d="M19 2 C15 34, 7 74, 4 138 L24 112 L44 144 C46 84, 45 38, 37 2 Z"
+                              fill="url(#ms-weave-tl)"
+                            />
+                            {/* Gently folded satin bevel along left-center crest */}
+                            <path
+                              d="M23 4 C19 42, 13 82, 12 126 L24 112 L34 128 C35 84, 36 42, 32 4 Z"
+                              fill="url(#ms-tl-fold)"
+                            />
+                            {/* Soft longitudinal silk highlight */}
+                            <path
+                              d="M25 8 C22 44, 18 78, 17 115"
+                              stroke="#FFF9EA"
+                              strokeWidth="2.6"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.42"
+                            />
+                            {/* Fold crease along inner edge */}
+                            <path
+                              d="M33 8 C35 46, 36 86, 36 124"
+                              stroke="#5A3C14"
+                              strokeWidth="1.2"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.38"
+                            />
+                            {/* Gathered pinch folds where tail emerges under the knot */}
+                            <path
+                              d="M22 3 Q23 16 21 28 M32 3 Q30 16 31 27"
+                              stroke="#4E3310"
+                              strokeWidth="1.3"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.65"
+                            />
+                            {/* Knot cast shadow over top neck */}
+                            <path
+                              d="M19 2 C15 34, 7 74, 4 138 L24 112 L44 144 C46 84, 45 38, 37 2 Z"
+                              fill="url(#ms-tl-shadow)"
+                            />
+                          </svg>
+                        </div>
+
+                        {/* Draped Right Hanging Ribbon Tail */}
+                        <div className="ms-bow-tail ms-bow-tail--right">
+                          <svg
+                            viewBox="0 0 54 148"
+                            className="ms-bow-svg"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <pattern
+                                id="ms-weave-tr"
+                                width="3"
+                                height="3"
+                                patternUnits="userSpaceOnUse"
+                              >
+                                <path
+                                  d="M0 1.5 H3 M1.5 0 V3"
+                                  stroke="#FFF8E8"
+                                  strokeWidth="0.35"
+                                  strokeOpacity="0.16"
+                                />
+                              </pattern>
+                              <linearGradient id="ms-tr-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stopColor="#65461A" />
+                                <stop offset="24%" stopColor="#C79B54" />
+                                <stop offset="52%" stopColor="#FFF5DD" />
+                                <stop offset="78%" stopColor="#E4C285" />
+                                <stop offset="100%" stopColor="#7A5724" />
+                              </linearGradient>
+                              <linearGradient id="ms-tr-fold" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stopColor="#FFF8E6" stopOpacity="0.5" />
+                                <stop offset="52%" stopColor="#DFBA79" stopOpacity="0.12" />
+                                <stop offset="100%" stopColor="#4F340F" stopOpacity="0.45" />
+                              </linearGradient>
+                              <linearGradient id="ms-tr-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stopColor="#1D1003" stopOpacity="0.92" />
+                                <stop offset="18%" stopColor="#4A3211" stopOpacity="0.32" />
+                                <stop offset="100%" stopColor="#4A3211" stopOpacity="0" />
+                              </linearGradient>
+                            </defs>
+                            <path
+                              d="M17 2 C9 38, 8 84, 10 144 L30 112 L50 138 C47 74, 39 34, 35 2 Z"
+                              fill="url(#ms-tr-grad)"
+                              stroke="rgba(255, 247, 224, 0.36)"
+                              strokeWidth="0.85"
+                            />
+                            <path
+                              d="M17 2 C9 38, 8 84, 10 144 L30 112 L50 138 C47 74, 39 34, 35 2 Z"
+                              fill="url(#ms-weave-tr)"
+                            />
+                            <path
+                              d="M22 4 C18 42, 19 84, 20 128 L30 112 L42 126 C41 82, 35 42, 31 4 Z"
+                              fill="url(#ms-tr-fold)"
+                            />
+                            <path
+                              d="M29 8 C32 44, 36 78, 37 115"
+                              stroke="#FFF9EA"
+                              strokeWidth="2.6"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.4"
+                            />
+                            <path
+                              d="M21 8 C19 46, 18 86, 18 124"
+                              stroke="#5A3C14"
+                              strokeWidth="1.2"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.38"
+                            />
+                            <path
+                              d="M22 3 Q24 16 23 27 M32 3 Q31 16 33 28"
+                              stroke="#4E3310"
+                              strokeWidth="1.3"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.65"
+                            />
+                            <path
+                              d="M17 2 C9 38, 8 84, 10 144 L30 112 L50 138 C47 74, 39 34, 35 2 Z"
+                              fill="url(#ms-tr-shadow)"
+                            />
+                          </svg>
+                        </div>
+
+                        {/* Central Hand-Tied Satin Ribbon Knot (Crossed Twist & Tightly Cinched Wrap) */}
+                        <div className="ms-bow-knot">
+                          <svg
+                            viewBox="0 0 56 54"
+                            className="ms-bow-svg"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <pattern
+                                id="ms-knot-weave"
+                                width="3"
+                                height="3"
+                                patternUnits="userSpaceOnUse"
+                              >
+                                <path
+                                  d="M0 1.5 H3 M1.5 0 V3"
+                                  stroke="#FFF8E8"
+                                  strokeWidth="0.35"
+                                  strokeOpacity="0.18"
+                                />
+                              </pattern>
+
+                              {/* Back crossed ribbon collar peeking out beneath the tight center wrap */}
+                              <linearGradient id="ms-knot-under" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stopColor="#9C7537" />
+                                <stop offset="38%" stopColor="#D7B16C" />
+                                <stop offset="74%" stopColor="#B88E4A" />
+                                <stop offset="100%" stopColor="#8A642B" />
+                              </linearGradient>
+
+                              {/* Primary folded satin wrap cinching across the knot */}
+                              <linearGradient id="ms-knot-wrap" x1="8%" y1="0%" x2="92%" y2="100%">
+                                <stop offset="0%" stopColor="#B28945" />
+                                <stop offset="22%" stopColor="#E4C486" />
+                                <stop offset="48%" stopColor="#FFF8E6" />
+                                <stop offset="74%" stopColor="#D8B26C" />
+                                <stop offset="100%" stopColor="#9F7838" />
+                              </linearGradient>
+
+                              {/* Overlapping twisted top flap folding diagonally across the knot face */}
+                              <linearGradient id="ms-knot-twist" x1="0%" y1="0%" x2="100%" y2="95%">
+                                <stop offset="0%" stopColor="#C8A05B" />
+                                <stop offset="30%" stopColor="#FAE8C1" />
+                                <stop offset="56%" stopColor="#FFFDF5" />
+                                <stop offset="82%" stopColor="#D8B16B" />
+                                <stop offset="100%" stopColor="#9D7536" />
+                              </linearGradient>
+
+                              {/* Subtle transparent sheen & edge contour (no dark brown fill) */}
+                              <linearGradient id="ms-knot-turn-ao" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stopColor="#9A7234" stopOpacity="0.18" />
+                                <stop offset="24%" stopColor="#FFF8E7" stopOpacity="0" />
+                                <stop offset="50%" stopColor="#FFF8E7" stopOpacity="0.16" />
+                                <stop offset="76%" stopColor="#FFF8E7" stopOpacity="0" />
+                                <stop offset="100%" stopColor="#8F682D" stopOpacity="0.2" />
+                              </linearGradient>
+
+                              <clipPath id="ms-knot-main-clip">
+                                <path d="M16 5 C22 2, 34 2.5, 40 6 C42 12, 39 20, 38.5 27 C39 34, 41 42, 37 48 C31 51, 22 50.5, 17 47.5 C13.5 41, 15.5 33, 16 27 C15.5 20, 14 11, 16 5 Z" />
+                              </clipPath>
+                            </defs>
+
+                            {/* Transparent knot backing (brown shadow fill removed) */}
+                            <ellipse
+                              cx="28"
+                              cy="28"
+                              rx="21"
+                              ry="20"
+                              fill="transparent"
+                            />
+
+                            {/* Left & Right gathered ribbon collar compressed where the loops enter the knot */}
+                            <path
+                              d="M6 19 C11 16, 18 17, 22 21 L22 35 C18 39, 11 39, 6 35 C4 30, 4 24, 6 19 Z"
+                              fill="url(#ms-knot-under)"
+                              stroke="rgba(255, 246, 224, 0.28)"
+                              strokeWidth="0.6"
+                            />
+                            <path
+                              d="M50 19 C45 16, 38 17, 34 21 L34 35 C38 39, 45 39, 50 35 C52 30, 52 24, 50 19 Z"
+                              fill="url(#ms-knot-under)"
+                              stroke="rgba(255, 246, 224, 0.28)"
+                              strokeWidth="0.6"
+                            />
+                            {/* Compression pleats on the gathered side necks */}
+                            <path
+                              d="M7 23 Q13 24 18 23 M7 31 Q13 30 18 31 M49 23 Q43 24 38 23 M49 31 Q43 30 38 31"
+                              stroke="#8C672D"
+                              strokeWidth="1.15"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.52"
+                            />
+
+                            {/* Underlying crossed diagonal ribbon edge peeking at top-left & bottom-right */}
+                            <path
+                              d="M12 8 C17 5, 25 6, 29 11 L20 26 C14 21, 10 14, 12 8 Z"
+                              fill="url(#ms-knot-under)"
+                            />
+                            <path
+                              d="M44 45 C39 48, 31 47, 27 42 L36 27 C42 32, 46 39, 44 45 Z"
+                              fill="url(#ms-knot-under)"
+                            />
+
+                            {/* Primary tightly cinched center wrap (narrow pinched waist, rounded top & bottom) */}
+                            <path
+                              d="M16 5 C22 2, 34 2.5, 40 6 C42 12, 39 20, 38.5 27 C39 34, 41 42, 37 48 C31 51, 22 50.5, 17 47.5 C13.5 41, 15.5 33, 16 27 C15.5 20, 14 11, 16 5 Z"
+                              fill="url(#ms-knot-wrap)"
+                              stroke="rgba(255, 246, 224, 0.38)"
+                              strokeWidth="0.75"
+                            />
+
+                            <g clipPath="url(#ms-knot-main-clip)">
+                              <rect x="12" y="0" width="32" height="54" fill="url(#ms-knot-weave)" />
+                              <rect x="12" y="0" width="32" height="54" fill="url(#ms-knot-turn-ao)" />
+
+                              {/* Diagonal overlapping twist where the ribbon crosses over itself in the knot */}
+                              <path
+                                d="M14 7 C21 3, 35 4, 42 11 C40 19, 36 25, 27 29 C19 32, 14 25, 13 17 Z"
+                                fill="url(#ms-knot-twist)"
+                              />
+                              <path
+                                d="M14 7 C21 3, 35 4, 42 11 C40 19, 36 25, 27 29 C19 32, 14 25, 13 17 Z"
+                                fill="url(#ms-knot-weave)"
+                              />
+
+                              {/* Folded satin crease + highlight edge where the twist overlaps the lower wrap */}
+                              <path
+                                d="M14 21 C21 29, 32 30, 40 19"
+                                stroke="#8E682E"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                fill="none"
+                                opacity="0.52"
+                              />
+                              <path
+                                d="M15 19.2 C22 26.8, 32 27.6, 39.2 17.5"
+                                stroke="#FFF8E6"
+                                strokeWidth="1.25"
+                                strokeLinecap="round"
+                                fill="none"
+                                opacity="0.82"
+                              />
+
+                              {/* Secondary diagonal crossover tuck crease at the lower waist */}
+                              <path
+                                d="M15 36 C23 32, 32 33, 39 39"
+                                stroke="#987133"
+                                strokeWidth="1.2"
+                                strokeLinecap="round"
+                                fill="none"
+                                opacity="0.48"
+                              />
+                              <path
+                                d="M16 37.5 C23.5 34, 31.5 34.8, 38 40.5"
+                                stroke="#FFF6DF"
+                                strokeWidth="0.9"
+                                strokeLinecap="round"
+                                fill="none"
+                                opacity="0.56"
+                              />
+
+                              {/* Tight vertical tension gathers at top crown and bottom tuck */}
+                              <path
+                                d="M24 4 Q25.5 11 24.5 17 M31 4.5 Q29.5 11 30 16 M23 49 Q24.5 42 24 37 M31.5 49 Q30 42 30.5 37"
+                                stroke="#9B7436"
+                                strokeWidth="1.05"
+                                strokeLinecap="round"
+                                fill="none"
+                                opacity="0.45"
+                              />
+
+                              {/* Soft curved silk highlight on upper rounded twist */}
+                              <ellipse
+                                cx="27"
+                                cy="14.5"
+                                rx="8.5"
+                                ry="4.5"
+                                transform="rotate(-10 27 14.5)"
+                                fill="#FFFDF5"
+                                opacity="0.54"
+                              />
+                            </g>
+                          </svg>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-
-              {/* Studio Pedestal Shadow & Rosy Bounce Glow */}
               <div
                 aria-hidden="true"
                 className={`ms-pedestal-shadow ${isLidOpen ? 'ms-pedestal-shadow--lit' : ''}`}
               />
             </div>
           </div>
-
-          {/* Invitation Copy & Clickable Open Interaction */}
           <div className="ms-gift-footer">
             {stage !== 'opened' && (
               <p key={stage} className="ms-gift-caption">
@@ -390,11 +948,8 @@ export default function GiftBox({
                   onClick={handleOpenSurprise}
                   className="ms-open-button"
                 >
-                  <SparklesIcon className="ms-open-button-icon" />
-                  <span>{buttonLabel}</span>
+                  <span className="ms-open-button-text">{buttonLabel || 'Open Your Surprise'}</span>
                 </button>
-              ) : stage !== 'opened' ? (
-                <p className="ms-watch-label">Watch closely...</p>
               ) : null}
             </div>
 
