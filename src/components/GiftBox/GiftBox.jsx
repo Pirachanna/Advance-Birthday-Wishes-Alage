@@ -1,7 +1,9 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import AtmosphereLayer from './AtmosphereLayer.jsx';
 import { playBoxRevealChime, playRibbonChime } from './giftChime.js';
 import './GiftBox.css';
+import GIFT_BACKDROP_SRC from '../../assets/images/midnight_couple_silhouette_1797452742141.jpg';
+import GIFT_BACKDROP_PORTRAIT_SRC from '../../assets/images/midnight_couple_portrait_1797453431153.jpg';
 
 const RISING_SPARKLES = [
   { x: '-115px', y: '-175px', size: 5, delay: '0.05s', color: '#F7E4BC' },
@@ -22,10 +24,10 @@ const RISING_SPARKLES = [
  * Standalone, reusable 3D Midnight Surprise Gift Box component.
  *
  * Stages:
- * 1. 'closed'   â€” Closed velvet box with champagne satin bow and invitation CTA.
- * 2. 'untying'  â€” Ribbon & 3D bow smoothly loosen and drift away (0msâ€“1250ms).
- * 3. 'opening'  â€” Hinged velvet lid lifts and rotates backwards with interior rose-gold glow & sparkles (1250msâ€“3050ms).
- * 4. 'opened'   â€” Animation completes and triggers `onOpenComplete()`.
+ * 1. 'closed'   — Closed velvet box with champagne satin bow and invitation CTA.
+ * 2. 'untying'  — Ribbon & 3D bow smoothly loosen and drift away (0ms–1250ms).
+ * 3. 'opening'  — Hinged velvet lid lifts and rotates backwards with interior rose-gold glow & sparkles (1250ms–3050ms).
+ * 4. 'opened'   — Animation completes and triggers `onOpenComplete()`.
  *
  * @param {object} [props]
  * @param {string} [props.title]
@@ -35,6 +37,7 @@ const RISING_SPARKLES = [
  * @param {string} [props.openingText]
  * @param {string} [props.buttonLabel]
  * @param {string} [props.hintText]
+ * @param {string} [props.watchText]
  * @param {string} [props.sealMonogram]
  * @param {string} [props.sealLabel]
  * @param {boolean} [props.showAtmosphere]
@@ -49,14 +52,15 @@ export default function GiftBox({
   title = 'Midnight Surprise',
   eyebrow = '',
   invitationText = 'Something special is waiting for you...',
-  untyingText = 'Untying the champagne ribbon...',
-  openingText = 'Opening your midnight surprise...',
+  untyingText = '',
+  openingText = '',
   buttonLabel = 'Open Your Surprise',
-  hintText = 'Click the gift box or button to untie the ribbon',
+  hintText = '',
+  watchText = '',
   sealMonogram = 'M',
   sealLabel = 'For You',
   showAtmosphere = true,
-  enableSound = true,
+  enableSound = false,
   fadeOutOnComplete = false,
   resetKey = 0,
   onStageChange,
@@ -150,10 +154,19 @@ export default function GiftBox({
 
   return (
     <div className="ms-gift-root">
+      {stage !== 'opened' && (
+        <picture className="ms-gift-backdrop" aria-hidden="true">
+          <source
+            media="(max-aspect-ratio: 4 / 5)"
+            srcSet={GIFT_BACKDROP_PORTRAIT_SRC}
+          />
+          <img src={GIFT_BACKDROP_SRC} alt="" className="ms-gift-backdrop-img" />
+        </picture>
+      )}
       {showAtmosphere && <AtmosphereLayer illuminated={isLidOpen} />}
 
       {shouldShowChildren ? (
-        <div className="ms-gift-stage">{children}</div>
+        <div className="ms-gift-stage ms-gift-stage--children">{children}</div>
       ) : (
         <div
           className={`ms-gift-stage ${
@@ -161,7 +174,7 @@ export default function GiftBox({
           }`}
         >
           {(eyebrow || title) && (
-            <div className="ms-gift-header">
+            <div className={`ms-gift-header ${!isClosed ? 'ms-gift-header--hidden' : ''}`}>
               {eyebrow && <p className="ms-gift-eyebrow">{eyebrow}</p>}
               {title && <h1 className="ms-gift-title">{title}</h1>}
             </div>
@@ -207,7 +220,31 @@ export default function GiftBox({
               {stage === 'opening' && (
                 <div aria-hidden="true" className="ms-rising-seal-card">
                   <div className="ms-rising-seal-badge">{sealMonogram}</div>
-                  {sealLabel && <span className="ms-rising-seal-label">{sealLabel}</span>}
+                  {sealLabel && (
+                    <span className="ms-rising-seal-label">
+                      {sealLabel.includes('...') ? (
+                        <>
+                          {sealLabel.slice(0, sealLabel.indexOf('...'))}
+                          <span style={{ letterSpacing: 0, fontStyle: 'normal' }}>
+                            {sealLabel.slice(sealLabel.indexOf('...')).replace(/\s+/g, '')}
+                          </span>
+                        </>
+                      ) : (
+                        (() => {
+                          const match = sealLabel.match(/^(.*?)(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)$/u);
+                          if (!match) return sealLabel;
+                          return (
+                            <>
+                              {match[1].trimEnd()}
+                              <span style={{ letterSpacing: 0, fontStyle: 'normal', marginLeft: '0.18em' }}>
+                                {match[2]}
+                              </span>
+                            </>
+                          );
+                        })()
+                      )}
+                    </span>
+                  )}
                 </div>
               )}
 
@@ -239,7 +276,6 @@ export default function GiftBox({
                     {/* Box Base Faces (Midnight Sapphire Velvet) */}
                     <div className="ms-box-face ms-box-velvet-sapphire ms-box-face--front">
                       <div className="ms-box-inner-rim" />
-                      {/* Box Base Vertical Satin Bands (inside front, back, left, and right faces) */}
                       <div
                         className={`ms-ribbon-band-v ms-satin-gold-vertical ${
                           isUntied ? 'ms-ribbon-band-v--loose' : ''
@@ -285,7 +321,6 @@ export default function GiftBox({
                             : 'ms-lid-hinge--closed'
                       }`}
                     >
-                      {/* Lid Side Vertical Satin Bands (inside lid front, back, left, and right faces) */}
                       <div className="ms-lid-face ms-lid-velvet-burgundy ms-lid-face--front">
                         <div
                           className={`ms-ribbon-band-lid-v ms-satin-gold-vertical ${
@@ -318,7 +353,6 @@ export default function GiftBox({
                         />
                       </div>
 
-                      {/* Lid Top Crossed Satin Bands (inside .ms-lid-face--top) */}
                       <div className="ms-lid-face ms-lid-velvet-burgundy ms-lid-face--top">
                         <div
                           className={`ms-ribbon-band-lid-v ms-satin-gold-vertical ${
@@ -334,7 +368,7 @@ export default function GiftBox({
 
                       <div className="ms-lid-face ms-lid-face--underside" />
 
-                      {/* Sculpted 3D Champagne Gold Satin Bow */}
+                      {/* Traditional Hand-Tied Champagne Gold Satin Bow */}
                       <div className={`ms-bow-stage ${isUntied ? 'ms-bow-untied' : ''}`}>
                         {/* Left Continuous Satin Loop (Folding Back Into Centre Knot) */}
                         <div className="ms-bow-loop ms-bow-loop--left">
@@ -928,14 +962,18 @@ export default function GiftBox({
                   </div>
                 </div>
               </div>
+
+              {/* Studio Pedestal Shadow & Rosy Bounce Glow */}
               <div
                 aria-hidden="true"
                 className={`ms-pedestal-shadow ${isLidOpen ? 'ms-pedestal-shadow--lit' : ''}`}
               />
             </div>
           </div>
+
+          {/* Invitation Copy & Clickable Open Interaction */}
           <div className="ms-gift-footer">
-            {stage !== 'opened' && (
+            {stage !== 'opened' && stageCaption && (
               <p key={stage} className="ms-gift-caption">
                 {stageCaption}
               </p>
@@ -948,8 +986,13 @@ export default function GiftBox({
                   onClick={handleOpenSurprise}
                   className="ms-open-button"
                 >
-                  <span className="ms-open-button-text">{buttonLabel || 'Open Your Surprise'}</span>
+                  <span className="ms-open-button-seal" aria-hidden="true">
+                    {sealMonogram}
+                  </span>
+                  <span>{buttonLabel}</span>
                 </button>
+              ) : stage !== 'opened' && watchText ? (
+                <p className="ms-watch-label">{watchText}</p>
               ) : null}
             </div>
 
