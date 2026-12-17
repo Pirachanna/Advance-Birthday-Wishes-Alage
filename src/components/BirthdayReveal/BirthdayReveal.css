@@ -180,9 +180,9 @@
 }
 
 .ms-reveal-dedication {
-  margin: 0.65rem 0 0;
+  margin: 0.95rem 0 0;
   font-family: var(--ms-font-sans);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -198,12 +198,12 @@
 }
 
 .ms-reveal-title {
-  margin: 0.4rem 0 0;
+  margin: 0.7rem 0 0;
   max-width: 44rem;
   font-family: var(--ms-font-display);
-  font-size: clamp(1.32rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.45rem, 2.75vw, 2.28rem);
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1.26;
   letter-spacing: -0.012em;
   color: #cfe0ff;
   text-wrap: balance;
@@ -645,7 +645,7 @@
   .ms-reveal-backdrop-img {
     object-fit: cover;
     object-position: 50% 48%;
-    transform: scale(1.3);
+    transform: translateY(-3rem) scale(1.32);
     transform-origin: 50% 48%;
   }
 }
@@ -653,9 +653,9 @@
 /* Portrait Tablets (e.g. 3:4 iPad): frame upper sky, moon & couple silhouette together above tray */
 @media (min-aspect-ratio: 3 / 5) and (max-aspect-ratio: 4 / 5) {
   .ms-reveal-backdrop-img {
-    object-position: 50% 44%;
-    transform: scale(1.11);
-    transform-origin: 50% 44%;
+    object-position: 50% 45%;
+    transform: translateY(-3rem) scale(1.28);
+    transform-origin: 50% 45%;
   }
 }
 
@@ -689,13 +689,15 @@
   }
 
   .ms-reveal-dedication {
-    margin-top: 0.45rem;
-    font-size: 0.6875rem;
+    margin-top: 0.78rem;
+    font-size: 0.8rem;
     letter-spacing: 0.16em;
   }
 
   .ms-reveal-title {
-    font-size: clamp(1.12rem, 4.4vw, 1.48rem);
+    margin-top: 0.55rem;
+    font-size: clamp(1.22rem, 4.8vw, 1.62rem);
+    line-height: 1.26;
   }
 
   .ms-reveal-tray {
@@ -782,6 +784,22 @@
 
   .ms-reveal-nav-arrow {
     width: 2.2rem;
+  }
+}
+
+@media (max-aspect-ratio: 4 / 5) and (max-height: 700px) {
+  .ms-gift-root:has(.ms-reveal-stage) {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .ms-reveal-tray {
+    gap: 0.35rem;
+    padding: 0.65rem 0.65rem 0.55rem;
+  }
+
+  .ms-reveal-timer-unit {
+    min-height: 3.65rem;
+    padding: 0.34rem 0.3rem;
   }
 }
 
