@@ -640,12 +640,12 @@
    RESPONSIVE RULES ACROSS ALL VIEWPORT DIMENSIONS
    ========================================================= */
 
-/* Portrait Phones & Narrow Screens: Gently enlarge centered silhouette cleanly above timer */
+/* Portrait Phones & Narrow Screens: Make the couple silhouette more prominent */
 @media (max-aspect-ratio: 4 / 5) {
   .ms-reveal-backdrop-img {
     object-fit: cover;
     object-position: 50% 48%;
-    transform: scale(1.13);
+    transform: scale(1.3);
     transform-origin: 50% 48%;
   }
 }
