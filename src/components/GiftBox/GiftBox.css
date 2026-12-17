@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
 /* =========================================================
    ROOT DIMENSIONS & RESPONSIVE SCALE
@@ -26,17 +26,17 @@
   padding: 2.75rem 1.25rem;
   box-sizing: border-box;
   font-family: var(--ms-font-sans);
-  color: #faf5f0;
+  color: #f2f6ff;
   background:
     radial-gradient(
       58% 48% at 50% 42%,
-      rgba(20, 32, 82, 0.45) 0%,
-      rgba(11, 16, 40, 0.25) 45%,
+      rgba(26, 38, 92, 0.48) 0%,
+      rgba(12, 18, 48, 0.28) 45%,
       transparent 78%
     ),
-    radial-gradient(46% 36% at 50% 62%, rgba(78, 18, 46, 0.34) 0%, transparent 72%),
-    radial-gradient(35% 25% at 72% 24%, rgba(242, 166, 192, 0.08) 0%, transparent 70%),
-    linear-gradient(180deg, #04050a 0%, #070914 48%, #0b0610 100%);
+    radial-gradient(46% 36% at 50% 62%, rgba(132, 168, 255, 0.14) 0%, transparent 72%),
+    radial-gradient(35% 25% at 72% 24%, rgba(164, 192, 255, 0.15) 0%, transparent 70%),
+    linear-gradient(180deg, #060a1e 0%, #0c1538 48%, #080d24 100%);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -44,38 +44,6 @@
 .ms-gift-root *::before,
 .ms-gift-root *::after {
   box-sizing: border-box;
-}
-
-.ms-gift-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-  background: #05060b;
-}
-
-.ms-gift-backdrop::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(3, 5, 18, 0.12) 0%, rgba(3, 5, 18, 0.28) 100%),
-    radial-gradient(55% 48% at 50% 48%, transparent 20%, rgba(3, 4, 12, 0.18) 100%);
-}
-
-.ms-gift-backdrop-img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: 50% 42%;
-}
-
-@media (max-aspect-ratio: 4 / 5) {
-  .ms-gift-backdrop-img {
-    object-position: 50% 38%;
-  }
 }
 
 @media (min-width: 640px) {
@@ -92,7 +60,84 @@
 }
 
 /* =========================================================
-   ATMOSPHERE LAYER: FLOATING ROSE PETALS & SPARKLES
+   OUTER GIFT BOX BACKDROP (MOONLIT HILLTOP & MISTY VALLEY)
+   ========================================================= */
+.ms-gift-backdrop {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.ms-gift-backdrop-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ms-gift-backdrop-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 48%;
+  opacity: 0.96;
+  filter: saturate(1.06) contrast(1.03) brightness(0.95);
+  transition: filter 1s ease, opacity 1s ease, transform 1.2s ease;
+}
+
+.ms-gift-backdrop--lit .ms-gift-backdrop-img {
+  opacity: 1;
+  filter: saturate(1.12) contrast(1.05) brightness(1.02);
+}
+
+.ms-gift-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 10, 28, 0.42) 0%,
+      rgba(6, 10, 28, 0.14) 17%,
+      rgba(8, 13, 36, 0.02) 36%,
+      rgba(8, 13, 36, 0.1) 62%,
+      rgba(6, 10, 28, 0.46) 84%,
+      rgba(6, 10, 28, 0.72) 100%
+    ),
+    radial-gradient(ellipse at center, transparent 54%, rgba(6, 10, 28, 0.34) 100%);
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 45%;
+  }
+}
+
+@media (min-aspect-ratio: 3 / 5) and (max-aspect-ratio: 4 / 5) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 36%;
+  }
+}
+
+@media (min-aspect-ratio: 4 / 5) and (max-aspect-ratio: 6 / 5) {
+  .ms-gift-backdrop-img {
+    object-position: 70% 48%;
+  }
+}
+
+@media (min-aspect-ratio: 2 / 1) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 48%;
+  }
+}
+
+/* =========================================================
+   ATMOSPHERE LAYER: FLOATING SPARKLES & BLOOM
    ========================================================= */
 .ms-atmosphere {
   pointer-events: none;
@@ -109,9 +154,9 @@
   transition: opacity 1s ease;
   background: radial-gradient(
     56% 46% at 50% 48%,
-    rgba(242, 166, 192, 0.14) 0%,
-    rgba(229, 198, 141, 0.08) 38%,
-    rgba(59, 13, 35, 0.18) 68%,
+    rgba(186, 210, 255, 0.2) 0%,
+    rgba(128, 162, 248, 0.14) 38%,
+    rgba(30, 36, 94, 0.26) 68%,
     transparent 100%
   );
 }
@@ -211,30 +256,34 @@
   font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #f2a6c0;
+  color: #c7d9ff;
 }
 
 .ms-gift-title {
   margin: 0;
   font-family: var(--ms-font-display);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1.28;
   letter-spacing: 0.01em;
-  color: #f7e4bc;
+  color: #f8faff;
   text-wrap: balance;
+  text-shadow:
+    0 2px 16px rgba(6, 10, 28, 0.96),
+    0 1px 4px rgba(6, 10, 28, 0.92),
+    0 0 26px rgba(164, 196, 255, 0.34);
 }
 
 @media (min-width: 640px) {
   .ms-gift-title {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
   }
 }
 
 @media (min-width: 768px) {
   .ms-gift-title {
-    font-size: 1.65rem;
+    font-size: 2rem;
   }
 }
 
@@ -266,17 +315,22 @@
 .ms-gift-caption {
   margin: 0;
   font-family: var(--ms-font-display);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-style: italic;
-  line-height: 1.42;
+  font-weight: 700;
+  line-height: 1.38;
   text-wrap: balance;
-  color: #f7e4bc;
+  color: #ebf2ff;
+  text-shadow:
+    0 2px 18px rgba(6, 10, 28, 0.97),
+    0 1px 4px rgba(6, 10, 28, 0.94),
+    0 0 24px rgba(154, 188, 255, 0.3);
   animation: msCaptionFade 0.35s ease;
 }
 
 @media (min-width: 640px) {
   .ms-gift-caption {
-    font-size: 1.5rem;
+    font-size: 1.85rem;
   }
 }
 
@@ -322,32 +376,45 @@
   align-items: center;
   gap: 0.7rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 242, 212, 0.72);
-  background: linear-gradient(100deg, #cda25b 0%, #f5dfb0 48%, #d2a860 100%);
-  padding: 0.625rem 1.65rem 0.625rem 0.7rem;
-  font-family: var(--ms-font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #0b070e;
+  border: 1px solid rgba(206, 222, 255, 0.56);
+  background: linear-gradient(
+    125deg,
+    rgba(46, 68, 152, 0.94) 0%,
+    rgba(25, 39, 98, 0.96) 52%,
+    rgba(15, 23, 64, 0.98) 100%
+  );
+  padding: 0.48rem 1.55rem 0.48rem 0.72rem;
+  font-family: var(--ms-font-display);
+  font-size: 1.06rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f6f8ff;
   white-space: nowrap;
   cursor: pointer;
   box-shadow:
-    0 14px 40px rgba(229, 198, 141, 0.28),
-    inset 0 1px 0 rgba(255, 250, 236, 0.75);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    0 14px 36px rgba(6, 10, 32, 0.62),
+    0 0 24px rgba(132, 168, 255, 0.24),
+    inset 0 1px 0 rgba(230, 240, 255, 0.36);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .ms-open-button:hover {
   transform: translateY(-2px);
-  filter: brightness(1.04);
+  border-color: rgba(230, 240, 255, 0.84);
+  background: linear-gradient(
+    125deg,
+    rgba(58, 84, 178, 0.96) 0%,
+    rgba(32, 49, 118, 0.98) 52%,
+    rgba(19, 29, 76, 1) 100%
+  );
   box-shadow:
-    0 18px 48px rgba(242, 166, 192, 0.34),
-    inset 0 1px 0 rgba(255, 250, 236, 0.85);
+    0 18px 46px rgba(148, 182, 255, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .ms-open-button:focus-visible {
-  outline: 2px solid #e5c68d;
+  outline: 2px solid #dbe6ff;
   outline-offset: 4px;
 }
 
@@ -355,19 +422,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 2.3rem;
+  height: 2.1rem;
   flex-shrink: 0;
-  border-radius: 9999px;
-  border: 1.5px solid #240915;
-  background: linear-gradient(145deg, #fffdf8 0%, #f7ebd3 100%);
-  font-family: var(--ms-font-display);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #1b0710;
-  box-shadow: 0 1px 4px rgba(36, 9, 21, 0.22);
+  color: #f4f8ff;
   transition: transform 0.2s ease;
+}
+
+.ms-pb-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ms-pb-logo--button {
+  filter: drop-shadow(0 0 8px rgba(176, 206, 255, 0.48));
 }
 
 .ms-open-button:hover .ms-open-button-seal {
@@ -379,13 +448,13 @@
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #b6afc2;
+  color: #c4d0f0;
 }
 
 .ms-hint-text {
   margin: 0.875rem 0 0;
   font-size: 0.75rem;
-  color: #8d859b;
+  color: #95a7d6;
 }
 
 /* =========================================================
@@ -424,7 +493,7 @@
 }
 
 .ms-gift-perspective--interactive:focus-visible {
-  outline: 2px solid #e5c68d;
+  outline: 2px solid #dbe6ff;
   outline-offset: 8px;
 }
 
@@ -464,14 +533,14 @@
   inset: 0;
   backface-visibility: visible;
   overflow: hidden;
-  border: 1px solid rgba(229, 198, 141, 0.16);
+  border: 1px solid rgba(186, 208, 255, 0.28);
 }
 
 .ms-box-velvet-sapphire {
   background:
-    radial-gradient(120% 90% at 22% 14%, rgba(45, 72, 168, 0.42) 0%, transparent 56%),
-    radial-gradient(95% 85% at 85% 92%, rgba(72, 14, 42, 0.48) 0%, transparent 62%),
-    linear-gradient(155deg, #101d4f 0%, #091130 56%, #050819 100%);
+    radial-gradient(120% 90% at 22% 14%, rgba(148, 182, 255, 0.2) 0%, transparent 56%),
+    radial-gradient(95% 85% at 85% 92%, rgba(164, 188, 255, 0.14) 0%, transparent 62%),
+    linear-gradient(155deg, #1b2c6e 0%, #101b4a 56%, #070d26 100%);
 }
 
 .ms-box-velvet-sapphire::after {
@@ -489,7 +558,7 @@
   transform: translateZ(calc(var(--box-d) / 2));
   box-shadow:
     inset 0 18px 28px rgba(0, 0, 0, 0.45),
-    inset 0 -10px 24px rgba(242, 166, 192, 0.06);
+    inset 0 -10px 24px rgba(186, 208, 255, 0.1);
 }
 
 .ms-box-face--back {
@@ -520,10 +589,10 @@
   height: var(--box-d);
   top: calc((var(--box-h) - var(--box-d)) / 2);
   transform: rotateX(-90deg) translateZ(calc(var(--box-h) / 2));
-  background: #04050b;
+  background: #05081a;
 }
 
-/* Interior Burgundy Velvet Chamber */
+/* Interior Moonlit Sapphire & Starlight Glow Chamber */
 .ms-box-interior-cavity {
   position: absolute;
   width: calc(var(--box-w) - 10px);
@@ -533,35 +602,60 @@
   transform: rotateX(90deg) translateZ(calc(var(--box-h) / 2 - 4px));
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(242, 166, 192, 0.35) 0%,
-    rgba(86, 16, 48, 0.85) 54%,
-    #1a0612 100%
+    rgba(164, 196, 255, 0.42) 0%,
+    rgba(56, 82, 158, 0.86) 54%,
+    #0c1230 100%
   );
   box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(229, 198, 141, 0.25);
+  border: 1px solid rgba(186, 208, 255, 0.32);
   transition: box-shadow 1.2s ease, filter 1.2s ease;
 }
 
 .ms-box-interior-cavity--lit {
   background: radial-gradient(
     circle at 50% 50%,
-    #fff2d6 0%,
-    #f5b3cb 28%,
-    #731840 66%,
-    #240716 100%
+    #ffffff 0%,
+    #dbe8ff 28%,
+    #587cd4 66%,
+    #0c1332 100%
   );
   box-shadow:
-    inset 0 0 32px rgba(255, 236, 204, 0.7),
-    0 0 65px rgba(242, 166, 192, 0.55),
-    0 0 110px rgba(229, 198, 141, 0.4);
+    inset 0 0 32px rgba(232, 242, 255, 0.78),
+    0 0 65px rgba(154, 188, 255, 0.62),
+    0 0 110px rgba(120, 162, 255, 0.38);
 }
 
 /* Inner Lining Rim */
 .ms-box-inner-rim {
   position: absolute;
   inset: 0;
-  border-top: 4px solid rgba(90, 20, 52, 0.9);
+  border-top: 4px solid rgba(92, 122, 196, 0.92);
   pointer-events: none;
+}
+
+/* Centered PB Heart Emblem on the Two Visible Box Sides (Front & Right) */
+.ms-box-face-emblem {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  z-index: 2;
+  width: 62px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ms-pb-logo--box {
+  filter:
+    drop-shadow(0 2px 6px rgba(4, 7, 22, 0.72))
+    drop-shadow(0 0 12px rgba(154, 188, 255, 0.45));
+}
+
+@media (min-width: 640px) {
+  .ms-box-face-emblem {
+    width: 78px;
+    height: 71px;
+  }
 }
 
 /* =========================================================
@@ -594,14 +688,14 @@
 .ms-lid-face {
   position: absolute;
   overflow: hidden;
-  border: 1px solid rgba(229, 198, 141, 0.22);
+  border: 1px solid rgba(186, 208, 255, 0.3);
 }
 
 .ms-lid-velvet-burgundy {
   background:
-    radial-gradient(125% 95% at 28% 20%, rgba(134, 34, 78, 0.52) 0%, transparent 56%),
-    radial-gradient(90% 90% at 78% 82%, rgba(28, 30, 88, 0.55) 0%, transparent 64%),
-    linear-gradient(145deg, #4a1230 0%, #2a0a24 52%, #140822 100%);
+    radial-gradient(125% 95% at 28% 20%, rgba(164, 196, 255, 0.22) 0%, transparent 56%),
+    radial-gradient(90% 90% at 78% 82%, rgba(176, 156, 255, 0.2) 0%, transparent 64%),
+    linear-gradient(145deg, #3c2c7a 0%, #241952 52%, #110b2c 100%);
 }
 
 .ms-lid-velvet-burgundy::after {
@@ -618,7 +712,7 @@
   height: var(--lid-h);
   transform: translateZ(calc(var(--lid-d) / 2));
   box-shadow:
-    inset 0 1px 0 rgba(242, 166, 192, 0.22),
+    inset 0 1px 0 rgba(206, 224, 255, 0.28),
     0 10px 22px rgba(0, 0, 0, 0.45);
 }
 
@@ -650,7 +744,7 @@
   height: var(--lid-d);
   top: calc((var(--lid-h) - var(--lid-d)) / 2);
   transform: rotateX(90deg) translateZ(calc(var(--lid-h) / 2));
-  box-shadow: inset 0 0 32px rgba(242, 166, 192, 0.14);
+  box-shadow: inset 0 0 32px rgba(186, 208, 255, 0.16);
 }
 
 .ms-lid-face--underside {
@@ -659,39 +753,39 @@
   left: 2px;
   top: calc((var(--lid-h) - var(--lid-d)) / 2 + 2px);
   transform: rotateX(-90deg) translateZ(calc(var(--lid-h) / 2 - 2px));
-  background: radial-gradient(circle at 50% 60%, #5e1938 0%, #260817 70%, #12040b 100%);
-  border: 1px solid rgba(229, 198, 141, 0.2);
+  background: radial-gradient(circle at 50% 60%, #312366 0%, #19123d 70%, #09061b 100%);
+  border: 1px solid rgba(186, 208, 255, 0.26);
 }
 
 /* =========================================================
-   CHAMPAGNE GOLD SATIN RIBBONS & SCULPTED 3D BOW
+   MOONLIT SILVER-ICE SATIN RIBBONS & SCULPTED 3D BOW
    ========================================================= */
 .ms-satin-gold-vertical {
   background: linear-gradient(
     90deg,
-    #7f5e2c 0%,
-    #c9a466 18%,
-    #f6e3ba 48%,
-    #d6b070 76%,
-    #735325 100%
+    #2c4175 0%,
+    #8aa7e6 18%,
+    #f4f8ff 48%,
+    #7e9ce0 76%,
+    #233461 100%
   );
   box-shadow:
-    0 0 14px rgba(0, 0, 0, 0.45),
-    inset 0 0 4px rgba(255, 246, 224, 0.35);
+    0 0 14px rgba(0, 0, 0, 0.48),
+    inset 0 0 4px rgba(236, 244, 255, 0.45);
 }
 
 .ms-satin-gold-horizontal {
   background: linear-gradient(
     180deg,
-    #7f5e2c 0%,
-    #c9a466 18%,
-    #f6e3ba 48%,
-    #d6b070 76%,
-    #735325 100%
+    #2c4175 0%,
+    #8aa7e6 18%,
+    #f4f8ff 48%,
+    #7e9ce0 76%,
+    #233461 100%
   );
   box-shadow:
-    0 0 14px rgba(0, 0, 0, 0.45),
-    inset 0 0 4px rgba(255, 246, 224, 0.35);
+    0 0 14px rgba(0, 0, 0, 0.48),
+    inset 0 0 4px rgba(236, 244, 255, 0.45);
 }
 
 .ms-ribbon-band-v {
@@ -702,6 +796,87 @@
   width: var(--ribbon-w);
   transform: translateX(-50%);
   transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+}
+
+.ms-ribbon-band-v--upper {
+  top: 0;
+  bottom: auto;
+  height: 70px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 62.9px,
+    90% 62.3px,
+    80% 62.5px,
+    70% 63.3px,
+    60% 65px,
+    50% 68.1px,
+    40% 65px,
+    30% 63.3px,
+    20% 62.5px,
+    10% 62.3px,
+    0 62.9px
+  );
+}
+
+.ms-ribbon-band-v--lower {
+  top: 98px;
+  bottom: 0;
+  clip-path: polygon(
+    0 0.2px,
+    10% 3.1px,
+    20% 5.8px,
+    30% 8.2px,
+    40% 10.6px,
+    50% 12.7px,
+    60% 10.6px,
+    70% 8.2px,
+    80% 5.8px,
+    90% 3.1px,
+    100% 0.2px,
+    100% 100%,
+    0 100%
+  );
+}
+
+@media (min-width: 640px) {
+  .ms-ribbon-band-v--upper {
+    height: 87px;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 78.4px,
+      90% 77.8px,
+      80% 78px,
+      70% 79px,
+      60% 81.2px,
+      50% 85.1px,
+      40% 81.2px,
+      30% 79px,
+      20% 78px,
+      10% 77.8px,
+      0 78.4px
+    );
+  }
+
+  .ms-ribbon-band-v--lower {
+    top: 123px;
+    clip-path: polygon(
+      0 0.3px,
+      10% 4px,
+      20% 7.4px,
+      30% 10.5px,
+      40% 13.4px,
+      50% 16.1px,
+      60% 13.4px,
+      70% 10.5px,
+      80% 7.4px,
+      90% 4px,
+      100% 0.3px,
+      100% 100%,
+      0 100%
+    );
+  }
 }
 
 .ms-ribbon-band-v--loose {
@@ -879,9 +1054,9 @@
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse 58% 72% at 50% 85%,
-    rgba(255, 240, 206, 0.72) 0%,
-    rgba(242, 166, 192, 0.42) 38%,
-    rgba(130, 26, 74, 0.16) 66%,
+    rgba(242, 248, 255, 0.78) 0%,
+    rgba(154, 188, 255, 0.48) 38%,
+    rgba(98, 134, 232, 0.24) 66%,
     transparent 84%
   );
   filter: blur(18px);
@@ -951,45 +1126,47 @@
   position: absolute;
   z-index: 30;
   display: flex;
-  height: 7.25rem;
-  width: 13.5rem;
+  height: 7.75rem;
+  width: 13.75rem;
   padding: 0 0.75rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(229, 198, 141, 0.65);
-  background: linear-gradient(135deg, #2b0a1d 0%, #131735 50%, #090b16 100%);
-  box-shadow: 0 0 55px rgba(242, 166, 192, 0.45);
+  border: 1px solid rgba(196, 216, 255, 0.74);
+  background: linear-gradient(135deg, #253678 0%, #131c4a 50%, #070b22 100%);
+  box-shadow:
+    0 0 55px rgba(148, 184, 255, 0.46),
+    inset 0 1px 0 rgba(232, 242, 255, 0.32);
   animation: msEnvelopeRise 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
 
 .ms-rising-seal-badge {
   display: flex;
-  height: 2.5rem;
-  width: 2.5rem;
+  height: 3.45rem;
+  width: 3.8rem;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
-  border: 1px solid rgba(247, 228, 188, 0.6);
-  background: linear-gradient(135deg, #f7e4bc 0%, #d8b26e 50%, #8c642d 100%);
-  font-family: var(--ms-font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #1b1106;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  color: #f4f8ff;
+}
+
+.ms-pb-logo--card {
+  filter:
+    drop-shadow(0 2px 10px rgba(4, 7, 22, 0.85))
+    drop-shadow(0 0 14px rgba(154, 188, 255, 0.48));
 }
 
 .ms-rising-seal-label {
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
   font-family: var(--ms-font-display);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #f7e4bc;
+  color: #f4f8ff;
+  text-shadow: 0 0 14px rgba(176, 204, 255, 0.4);
   text-align: center;
 }
 
-/* Studio Pedestal Shadow & Warm Rosy Bounce Light */
+/* Studio Pedestal Shadow & Warm Gold-Aqua Bounce Light */
 .ms-pedestal-shadow {
   margin-top: -1.5rem;
   height: 3rem;
@@ -1000,7 +1177,7 @@
   background: radial-gradient(
     ellipse at center,
     rgba(0, 0, 0, 0.9),
-    rgba(13, 23, 61, 0.35) 55%,
+    rgba(14, 20, 52, 0.44) 55%,
     transparent 80%
   );
 }
@@ -1014,8 +1191,8 @@
 .ms-pedestal-shadow--lit {
   background: radial-gradient(
     ellipse at center,
-    rgba(242, 166, 192, 0.28),
-    rgba(229, 198, 141, 0.12) 50%,
+    rgba(164, 196, 255, 0.32),
+    rgba(114, 148, 240, 0.18) 50%,
     transparent 80%
   );
 }

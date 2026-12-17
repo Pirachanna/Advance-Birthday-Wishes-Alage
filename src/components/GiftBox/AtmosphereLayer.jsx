@@ -1,5 +1,3 @@
-import React from 'react';
-
 const PETALS = [
   {
     id: 1,
@@ -112,23 +110,23 @@ const PETALS = [
 ];
 
 const SPARKLES = [
-  { id: 1, left: '12%', top: '18%', size: 3, duration: '4.2s', delay: '0.2s', color: '#F7E4BC' },
-  { id: 2, left: '22%', top: '34%', size: 2, duration: '5.4s', delay: '1.1s', color: '#F2A6C0' },
-  { id: 3, left: '31%', top: '14%', size: 2.5, duration: '4.8s', delay: '2.3s', color: '#E5C68D' },
-  { id: 4, left: '44%', top: '22%', size: 2, duration: '6.1s', delay: '0.7s', color: '#FAF5F0' },
-  { id: 5, left: '58%', top: '16%', size: 3, duration: '4.5s', delay: '1.8s', color: '#F7E4BC' },
-  { id: 6, left: '69%', top: '28%', size: 2.5, duration: '5.2s', delay: '2.9s', color: '#F2A6C0' },
-  { id: 7, left: '81%', top: '19%', size: 3, duration: '4.7s', delay: '0.5s', color: '#E5C68D' },
-  { id: 8, left: '88%', top: '42%', size: 2, duration: '5.8s', delay: '1.5s', color: '#F2A6C0' },
-  { id: 9, left: '15%', top: '68%', size: 2.5, duration: '5.1s', delay: '2.1s', color: '#E5C68D' },
-  { id: 10, left: '28%', top: '76%', size: 2, duration: '4.4s', delay: '0.9s', color: '#F2A6C0' },
-  { id: 11, left: '74%', top: '72%', size: 3, duration: '4.9s', delay: '1.7s', color: '#F7E4BC' },
-  { id: 12, left: '85%', top: '64%', size: 2, duration: '5.6s', delay: '2.6s', color: '#F2A6C0' },
-  { id: 13, left: '48%', top: '82%', size: 2.5, duration: '5.0s', delay: '0.4s', color: '#E5C68D' },
-  { id: 14, left: '62%', top: '79%', size: 2, duration: '4.3s', delay: '2.2s', color: '#FAF5F0' },
+  { id: 1, left: '12%', top: '18%', size: 3, duration: '4.2s', delay: '0.2s', color: '#F4F8FF' },
+  { id: 2, left: '22%', top: '34%', size: 2, duration: '5.4s', delay: '1.1s', color: '#B8D0FF' },
+  { id: 3, left: '31%', top: '14%', size: 2.5, duration: '4.8s', delay: '2.3s', color: '#D5C6FF' },
+  { id: 4, left: '44%', top: '22%', size: 2, duration: '6.1s', delay: '0.7s', color: '#FFFFFF' },
+  { id: 5, left: '58%', top: '16%', size: 3, duration: '4.5s', delay: '1.8s', color: '#F4F8FF' },
+  { id: 6, left: '69%', top: '28%', size: 2.5, duration: '5.2s', delay: '2.9s', color: '#93B8FF' },
+  { id: 7, left: '81%', top: '19%', size: 3, duration: '4.7s', delay: '0.5s', color: '#D5C6FF' },
+  { id: 8, left: '88%', top: '42%', size: 2, duration: '5.8s', delay: '1.5s', color: '#B8D0FF' },
+  { id: 9, left: '15%', top: '68%', size: 2.5, duration: '5.1s', delay: '2.1s', color: '#DCE7FF' },
+  { id: 10, left: '28%', top: '76%', size: 2, duration: '4.4s', delay: '0.9s', color: '#93B8FF' },
+  { id: 11, left: '74%', top: '72%', size: 3, duration: '4.9s', delay: '1.7s', color: '#F4F8FF' },
+  { id: 12, left: '85%', top: '64%', size: 2, duration: '5.6s', delay: '2.6s', color: '#B8D0FF' },
+  { id: 13, left: '48%', top: '82%', size: 2.5, duration: '5.0s', delay: '0.4s', color: '#DCE7FF' },
+  { id: 14, left: '62%', top: '79%', size: 2, duration: '4.3s', delay: '2.2s', color: '#FFFFFF' },
 ];
 
-export default function AtmosphereLayer({ illuminated = false }) {
+export default function AtmosphereLayer({ illuminated = false, showPetals = false }) {
   return (
     <div aria-hidden="true" className="ms-atmosphere">
       <div
@@ -152,7 +150,8 @@ export default function AtmosphereLayer({ illuminated = false }) {
         />
       ))}
 
-      {PETALS.map((petal) => (
+      {showPetals &&
+        PETALS.map((petal) => (
         <svg
           key={petal.id}
           viewBox="0 0 28 36"

@@ -1,23 +1,25 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import AtmosphereLayer from './AtmosphereLayer.jsx';
+import PBHeartLogo from '../PBHeartLogo.tsx';
 import { playBoxRevealChime, playRibbonChime } from './giftChime.js';
 import './GiftBox.css';
-import GIFT_BACKDROP_SRC from '../../assets/images/midnight_couple_silhouette_1797452742141.jpg';
-import GIFT_BACKDROP_PORTRAIT_SRC from '../../assets/images/midnight_couple_portrait_1797453431153.jpg';
+
+const GIFTBOX_BACKDROP_SRC = './src/assets/images/night_mountain_landscape_1797534280834.jpg';
+const GIFTBOX_BACKDROP_PORTRAIT_SRC = './src/assets/images/night_mountain_portrait_1797534278634.jpg';
 
 const RISING_SPARKLES = [
-  { x: '-115px', y: '-175px', size: 5, delay: '0.05s', color: '#F7E4BC' },
-  { x: '108px', y: '-190px', size: 4, delay: '0.12s', color: '#F2A6C0' },
-  { x: '-64px', y: '-230px', size: 6, delay: '0.18s', color: '#E5C68D' },
-  { x: '58px', y: '-215px', size: 4, delay: '0.08s', color: '#FAF5F0' },
-  { x: '-14px', y: '-255px', size: 5, delay: '0.22s', color: '#F2A6C0' },
-  { x: '24px', y: '-185px', size: 3.5, delay: '0.15s', color: '#F7E4BC' },
-  { x: '-88px', y: '-140px', size: 3.5, delay: '0.26s', color: '#F2A6C0' },
-  { x: '92px', y: '-148px', size: 4.5, delay: '0.2s', color: '#E5C68D' },
-  { x: '-38px', y: '-195px', size: 3, delay: '0.3s', color: '#FAF5F0' },
-  { x: '42px', y: '-245px', size: 5, delay: '0.24s', color: '#F2A6C0' },
-  { x: '-135px', y: '-125px', size: 3.5, delay: '0.32s', color: '#F7E4BC' },
-  { x: '132px', y: '-130px', size: 3.5, delay: '0.28s', color: '#F2A6C0' },
+  { x: '-115px', y: '-175px', size: 5, delay: '0.05s', color: '#F4F8FF' },
+  { x: '108px', y: '-190px', size: 4, delay: '0.12s', color: '#B8D0FF' },
+  { x: '-64px', y: '-230px', size: 6, delay: '0.18s', color: '#D5C6FF' },
+  { x: '58px', y: '-215px', size: 4, delay: '0.08s', color: '#FFFFFF' },
+  { x: '-14px', y: '-255px', size: 5, delay: '0.22s', color: '#93B8FF' },
+  { x: '24px', y: '-185px', size: 3.5, delay: '0.15s', color: '#F4F8FF' },
+  { x: '-88px', y: '-140px', size: 3.5, delay: '0.26s', color: '#B8D0FF' },
+  { x: '92px', y: '-148px', size: 4.5, delay: '0.2s', color: '#D5C6FF' },
+  { x: '-38px', y: '-195px', size: 3, delay: '0.3s', color: '#FFFFFF' },
+  { x: '42px', y: '-245px', size: 5, delay: '0.24s', color: '#93B8FF' },
+  { x: '-135px', y: '-125px', size: 3.5, delay: '0.32s', color: '#F4F8FF' },
+  { x: '132px', y: '-130px', size: 3.5, delay: '0.28s', color: '#B8D0FF' },
 ];
 
 /**
@@ -57,7 +59,7 @@ export default function GiftBox({
   buttonLabel = 'Open Your Surprise',
   hintText = '',
   watchText = '',
-  sealMonogram = 'M',
+  sealMonogram = 'PB',
   sealLabel = 'For You',
   showAtmosphere = true,
   enableSound = false,
@@ -69,7 +71,17 @@ export default function GiftBox({
 } = {}) {
   const [stage, setStage] = useState('closed');
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [backdropReady, setBackdropReady] = useState(true);
+  const [previousResetKey, setPreviousResetKey] = useState(resetKey);
   const timersRef = useRef([]);
+
+  if (resetKey !== previousResetKey) {
+    setPreviousResetKey(resetKey);
+    if (resetKey > 0) {
+      setTilt({ x: 0, y: 0 });
+      setStage('closed');
+    }
+  }
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -83,8 +95,6 @@ export default function GiftBox({
   useEffect(() => {
     if (resetKey > 0) {
       clearTimers();
-      setTilt({ x: 0, y: 0 });
-      setStage('closed');
       if (onStageChange) onStageChange('closed');
     }
   }, [resetKey, onStageChange]);
@@ -154,16 +164,31 @@ export default function GiftBox({
 
   return (
     <div className="ms-gift-root">
-      {stage !== 'opened' && (
-        <picture className="ms-gift-backdrop" aria-hidden="true">
-          <source
-            media="(max-aspect-ratio: 4 / 5)"
-            srcSet={GIFT_BACKDROP_PORTRAIT_SRC}
-          />
-          <img src={GIFT_BACKDROP_SRC} alt="" className="ms-gift-backdrop-img" />
-        </picture>
+      {!shouldShowChildren && (
+        <div
+          aria-hidden="true"
+          className={`ms-gift-backdrop ${isLidOpen ? 'ms-gift-backdrop--lit' : ''}`}
+        >
+          {backdropReady && (
+            <picture className="ms-gift-backdrop-picture">
+              <source
+                media="(max-aspect-ratio: 4 / 5)"
+                srcSet={GIFTBOX_BACKDROP_PORTRAIT_SRC}
+              />
+              <img
+                src={GIFTBOX_BACKDROP_SRC}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="ms-gift-backdrop-img"
+                onError={() => setBackdropReady(false)}
+              />
+            </picture>
+          )}
+          <div className="ms-gift-backdrop-scrim" />
+        </div>
       )}
-      {showAtmosphere && <AtmosphereLayer illuminated={isLidOpen} />}
+
+      {showAtmosphere && <AtmosphereLayer illuminated={isLidOpen} showPetals={false} />}
 
       {shouldShowChildren ? (
         <div className="ms-gift-stage ms-gift-stage--children">{children}</div>
@@ -219,7 +244,13 @@ export default function GiftBox({
               {/* Levitating Sealed Emblem Card Rising During Opening */}
               {stage === 'opening' && (
                 <div aria-hidden="true" className="ms-rising-seal-card">
-                  <div className="ms-rising-seal-badge">{sealMonogram}</div>
+                  <div className="ms-rising-seal-badge">
+                    {sealMonogram === 'PB' ? (
+                      <PBHeartLogo className="ms-pb-logo ms-pb-logo--card" />
+                    ) : (
+                      sealMonogram
+                    )}
+                  </div>
                   {sealLabel && (
                     <span className="ms-rising-seal-label">
                       {sealLabel.includes('...') ? (
@@ -277,10 +308,20 @@ export default function GiftBox({
                     <div className="ms-box-face ms-box-velvet-sapphire ms-box-face--front">
                       <div className="ms-box-inner-rim" />
                       <div
-                        className={`ms-ribbon-band-v ms-satin-gold-vertical ${
+                        className={`ms-ribbon-band-v ms-ribbon-band-v--upper ms-satin-gold-vertical ${
                           isUntied ? 'ms-ribbon-band-v--loose' : ''
                         }`}
                       />
+                      <div
+                        className={`ms-ribbon-band-v ms-ribbon-band-v--lower ms-satin-gold-vertical ${
+                          isUntied ? 'ms-ribbon-band-v--loose' : ''
+                        }`}
+                      />
+                      {sealMonogram === 'PB' && (
+                        <div className="ms-box-face-emblem" aria-hidden="true">
+                          <PBHeartLogo className="ms-pb-logo ms-pb-logo--box" outerStrokeWidth={4.4} />
+                        </div>
+                      )}
                     </div>
 
                     <div className="ms-box-face ms-box-velvet-sapphire ms-box-face--back">
@@ -303,10 +344,20 @@ export default function GiftBox({
                     <div className="ms-box-face ms-box-velvet-sapphire ms-box-face--right">
                       <div className="ms-box-inner-rim" />
                       <div
-                        className={`ms-ribbon-band-v ms-satin-gold-vertical ${
+                        className={`ms-ribbon-band-v ms-ribbon-band-v--upper ms-satin-gold-vertical ${
                           isUntied ? 'ms-ribbon-band-v--loose' : ''
                         }`}
                       />
+                      <div
+                        className={`ms-ribbon-band-v ms-ribbon-band-v--lower ms-satin-gold-vertical ${
+                          isUntied ? 'ms-ribbon-band-v--loose' : ''
+                        }`}
+                      />
+                      {sealMonogram === 'PB' && (
+                        <div className="ms-box-face-emblem" aria-hidden="true">
+                          <PBHeartLogo className="ms-pb-logo ms-pb-logo--box" outerStrokeWidth={4.4} />
+                        </div>
+                      )}
                     </div>
 
                     <div className="ms-box-face ms-box-face--bottom" />
@@ -368,7 +419,7 @@ export default function GiftBox({
 
                       <div className="ms-lid-face ms-lid-face--underside" />
 
-                      {/* Traditional Hand-Tied Champagne Gold Satin Bow */}
+                      {/* Traditional Hand-Tied Moonlit Silver-Ice Satin Bow */}
                       <div className={`ms-bow-stage ${isUntied ? 'ms-bow-untied' : ''}`}>
                         {/* Left Continuous Satin Loop (Folding Back Into Centre Knot) */}
                         <div className="ms-bow-loop ms-bow-loop--left">
@@ -386,36 +437,36 @@ export default function GiftBox({
                               >
                                 <path
                                   d="M0 1.5 H3 M1.5 0 V3"
-                                  stroke="#FFF8E8"
+                                  stroke="#FFFFFF"
                                   strokeWidth="0.35"
-                                  strokeOpacity="0.14"
+                                  strokeOpacity="0.16"
                                 />
                               </pattern>
                               {/* Shaded interior hollow of the folded ribbon loop */}
                               <linearGradient id="ms-loop-l-inner" x1="0%" y1="10%" x2="100%" y2="90%">
-                                <stop offset="0%" stopColor="#6E4E20" />
-                                <stop offset="42%" stopColor="#422B0D" />
-                                <stop offset="100%" stopColor="#241504" />
+                                <stop offset="0%" stopColor="#385086" />
+                                <stop offset="42%" stopColor="#213159" />
+                                <stop offset="100%" stopColor="#101933" />
                               </linearGradient>
                               {/* Upper back ribbon wall curving out from the knot */}
                               <linearGradient id="ms-loop-l-back" x1="8%" y1="0%" x2="92%" y2="100%">
-                                <stop offset="0%" stopColor="#FAF0D4" />
-                                <stop offset="32%" stopColor="#E1BF81" />
-                                <stop offset="72%" stopColor="#AE823F" />
-                                <stop offset="100%" stopColor="#654619" />
+                                <stop offset="0%" stopColor="#DCE7FF" />
+                                <stop offset="32%" stopColor="#9AB5EB" />
+                                <stop offset="72%" stopColor="#5C7CC2" />
+                                <stop offset="100%" stopColor="#31477A" />
                               </linearGradient>
                               {/* Front folded return edge returning to the knot */}
                               <linearGradient id="ms-loop-l-front" x1="15%" y1="0%" x2="88%" y2="100%">
-                                <stop offset="0%" stopColor="#FFF7E3" />
-                                <stop offset="28%" stopColor="#EBCFA0" />
-                                <stop offset="68%" stopColor="#BC914B" />
-                                <stop offset="100%" stopColor="#6E4D1E" />
+                                <stop offset="0%" stopColor="#FFFFFF" />
+                                <stop offset="28%" stopColor="#C7D8FC" />
+                                <stop offset="68%" stopColor="#7C9AD8" />
+                                <stop offset="100%" stopColor="#385086" />
                               </linearGradient>
                               {/* Soft satin sheen across the rounded loop curve */}
                               <linearGradient id="ms-loop-l-sheen" x1="0%" y1="0%" x2="100%" y2="65%">
-                                <stop offset="0%" stopColor="#FFFDF6" stopOpacity="0.82" />
-                                <stop offset="48%" stopColor="#ECCF99" stopOpacity="0.28" />
-                                <stop offset="100%" stopColor="#583C15" stopOpacity="0.72" />
+                                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.86" />
+                                <stop offset="48%" stopColor="#C4D7FF" stopOpacity="0.28" />
+                                <stop offset="100%" stopColor="#2B4070" stopOpacity="0.72" />
                               </linearGradient>
                             </defs>
 
@@ -423,7 +474,7 @@ export default function GiftBox({
                             <path
                               d="M128 48 C102 18, 60 4, 27 12 C9 17, 3 34, 11 50 C20 66, 62 72, 126 57 Z"
                               fill="url(#ms-loop-l-back)"
-                              stroke="rgba(255, 246, 224, 0.34)"
+                              stroke="rgba(226, 238, 255, 0.42)"
                               strokeWidth="0.85"
                             />
 
@@ -434,15 +485,15 @@ export default function GiftBox({
                             />
                             <path
                               d="M118 50 C88 57, 48 56, 28 45 C20 40, 22 30, 34 27 C54 23, 86 35, 119 48 Z"
-                              fill="#1E1103"
-                              opacity="0.74"
+                              fill="#0D152B"
+                              opacity="0.76"
                             />
 
                             {/* Front ribbon fold curving back into the central knot */}
                             <path
                               d="M129 45 C106 16, 60 3, 27 11 C7 17, 2 37, 13 55 C26 73, 72 74, 127 59 C114 55, 86 52, 60 52 C35 52, 23 44, 26 34 C30 23, 64 25, 129 50 Z"
                               fill="url(#ms-loop-l-front)"
-                              stroke="rgba(255, 247, 226, 0.38)"
+                              stroke="rgba(240, 246, 255, 0.46)"
                               strokeWidth="0.9"
                             />
                             <path
@@ -459,17 +510,17 @@ export default function GiftBox({
                             {/* Lower folded lip highlight returning to knot */}
                             <path
                               d="M25 61 C54 70, 92 67, 124 57"
-                              stroke="#FFF4DA"
+                              stroke="#F2F6FF"
                               strokeWidth="1.1"
                               strokeLinecap="round"
                               fill="none"
-                              opacity="0.45"
+                              opacity="0.5"
                             />
 
                             {/* Natural fabric tension pleats compressed as loop enters the knot */}
                             <path
                               d="M128 47 Q108 42 90 41 M128 52 Q106 53 86 55 M126 57 Q107 61 92 63"
-                              stroke="#4E3310"
+                              stroke="#253761"
                               strokeWidth="1.25"
                               strokeLinecap="round"
                               fill="none"
@@ -477,11 +528,11 @@ export default function GiftBox({
                             />
                             <path
                               d="M127 49.5 Q109 47 93 47"
-                              stroke="#FFF7E2"
+                              stroke="#FFFFFF"
                               strokeWidth="0.9"
                               strokeLinecap="round"
                               fill="none"
-                              opacity="0.52"
+                              opacity="0.56"
                             />
                           </svg>
                         </div>
@@ -502,32 +553,32 @@ export default function GiftBox({
                               >
                                 <path
                                   d="M0 1.5 H3 M1.5 0 V3"
-                                  stroke="#FFF8E8"
+                                  stroke="#FFFFFF"
                                   strokeWidth="0.35"
-                                  strokeOpacity="0.14"
+                                  strokeOpacity="0.16"
                                 />
                               </pattern>
                               <linearGradient id="ms-loop-r-inner" x1="0%" y1="10%" x2="100%" y2="90%">
-                                <stop offset="0%" stopColor="#241504" />
-                                <stop offset="56%" stopColor="#4A3010" />
-                                <stop offset="100%" stopColor="#775422" />
+                                <stop offset="0%" stopColor="#101933" />
+                                <stop offset="56%" stopColor="#253761" />
+                                <stop offset="100%" stopColor="#435E99" />
                               </linearGradient>
                               <linearGradient id="ms-loop-r-back" x1="12%" y1="0%" x2="88%" y2="100%">
-                                <stop offset="0%" stopColor="#FAF0D4" />
-                                <stop offset="34%" stopColor="#DFBC7D" />
-                                <stop offset="74%" stopColor="#A87D3A" />
-                                <stop offset="100%" stopColor="#614217" />
+                                <stop offset="0%" stopColor="#DCE7FF" />
+                                <stop offset="34%" stopColor="#94AFE6" />
+                                <stop offset="74%" stopColor="#5676BC" />
+                                <stop offset="100%" stopColor="#2E4375" />
                               </linearGradient>
                               <linearGradient id="ms-loop-r-front" x1="14%" y1="0%" x2="86%" y2="100%">
-                                <stop offset="0%" stopColor="#FFF7E3" />
-                                <stop offset="30%" stopColor="#E6C58B" />
-                                <stop offset="70%" stopColor="#B48842" />
-                                <stop offset="100%" stopColor="#67481B" />
+                                <stop offset="0%" stopColor="#FFFFFF" />
+                                <stop offset="30%" stopColor="#BFD2FA" />
+                                <stop offset="70%" stopColor="#7290CF" />
+                                <stop offset="100%" stopColor="#354C80" />
                               </linearGradient>
                               <linearGradient id="ms-loop-r-sheen" x1="15%" y1="0%" x2="95%" y2="75%">
-                                <stop offset="0%" stopColor="#FFFDF6" stopOpacity="0.78" />
-                                <stop offset="50%" stopColor="#E4C184" stopOpacity="0.24" />
-                                <stop offset="100%" stopColor="#543813" stopOpacity="0.75" />
+                                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.82" />
+                                <stop offset="50%" stopColor="#BFD3FF" stopOpacity="0.24" />
+                                <stop offset="100%" stopColor="#273A69" stopOpacity="0.75" />
                               </linearGradient>
                             </defs>
 
@@ -535,7 +586,7 @@ export default function GiftBox({
                             <path
                               d="M8 49 C34 19, 77 5, 110 13 C128 18, 134 36, 125 52 C116 68, 74 74, 10 58 Z"
                               fill="url(#ms-loop-r-back)"
-                              stroke="rgba(255, 246, 224, 0.32)"
+                              stroke="rgba(226, 238, 255, 0.4)"
                               strokeWidth="0.85"
                             />
 
@@ -546,15 +597,15 @@ export default function GiftBox({
                             />
                             <path
                               d="M18 51 C48 58, 88 57, 108 46 C116 41, 114 31, 102 28 C82 24, 50 36, 17 49 Z"
-                              fill="#1E1103"
-                              opacity="0.76"
+                              fill="#0D152B"
+                              opacity="0.78"
                             />
 
                             {/* Front returning satin fold */}
                             <path
                               d="M7 46 C30 16, 77 4, 110 12 C130 18, 135 38, 124 56 C111 74, 64 75, 9 60 C22 56, 50 53, 76 53 C101 53, 113 45, 110 35 C106 24, 72 26, 7 51 Z"
                               fill="url(#ms-loop-r-front)"
-                              stroke="rgba(255, 247, 226, 0.35)"
+                              stroke="rgba(240, 246, 255, 0.42)"
                               strokeWidth="0.9"
                             />
                             <path
@@ -571,17 +622,17 @@ export default function GiftBox({
                             {/* Lower folded lip highlight */}
                             <path
                               d="M12 58 C44 68, 82 71, 111 62"
-                              stroke="#FFF4DA"
+                              stroke="#F2F6FF"
                               strokeWidth="1.05"
                               strokeLinecap="round"
                               fill="none"
-                              opacity="0.4"
+                              opacity="0.46"
                             />
 
                             {/* Tension pleats pinched into the central knot */}
                             <path
                               d="M8 48 Q28 43 46 42 M8 53 Q30 54 50 56 M10 58 Q29 62 44 64"
-                              stroke="#4E3310"
+                              stroke="#253761"
                               strokeWidth="1.25"
                               strokeLinecap="round"
                               fill="none"
@@ -589,11 +640,11 @@ export default function GiftBox({
                             />
                             <path
                               d="M9 50.5 Q27 48 43 48"
-                              stroke="#FFF7E2"
+                              stroke="#FFFFFF"
                               strokeWidth="0.9"
                               strokeLinecap="round"
                               fill="none"
-                              opacity="0.48"
+                              opacity="0.54"
                             />
                           </svg>
                         </div>
@@ -614,34 +665,34 @@ export default function GiftBox({
                               >
                                 <path
                                   d="M0 1.5 H3 M1.5 0 V3"
-                                  stroke="#FFF8E8"
+                                  stroke="#FFFFFF"
                                   strokeWidth="0.35"
-                                  strokeOpacity="0.16"
+                                  strokeOpacity="0.18"
                                 />
                               </pattern>
                               <linearGradient id="ms-tl-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stopColor="#7A5724" />
-                                <stop offset="22%" stopColor="#E6C78E" />
-                                <stop offset="48%" stopColor="#FFF5DD" />
-                                <stop offset="76%" stopColor="#C79B54" />
-                                <stop offset="100%" stopColor="#65461A" />
+                                <stop offset="0%" stopColor="#3B538B" />
+                                <stop offset="22%" stopColor="#A9C2F2" />
+                                <stop offset="48%" stopColor="#FFFFFF" />
+                                <stop offset="76%" stopColor="#7C9AD8" />
+                                <stop offset="100%" stopColor="#31477A" />
                               </linearGradient>
                               <linearGradient id="ms-tl-fold" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#FFF8E6" stopOpacity="0.55" />
-                                <stop offset="50%" stopColor="#E2BE7F" stopOpacity="0.12" />
-                                <stop offset="100%" stopColor="#4F340F" stopOpacity="0.45" />
+                                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.58" />
+                                <stop offset="50%" stopColor="#A8C1F5" stopOpacity="0.14" />
+                                <stop offset="100%" stopColor="#263966" stopOpacity="0.48" />
                               </linearGradient>
                               <linearGradient id="ms-tl-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stopColor="#1D1003" stopOpacity="0.92" />
-                                <stop offset="18%" stopColor="#4A3211" stopOpacity="0.32" />
-                                <stop offset="100%" stopColor="#4A3211" stopOpacity="0" />
+                                <stop offset="0%" stopColor="#0D152B" stopOpacity="0.92" />
+                                <stop offset="18%" stopColor="#253761" stopOpacity="0.34" />
+                                <stop offset="100%" stopColor="#253761" stopOpacity="0" />
                               </linearGradient>
                             </defs>
                             {/* Main curved satin ribbon tail with deep swallowtail V-notch */}
                             <path
                               d="M19 2 C15 34, 7 74, 4 138 L24 112 L44 144 C46 84, 45 38, 37 2 Z"
                               fill="url(#ms-tl-grad)"
-                              stroke="rgba(255, 247, 224, 0.36)"
+                              stroke="rgba(226, 238, 255, 0.42)"
                               strokeWidth="0.85"
                             />
                             <path
@@ -656,25 +707,25 @@ export default function GiftBox({
                             {/* Soft longitudinal silk highlight */}
                             <path
                               d="M25 8 C22 44, 18 78, 17 115"
-                              stroke="#FFF9EA"
+                              stroke="#FFFFFF"
                               strokeWidth="2.6"
                               strokeLinecap="round"
                               fill="none"
-                              opacity="0.42"
+                              opacity="0.48"
                             />
                             {/* Fold crease along inner edge */}
                             <path
                               d="M33 8 C35 46, 36 86, 36 124"
-                              stroke="#5A3C14"
+                              stroke="#2C4175"
                               strokeWidth="1.2"
                               strokeLinecap="round"
                               fill="none"
-                              opacity="0.38"
+                              opacity="0.4"
                             />
                             {/* Gathered pinch folds where tail emerges under the knot */}
                             <path
                               d="M22 3 Q23 16 21 28 M32 3 Q30 16 31 27"
-                              stroke="#4E3310"
+                              stroke="#253761"
                               strokeWidth="1.3"
                               strokeLinecap="round"
                               fill="none"
@@ -704,33 +755,33 @@ export default function GiftBox({
                               >
                                 <path
                                   d="M0 1.5 H3 M1.5 0 V3"
-                                  stroke="#FFF8E8"
+                                  stroke="#FFFFFF"
                                   strokeWidth="0.35"
-                                  strokeOpacity="0.16"
+                                  strokeOpacity="0.18"
                                 />
                               </pattern>
                               <linearGradient id="ms-tr-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stopColor="#65461A" />
-                                <stop offset="24%" stopColor="#C79B54" />
-                                <stop offset="52%" stopColor="#FFF5DD" />
-                                <stop offset="78%" stopColor="#E4C285" />
-                                <stop offset="100%" stopColor="#7A5724" />
+                                <stop offset="0%" stopColor="#31477A" />
+                                <stop offset="24%" stopColor="#7C9AD8" />
+                                <stop offset="52%" stopColor="#FFFFFF" />
+                                <stop offset="78%" stopColor="#A5BFF0" />
+                                <stop offset="100%" stopColor="#3B538B" />
                               </linearGradient>
                               <linearGradient id="ms-tr-fold" x1="100%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stopColor="#FFF8E6" stopOpacity="0.5" />
-                                <stop offset="52%" stopColor="#DFBA79" stopOpacity="0.12" />
-                                <stop offset="100%" stopColor="#4F340F" stopOpacity="0.45" />
+                                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.54" />
+                                <stop offset="52%" stopColor="#9DB7EB" stopOpacity="0.14" />
+                                <stop offset="100%" stopColor="#263966" stopOpacity="0.48" />
                               </linearGradient>
                               <linearGradient id="ms-tr-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stopColor="#1D1003" stopOpacity="0.92" />
-                                <stop offset="18%" stopColor="#4A3211" stopOpacity="0.32" />
-                                <stop offset="100%" stopColor="#4A3211" stopOpacity="0" />
+                                <stop offset="0%" stopColor="#0D152B" stopOpacity="0.92" />
+                                <stop offset="18%" stopColor="#253761" stopOpacity="0.34" />
+                                <stop offset="100%" stopColor="#253761" stopOpacity="0" />
                               </linearGradient>
                             </defs>
                             <path
                               d="M17 2 C9 38, 8 84, 10 144 L30 112 L50 138 C47 74, 39 34, 35 2 Z"
                               fill="url(#ms-tr-grad)"
-                              stroke="rgba(255, 247, 224, 0.36)"
+                              stroke="rgba(226, 238, 255, 0.42)"
                               strokeWidth="0.85"
                             />
                             <path
@@ -743,23 +794,23 @@ export default function GiftBox({
                             />
                             <path
                               d="M29 8 C32 44, 36 78, 37 115"
-                              stroke="#FFF9EA"
+                              stroke="#FFFFFF"
                               strokeWidth="2.6"
+                              strokeLinecap="round"
+                              fill="none"
+                              opacity="0.46"
+                            />
+                            <path
+                              d="M21 8 C19 46, 18 86, 18 124"
+                              stroke="#2C4175"
+                              strokeWidth="1.2"
                               strokeLinecap="round"
                               fill="none"
                               opacity="0.4"
                             />
                             <path
-                              d="M21 8 C19 46, 18 86, 18 124"
-                              stroke="#5A3C14"
-                              strokeWidth="1.2"
-                              strokeLinecap="round"
-                              fill="none"
-                              opacity="0.38"
-                            />
-                            <path
                               d="M22 3 Q24 16 23 27 M32 3 Q31 16 33 28"
-                              stroke="#4E3310"
+                              stroke="#253761"
                               strokeWidth="1.3"
                               strokeLinecap="round"
                               fill="none"
@@ -788,7 +839,7 @@ export default function GiftBox({
                               >
                                 <path
                                   d="M0 1.5 H3 M1.5 0 V3"
-                                  stroke="#FFF8E8"
+                                  stroke="#FFFFFF"
                                   strokeWidth="0.35"
                                   strokeOpacity="0.18"
                                 />
@@ -796,37 +847,37 @@ export default function GiftBox({
 
                               {/* Back crossed ribbon collar peeking out beneath the tight center wrap */}
                               <linearGradient id="ms-knot-under" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#9C7537" />
-                                <stop offset="38%" stopColor="#D7B16C" />
-                                <stop offset="74%" stopColor="#B88E4A" />
-                                <stop offset="100%" stopColor="#8A642B" />
+                                <stop offset="0%" stopColor="#48639E" />
+                                <stop offset="38%" stopColor="#8AA7E6" />
+                                <stop offset="74%" stopColor="#6583C4" />
+                                <stop offset="100%" stopColor="#3B538B" />
                               </linearGradient>
 
                               {/* Primary folded satin wrap cinching across the knot */}
                               <linearGradient id="ms-knot-wrap" x1="8%" y1="0%" x2="92%" y2="100%">
-                                <stop offset="0%" stopColor="#B28945" />
-                                <stop offset="22%" stopColor="#E4C486" />
-                                <stop offset="48%" stopColor="#FFF8E6" />
-                                <stop offset="74%" stopColor="#D8B26C" />
-                                <stop offset="100%" stopColor="#9F7838" />
+                                <stop offset="0%" stopColor="#5D7BBF" />
+                                <stop offset="22%" stopColor="#B8CEF7" />
+                                <stop offset="48%" stopColor="#FFFFFF" />
+                                <stop offset="74%" stopColor="#94AFE6" />
+                                <stop offset="100%" stopColor="#48639E" />
                               </linearGradient>
 
                               {/* Overlapping twisted top flap folding diagonally across the knot face */}
                               <linearGradient id="ms-knot-twist" x1="0%" y1="0%" x2="100%" y2="95%">
-                                <stop offset="0%" stopColor="#C8A05B" />
-                                <stop offset="30%" stopColor="#FAE8C1" />
-                                <stop offset="56%" stopColor="#FFFDF5" />
-                                <stop offset="82%" stopColor="#D8B16B" />
-                                <stop offset="100%" stopColor="#9D7536" />
+                                <stop offset="0%" stopColor="#7290CF" />
+                                <stop offset="30%" stopColor="#DCE7FF" />
+                                <stop offset="56%" stopColor="#FFFFFF" />
+                                <stop offset="82%" stopColor="#94AFE6" />
+                                <stop offset="100%" stopColor="#4B66A3" />
                               </linearGradient>
 
-                              {/* Subtle transparent sheen & edge contour (no dark brown fill) */}
+                              {/* Subtle transparent sheen & edge contour */}
                               <linearGradient id="ms-knot-turn-ao" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stopColor="#9A7234" stopOpacity="0.18" />
-                                <stop offset="24%" stopColor="#FFF8E7" stopOpacity="0" />
-                                <stop offset="50%" stopColor="#FFF8E7" stopOpacity="0.16" />
-                                <stop offset="76%" stopColor="#FFF8E7" stopOpacity="0" />
-                                <stop offset="100%" stopColor="#8F682D" stopOpacity="0.2" />
+                                <stop offset="0%" stopColor="#3D5591" stopOpacity="0.18" />
+                                <stop offset="24%" stopColor="#FFFFFF" stopOpacity="0" />
+                                <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.18" />
+                                <stop offset="76%" stopColor="#FFFFFF" stopOpacity="0" />
+                                <stop offset="100%" stopColor="#354C80" stopOpacity="0.2" />
                               </linearGradient>
 
                               <clipPath id="ms-knot-main-clip">
@@ -834,7 +885,6 @@ export default function GiftBox({
                               </clipPath>
                             </defs>
 
-                            {/* Transparent knot backing (brown shadow fill removed) */}
                             <ellipse
                               cx="28"
                               cy="28"
@@ -847,23 +897,23 @@ export default function GiftBox({
                             <path
                               d="M6 19 C11 16, 18 17, 22 21 L22 35 C18 39, 11 39, 6 35 C4 30, 4 24, 6 19 Z"
                               fill="url(#ms-knot-under)"
-                              stroke="rgba(255, 246, 224, 0.28)"
+                              stroke="rgba(226, 238, 255, 0.34)"
                               strokeWidth="0.6"
                             />
                             <path
                               d="M50 19 C45 16, 38 17, 34 21 L34 35 C38 39, 45 39, 50 35 C52 30, 52 24, 50 19 Z"
                               fill="url(#ms-knot-under)"
-                              stroke="rgba(255, 246, 224, 0.28)"
+                              stroke="rgba(226, 238, 255, 0.34)"
                               strokeWidth="0.6"
                             />
                             {/* Compression pleats on the gathered side necks */}
                             <path
                               d="M7 23 Q13 24 18 23 M7 31 Q13 30 18 31 M49 23 Q43 24 38 23 M49 31 Q43 30 38 31"
-                              stroke="#8C672D"
+                              stroke="#3B538B"
                               strokeWidth="1.15"
                               strokeLinecap="round"
                               fill="none"
-                              opacity="0.52"
+                              opacity="0.54"
                             />
 
                             {/* Underlying crossed diagonal ribbon edge peeking at top-left & bottom-right */}
@@ -880,7 +930,7 @@ export default function GiftBox({
                             <path
                               d="M16 5 C22 2, 34 2.5, 40 6 C42 12, 39 20, 38.5 27 C39 34, 41 42, 37 48 C31 51, 22 50.5, 17 47.5 C13.5 41, 15.5 33, 16 27 C15.5 20, 14 11, 16 5 Z"
                               fill="url(#ms-knot-wrap)"
-                              stroke="rgba(255, 246, 224, 0.38)"
+                              stroke="rgba(226, 238, 255, 0.44)"
                               strokeWidth="0.75"
                             />
 
@@ -901,25 +951,25 @@ export default function GiftBox({
                               {/* Folded satin crease + highlight edge where the twist overlaps the lower wrap */}
                               <path
                                 d="M14 21 C21 29, 32 30, 40 19"
-                                stroke="#8E682E"
+                                stroke="#3E5794"
                                 strokeWidth="1.8"
                                 strokeLinecap="round"
                                 fill="none"
-                                opacity="0.52"
+                                opacity="0.54"
                               />
                               <path
                                 d="M15 19.2 C22 26.8, 32 27.6, 39.2 17.5"
-                                stroke="#FFF8E6"
+                                stroke="#FFFFFF"
                                 strokeWidth="1.25"
                                 strokeLinecap="round"
                                 fill="none"
-                                opacity="0.82"
+                                opacity="0.86"
                               />
 
                               {/* Secondary diagonal crossover tuck crease at the lower waist */}
                               <path
                                 d="M15 36 C23 32, 32 33, 39 39"
-                                stroke="#987133"
+                                stroke="#48639E"
                                 strokeWidth="1.2"
                                 strokeLinecap="round"
                                 fill="none"
@@ -927,21 +977,21 @@ export default function GiftBox({
                               />
                               <path
                                 d="M16 37.5 C23.5 34, 31.5 34.8, 38 40.5"
-                                stroke="#FFF6DF"
+                                stroke="#EEF4FF"
                                 strokeWidth="0.9"
                                 strokeLinecap="round"
                                 fill="none"
-                                opacity="0.56"
+                                opacity="0.58"
                               />
 
                               {/* Tight vertical tension gathers at top crown and bottom tuck */}
                               <path
                                 d="M24 4 Q25.5 11 24.5 17 M31 4.5 Q29.5 11 30 16 M23 49 Q24.5 42 24 37 M31.5 49 Q30 42 30.5 37"
-                                stroke="#9B7436"
+                                stroke="#48639E"
                                 strokeWidth="1.05"
                                 strokeLinecap="round"
                                 fill="none"
-                                opacity="0.45"
+                                opacity="0.46"
                               />
 
                               {/* Soft curved silk highlight on upper rounded twist */}
@@ -951,8 +1001,8 @@ export default function GiftBox({
                                 rx="8.5"
                                 ry="4.5"
                                 transform="rotate(-10 27 14.5)"
-                                fill="#FFFDF5"
-                                opacity="0.54"
+                                fill="#FFFFFF"
+                                opacity="0.58"
                               />
                             </g>
                           </svg>
@@ -987,7 +1037,11 @@ export default function GiftBox({
                   className="ms-open-button"
                 >
                   <span className="ms-open-button-seal" aria-hidden="true">
-                    {sealMonogram}
+                    {sealMonogram === 'PB' ? (
+                      <PBHeartLogo className="ms-pb-logo ms-pb-logo--button" outerStrokeWidth={6.2} />
+                    ) : (
+                      sealMonogram
+                    )}
                   </span>
                   <span>{buttonLabel}</span>
                 </button>

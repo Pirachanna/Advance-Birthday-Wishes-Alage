@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import PBHeartLogo from '../PBHeartLogo.tsx';
 import './BirthdayReveal.css';
-import REVEAL_BACKDROP_SRC from '../../assets/images/midnight_couple_silhouette_1797452742141.jpg';
-import REVEAL_BACKDROP_PORTRAIT_SRC from '../../assets/images/midnight_couple_portrait_1797453431153.jpg';
 
 const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
+const REVEAL_BACKDROP_SRC = './src/assets/images/pc_kiss_silhouette_1797535735386.jpg';
+const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/mobile_kiss_silhouette_1797535734647.jpg';
 
 const MESSAGES = [
   'Advance Happy Birthday Hermy Alagi',
@@ -127,7 +128,7 @@ function ChevronIcon({ direction }) {
  */
 export default function BirthdayReveal({
   sealMonogram = 'PB',
-  sealLabel = 'I LOVE YOU PAPA...💖',
+  sealLabel = 'I LOVE YOU CHELLAME...💖',
 } = {}) {
   const [remaining, setRemaining] = useState(() => Math.max(0, TARGET_TIME - Date.now()));
   const [messageIndex, setMessageIndex] = useState(0);
@@ -270,7 +271,13 @@ export default function BirthdayReveal({
         <header className="ms-reveal-header">
           <div className="ms-reveal-crest" aria-hidden="true">
             <span className="ms-reveal-crest-line" />
-            <span className="ms-reveal-seal">{sealMonogram}</span>
+            <span className="ms-reveal-seal">
+              {sealMonogram === 'PB' ? (
+                <PBHeartLogo className="ms-pb-logo ms-pb-logo--reveal" />
+              ) : (
+                sealMonogram
+              )}
+            </span>
             <span className="ms-reveal-crest-line" />
           </div>
 
@@ -288,9 +295,9 @@ export default function BirthdayReveal({
           </p>
 
           <h1 className="ms-reveal-title">
-            Mine&apos;s Special Day is Getting Closer{' '}
+            Oii alage en alagu papa birthday eppa vaurm nu romba kathukitey iruka{' '}
             <span className="ms-reveal-title-accent">
-              Alage<span className="ms-reveal-tight-tail">...💖</span>
+              di ma<span className="ms-reveal-tight-tail">...🥰</span>
             </span>
           </h1>
         </header>
@@ -324,7 +331,7 @@ export default function BirthdayReveal({
             <span className="ms-reveal-divider-rule" />
           </div>
 
-          {/* Countdown Timer flanked on Left (<) and Right (>) by Wish Arrow Controls */}
+          {/* Countdown Timer flanked on Left (<) and Right (>) by Wish Arrows */}
           <div className="ms-reveal-timer-row">
             <button
               type="button"
@@ -360,9 +367,9 @@ export default function BirthdayReveal({
             </button>
           </div>
 
-          {/* Clean Unboxed Target Date Line with "Till" */}
+          {/* Clean Unboxed Target Date Line */}
           <p className="ms-reveal-target-date">
-            Till 3 February 2027 <span aria-hidden="true">·</span> 12:00 AM IST
+            3 February 2027 <span aria-hidden="true">·</span> 12:00 AM
           </p>
         </div>
       </section>

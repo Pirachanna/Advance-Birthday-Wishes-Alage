@@ -5,20 +5,20 @@ export default function App() {
   return (
     <main>
       <GiftBox
-        title="Oii En Alagiye...🥰"
-        invitationText="I Love You Di En Alagu Dhevatha Chella Thanga Peralagi Pondatiyeee...💋"
-        buttonLabel="Open Panri Ennavaley...😍"
+        title="Oii Kutty Pisku...😘"
+        invitationText="I Love You Prachu Bhuvana...💕"
+        buttonLabel="Open Pannuga Papa...💋"
         hintText=""
         untyingText=""
         openingText=""
         watchText=""
         sealMonogram="PB"
-        sealLabel="I LOVE YOU PONDATIII...💖"
+        sealLabel="I LOVE YOU EN ALAGE...💖"
         enableSound={false}
       >
         <BirthdayReveal
           sealMonogram="PB"
-          sealLabel="I LOVE YOU PAPA...💖"
+          sealLabel="I LOVE YOU CHELLAME...💖"
         />
       </GiftBox>
     </main>
