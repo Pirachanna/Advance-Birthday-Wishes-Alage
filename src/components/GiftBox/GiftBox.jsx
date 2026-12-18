@@ -4,8 +4,8 @@ import PBHeartLogo from '../PBHeartLogo.tsx';
 import { playBoxRevealChime, playRibbonChime } from './giftChime.js';
 import './GiftBox.css';
 
-const GIFTBOX_BACKDROP_SRC = './src/assets/images/p6_gift_no_ocean_landscape.jpg';
-const GIFTBOX_BACKDROP_PORTRAIT_SRC = './src/assets/images/p6_gift_no_ocean_landscape.jpg';
+const GIFTBOX_BACKDROP_SRC = './src/assets/images/p6_gift_softmoon_landscape_1797628832298.jpg';
+const GIFTBOX_BACKDROP_PORTRAIT_SRC = './src/assets/images/p6_gift_softmoon_portrait_1797628833146.jpg';
 
 const RISING_SPARKLES = [
   { x: '-128px', y: '-185px', size: 5.5, delay: '0.04s', color: '#FFF8FC' },
@@ -305,30 +305,23 @@ export default function GiftBox({
           className={`ms-gift-backdrop ${isLidOpen ? 'ms-gift-backdrop--lit' : ''}`}
         >
           {backdropReady && (
-            <>
-              <img
-                src={GIFTBOX_BACKDROP_SRC}
-                alt=""
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                className="ms-gift-backdrop-fill"
-              />
-              <img
-                key={isPortrait ? 'gift-portrait' : 'gift-landscape'}
-                src={isPortrait ? GIFTBOX_BACKDROP_PORTRAIT_SRC : GIFTBOX_BACKDROP_SRC}
-                alt=""
-                referrerPolicy="no-referrer"
-                className="ms-gift-backdrop-img"
-                onError={() => setBackdropReady(false)}
-              />
-            </>
+            <img
+              key={isPortrait ? 'gift-portrait' : 'gift-landscape'}
+              src={isPortrait ? GIFTBOX_BACKDROP_PORTRAIT_SRC : GIFTBOX_BACKDROP_SRC}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="ms-gift-backdrop-img"
+              onError={() => setBackdropReady(false)}
+            />
           )}
           <div className="ms-gift-backdrop-scrim" />
           <div className="p6-blossom-haze-veil" />
         </div>
       )}
 
-      {showAtmosphere && <AtmosphereLayer illuminated={isLidOpen} showPetals={true} />}
+      {showAtmosphere && (
+        <AtmosphereLayer illuminated={isLidOpen && !shouldShowChildren} showPetals={true} />
+      )}
 
       {shouldShowChildren ? (
         <div className="ms-gift-stage ms-gift-stage--children">{children}</div>

@@ -3,8 +3,8 @@ import PBHeartLogo from '../PBHeartLogo.tsx';
 import './BirthdayReveal.css';
 
 const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
-const REVEAL_BACKDROP_SRC = './src/assets/images/p6_reveal_silhouette_landscape.jpg';
-const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/p6_reveal_silhouette_landscape.jpg';
+const REVEAL_BACKDROP_SRC = './src/assets/images/p6_reveal_v5_landscape_1797630500000.jpg';
+const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/p6_reveal_v5_portrait_1797630500000.jpg';
 
 const MESSAGES = [
   'Advance Happy Birthday Hermy Alagi',
@@ -26,6 +26,7 @@ const MESSAGES = [
   'Advance Happy Birthday Di En Alagu Papaaa',
   'Advance Happy Birthday Papaaaaaa',
   'Advance Happy Birthday Di En Alagu Papa vey',
+  'Advance Happy Birthday Bujji Kutty',
   'Advance Happy Birthday Papu Kutty',
   'Advance Happy Birthday Di En Alagu Dhevatha Chella Thanga Peralagi Pondatiyeee',
   'Advance Happy Birthday Kutty Pisku',
@@ -271,23 +272,14 @@ export default function BirthdayReveal({
       {/* Romantic Couple Silhouette Backdrop (Full-Bleed Landscape PC / Native Portrait Mobile) */}
       <div className="ms-reveal-backdrop" aria-hidden="true">
         {backdropReady && (
-          <>
-            <img
-              src={REVEAL_BACKDROP_SRC}
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              className="ms-reveal-backdrop-fill"
-            />
-            <img
-              key={isPortrait ? 'reveal-portrait' : 'reveal-landscape'}
-              src={isPortrait ? REVEAL_BACKDROP_PORTRAIT_SRC : REVEAL_BACKDROP_SRC}
-              alt=""
-              referrerPolicy="no-referrer"
-              className="ms-reveal-backdrop-img"
-              onError={() => setBackdropReady(false)}
-            />
-          </>
+          <img
+            key={isPortrait ? 'reveal-portrait' : 'reveal-landscape'}
+            src={isPortrait ? REVEAL_BACKDROP_PORTRAIT_SRC : REVEAL_BACKDROP_SRC}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="ms-reveal-backdrop-img"
+            onError={() => setBackdropReady(false)}
+          />
         )}
         <div className="ms-reveal-backdrop-scrim" />
         <div className="p6-reveal-warm-veil" />
