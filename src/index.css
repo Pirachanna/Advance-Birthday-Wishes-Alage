@@ -1,9 +1,31 @@
 @import "tailwindcss";
 
+:root {
+  /* P Model 6 — Moonlit Blossom Twilight Palette (Zero Brown) */
+  --p6-bg-deep: #0f0b21;
+  --p6-bg-twilight: #1e1538;
+  --p6-velvet-body: #2a1945;
+  --p6-velvet-dark: #130b24;
+  --p6-velvet-lid: #43235a;
+  --p6-pearl-100: #fff8fc;
+  --p6-pearl-200: #f6e7f4;
+  --p6-blush-200: #fbd3e4;
+  --p6-blush-300: #f2a9cb;
+  --p6-blush-400: #d97ca9;
+  --p6-lavender-200: #dfd2f6;
+  --p6-lavender-300: #b89ee0;
+  --p6-lavender-500: #6f5698;
+
+  --p6-font-display: 'Cormorant Garamond', Georgia, serif;
+  --p6-font-crest: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --p6-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
-  background-color: #060b1e;
-  color: #f2f6ff;
+  background-color: var(--p6-bg-deep);
+  color: var(--p6-pearl-100);
+  overflow-x: hidden;
 }

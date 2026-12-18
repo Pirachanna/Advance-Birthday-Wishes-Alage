@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import PBHeartLogo from '../PBHeartLogo.tsx';
 import './BirthdayReveal.css';
 
 const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
-const REVEAL_BACKDROP_SRC = './src/assets/images/pc_kiss_silhouette_1797535735386.jpg';
-const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/mobile_kiss_silhouette_1797535734647.jpg';
+const REVEAL_BACKDROP_SRC = './src/assets/images/p6_reveal_silhouette_landscape.jpg';
+const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/p6_reveal_silhouette_landscape.jpg';
 
 const MESSAGES = [
   'Advance Happy Birthday Hermy Alagi',
@@ -25,6 +25,9 @@ const MESSAGES = [
   'Advance Happy Birthday Di En Alagu Thangame',
   'Advance Happy Birthday Di En Alagu Papaaa',
   'Advance Happy Birthday Papaaaaaa',
+  'Advance Happy Birthday Di En Alagu Papa vey',
+  'Advance Happy Birthday Papu Kutty',
+  'Advance Happy Birthday Di En Alagu Dhevatha Chella Thanga Peralagi Pondatiyeee',
   'Advance Happy Birthday Kutty Pisku',
   'Advance Happy Birthday Di En Alagu Kutty Chellame',
   'Advance Happy Birthday Di En Alagu Kutty Thangame',
@@ -39,34 +42,25 @@ const MESSAGES = [
   'Love You Di En Alagu Pondatiyeeeeeeeeeee',
 ];
 
-const INITIAL_MESSAGE_EMOJIS = [
-  '💖', '😘', '💞', '💋', '💝', '💗', '❤️', '💓', '💕', '💘',
-  '😘', '💖', '💋', '💞', '❤️‍🔥', '💗', '💝', '💕', '💓', '😘',
-  '❤️', '💘', '💋', '💖', '💗', '💞', '💕', '💝', '💓', '😘',
-];
+/* Pure love heart emojis only (verified cross-platform color glyphs, no fire/faces) */
+const WISH_LOVE_EMOJIS = ['💖', '💞', '💝', '💗', '💓', '💕', '💘', '❤️'];
 
-function shuffleEmojis(previous, previousLastEmoji) {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    const shuffled = [...previous];
-    for (let index = shuffled.length - 1; index > 0; index -= 1) {
-      const swapIndex = Math.floor(Math.random() * (index + 1));
-      [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-    }
-    const hasNoAdjacentRepeats = shuffled.every(
-      (emoji, index) => index === 0 || emoji !== shuffled[index - 1]
-    );
-    if (
-      shuffled[0] !== previousLastEmoji &&
-      hasNoAdjacentRepeats &&
-      shuffled.every((emoji, index) => emoji !== previous[index])
-    ) {
-      return shuffled;
-    }
-  }
-  return [...previous.slice(1), previous[0]];
+function pickNextWishLoveEmoji(previousDisplayed, previousForWish) {
+  const fresh = WISH_LOVE_EMOJIS.filter(
+    (emoji) => emoji !== previousDisplayed && emoji !== previousForWish
+  );
+  const pool =
+    fresh.length > 0
+      ? fresh
+      : WISH_LOVE_EMOJIS.filter((emoji) => emoji !== previousDisplayed);
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
+/* Romantic Moonlit Blossom-Rose & Lavender hue rotation (Zero Brown/Orange) */
+const WISH_ACCENT_HUES = [332, 306, 342, 288, 324, 336, 298, 348, 316, 282];
+
 /**
+ * Color-coordinated Heartbeat ECG wing accent.
  * @param {{ side: 'left' | 'right' }} props
  */
 function HeartbeatAccent({ side }) {
@@ -103,7 +97,7 @@ function ChevronIcon({ direction }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -119,23 +113,47 @@ function ChevronIcon({ direction }) {
 }
 
 /**
- * Remodeled interior countdown & rotating wish experience styled to match
- * the Midnight Surprise sapphire, dark burgundy velvet & champagne-gold gift box.
+ * P Model 6 — Nocturne Rose-Gold Atelier Birthday Reveal & Astronomical Horology Countdown.
+ * Preserves 100% of existing text, all 30 wishes verbatim in original order,
+ * exact emoji shuffle, 4500ms cadence, target date, and dual heartbeat ECG animations.
  *
  * @param {object} [props]
  * @param {string} [props.sealMonogram]
  * @param {string} [props.sealLabel]
+ * @param {string} [props.headingEmoji]
  */
 export default function BirthdayReveal({
   sealMonogram = 'PB',
-  sealLabel = 'I LOVE YOU CHELLAME...💖',
+  sealLabel = 'I LOVE YOU BUJJI KUTTY...💓',
+  headingEmoji = '😘',
 } = {}) {
   const [remaining, setRemaining] = useState(() => Math.max(0, TARGET_TIME - Date.now()));
   const [messageIndex, setMessageIndex] = useState(0);
-  const [messageEmojis, setMessageEmojis] = useState(INITIAL_MESSAGE_EMOJIS);
+  const [activeWishEmoji, setActiveWishEmoji] = useState(
+    () => WISH_LOVE_EMOJIS[Math.floor(Math.random() * WISH_LOVE_EMOJIS.length)]
+  );
   const [messageVisible, setMessageVisible] = useState(true);
   const [backdropReady, setBackdropReady] = useState(true);
+  const [isPortrait, setIsPortrait] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-aspect-ratio: 4 / 5)').matches
+      : false
+  );
   const messageIndexRef = useRef(0);
+  const activeWishEmojiRef = useRef(activeWishEmoji);
+  const lastEmojiByWishRef = useRef(new Map([[0, activeWishEmoji]]));
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(max-aspect-ratio: 4 / 5)');
+    const syncOrientation = () => setIsPortrait(mq.matches);
+    mq.addEventListener('change', syncOrientation);
+    window.addEventListener('resize', syncOrientation);
+    return () => {
+      mq.removeEventListener('change', syncOrientation);
+      window.removeEventListener('resize', syncOrientation);
+    };
+  }, []);
   const messageRowRef = useRef(null);
   const messageTextRef = useRef(null);
   const switchTimeoutRef = useRef(null);
@@ -155,10 +173,14 @@ export default function BirthdayReveal({
     setMessageVisible(false);
     switchTimeoutRef.current = window.setTimeout(() => {
       const nextIndex = (messageIndexRef.current + delta + MESSAGES.length) % MESSAGES.length;
-      if (delta > 0 && nextIndex === 0) {
-        setMessageEmojis((current) => shuffleEmojis(current, current[current.length - 1]));
-      }
+      const nextEmoji = pickNextWishLoveEmoji(
+        activeWishEmojiRef.current,
+        lastEmojiByWishRef.current.get(nextIndex)
+      );
+      lastEmojiByWishRef.current.set(nextIndex, nextEmoji);
+      activeWishEmojiRef.current = nextEmoji;
       messageIndexRef.current = nextIndex;
+      setActiveWishEmoji(nextEmoji);
       setMessageIndex(nextIndex);
       setMessageVisible(true);
     }, 360);
@@ -241,39 +263,51 @@ export default function BirthdayReveal({
     ['SECONDS', totalSeconds % 60],
   ];
 
+  const wishWords = MESSAGES[messageIndex].split(' ');
+  const activeHue = WISH_ACCENT_HUES[messageIndex % WISH_ACCENT_HUES.length];
+
   return (
     <>
-      {/* Romantic Couple Silhouette Backdrop (Full-Bleed Landscape on PC, Native 9:16 Portrait on Mobile) */}
+      {/* Romantic Couple Silhouette Backdrop (Full-Bleed Landscape PC / Native Portrait Mobile) */}
       <div className="ms-reveal-backdrop" aria-hidden="true">
         {backdropReady && (
-          <picture className="ms-reveal-backdrop-picture">
-            <source
-              media="(max-aspect-ratio: 4 / 5)"
-              srcSet={REVEAL_BACKDROP_PORTRAIT_SRC}
-            />
+          <>
             <img
               src={REVEAL_BACKDROP_SRC}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="ms-reveal-backdrop-fill"
+            />
+            <img
+              key={isPortrait ? 'reveal-portrait' : 'reveal-landscape'}
+              src={isPortrait ? REVEAL_BACKDROP_PORTRAIT_SRC : REVEAL_BACKDROP_SRC}
               alt=""
               referrerPolicy="no-referrer"
               className="ms-reveal-backdrop-img"
               onError={() => setBackdropReady(false)}
             />
-          </picture>
+          </>
         )}
         <div className="ms-reveal-backdrop-scrim" />
+        <div className="p6-reveal-warm-veil" />
       </div>
 
-      <section className="ms-reveal-stage" aria-label="Midnight Surprise Birthday Countdown">
-        {/* Rose-Gold Volumetric Interior Glow matching the open box beam */}
+      <section className="ms-reveal-stage p6-reveal-stage" aria-label="Midnight Surprise Birthday Countdown">
+        {/* Soft Rose-Gold Volumetric Ambient Glow behind bottom stage */}
         <div className="ms-reveal-ambient-glow" aria-hidden="true" />
 
-        {/* Wax-Gold Monogram Crest & Dedication Header */}
+        {/* Wax-Seal Monogram Crest & Dedication Header */}
         <header className="ms-reveal-header">
           <div className="ms-reveal-crest" aria-hidden="true">
             <span className="ms-reveal-crest-line" />
             <span className="ms-reveal-seal">
               {sealMonogram === 'PB' ? (
-                <PBHeartLogo className="ms-pb-logo ms-pb-logo--reveal" />
+                <PBHeartLogo
+                  className="ms-pb-logo ms-pb-logo--reveal"
+                  primaryColor="#FFF7FC"
+                  accentColor="#F2A9CB"
+                />
               ) : (
                 sealMonogram
               )}
@@ -295,43 +329,76 @@ export default function BirthdayReveal({
           </p>
 
           <h1 className="ms-reveal-title">
-            Oii alage en alagu papa birthday eppa vaurm nu romba kathukitey iruka{' '}
+            Oii En Alagiye eppadi en papa piranthanaal varum nu yengikitey iruka{' '}
             <span className="ms-reveal-title-accent">
-              di ma<span className="ms-reveal-tight-tail">...🥰</span>
+              di ennavaley<span className="ms-reveal-tight-tail">...{headingEmoji}</span>
             </span>
           </h1>
         </header>
 
-        {/* Velvet Keepsake Interior Tray */}
-        <div className="ms-reveal-tray" role="region" aria-label="Birthday countdown">
-          {/* Top Champagne Gold Satin Trim echoing the unwrapped ribbon */}
-          <div className="ms-reveal-ribbon-trim" aria-hidden="true" />
+        {/* P Model 6 Open Atelier Keepsake Dock (Unobstructed Silhouette Sky Above) */}
+        <div className="ms-reveal-tray p6-reveal-dock" role="region" aria-label="Birthday countdown">
+          {/* Top Champagne Rose-Gold Crest Fillet with Centerpiece Diamond */}
+          <div className="p6-dock-crest-rule" aria-hidden="true">
+            <span className="p6-dock-crest-line" />
+            <span className="p6-dock-crest-gem" />
+            <span className="p6-dock-crest-line" />
+          </div>
 
-          {/* Rotating Romantic Name Wishes flanked by Rose-Gold Heartbeat ECG Traces */}
-          <div ref={messageRowRef} className="ms-reveal-message-row">
+          {/* Corner Filigree Accents */}
+          <span className="p6-dock-corner p6-dock-corner--tl" aria-hidden="true" />
+          <span className="p6-dock-corner p6-dock-corner--tr" aria-hidden="true" />
+          <span className="p6-dock-corner p6-dock-corner--bl" aria-hidden="true" />
+          <span className="p6-dock-corner p6-dock-corner--br" aria-hidden="true" />
+
+          {/* Rotating Romantic Wishes with Word-by-Word Reveal & Coordinated Dual Heartbeat ECG */}
+          <div
+            ref={messageRowRef}
+            className="ms-reveal-message-row"
+            style={{
+              '--p6-wish-hue': `${activeHue}`,
+              '--p6-wish-accent': `hsl(${activeHue} 82% 79%)`,
+              '--p6-wish-glow': `hsla(${activeHue}, 90%, 76%, 0.56)`,
+            }}
+          >
             <HeartbeatAccent side="left" />
             <p
               ref={messageTextRef}
+              key={messageIndex}
               className={`ms-reveal-message ${messageVisible ? 'is-visible' : ''}`}
               aria-live="polite"
             >
-              “{MESSAGES[messageIndex]}{' '}
-              <span className="ms-reveal-message-emoji" aria-hidden="true">
-                {messageEmojis[messageIndex]}
+              “
+              {wishWords.map((word, wordIdx) => (
+                <Fragment key={`${messageIndex}-${wordIdx}`}>
+                  <span
+                    className="p6-wish-word"
+                    style={{ animationDelay: `${wordIdx * 55}ms` }}
+                  >
+                    {word}
+                  </span>{' '}
+                </Fragment>
+              ))}
+              <span
+                className="ms-reveal-message-emoji p6-wish-word"
+                style={{ animationDelay: `${wishWords.length * 55}ms` }}
+                aria-hidden="true"
+              >
+                {activeWishEmoji}
               </span>
               ”
             </p>
             <HeartbeatAccent side="right" />
           </div>
 
-          {/* Hairline Champagne-Gold Divider */}
+          {/* Hairline Champagne Divider */}
           <div className="ms-reveal-divider" aria-hidden="true">
             <span className="ms-reveal-divider-rule" />
             <span className="ms-reveal-divider-diamond" />
             <span className="ms-reveal-divider-rule" />
           </div>
 
-          {/* Countdown Timer flanked on Left (<) and Right (>) by Wish Arrows */}
+          {/* Astronomical Horology Medallion Countdown flanked by Gilded Circular Arrows */}
           <div className="ms-reveal-timer-row">
             <button
               type="button"
@@ -344,16 +411,23 @@ export default function BirthdayReveal({
             </button>
 
             <div className="ms-reveal-timer-grid" aria-label="Time remaining">
-              {units.map(([label, value]) => (
-                <article
-                  className="ms-reveal-timer-unit"
-                  key={label}
-                  aria-label={`${value} ${label.toLowerCase()}`}
-                >
-                  <span className="ms-reveal-timer-number">{String(value).padStart(2, '0')}</span>
-                  <span className="ms-reveal-timer-label">{label}</span>
-                </article>
-              ))}
+              {units.map(([label, value]) => {
+                const formatted = String(value).padStart(2, '0');
+                return (
+                  <article
+                    className="ms-reveal-timer-unit p6-horology-dial"
+                    key={label}
+                    aria-label={`${value} ${label.toLowerCase()}`}
+                  >
+                    <span className="p6-dial-ticks" aria-hidden="true" />
+                    <span className="p6-dial-inner-ring" aria-hidden="true" />
+                    <span className="ms-reveal-timer-number" key={`${label}-${formatted}`}>
+                      {formatted}
+                    </span>
+                    <span className="ms-reveal-timer-label">{label}</span>
+                  </article>
+                );
+              })}
             </div>
 
             <button

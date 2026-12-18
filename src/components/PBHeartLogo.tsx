@@ -25,8 +25,8 @@ const B_LOWER_COUNTER_PATH =
 
 export default function PBHeartLogo({
   className = '',
-  primaryColor = '#f4f8ff',
-  accentColor = '#9cc0ff',
+  primaryColor = '#fff7fc',
+  accentColor = '#f2a9cb',
   outerStrokeWidth = 3.3,
   ariaLabel,
 }: PBHeartLogoProps) {
