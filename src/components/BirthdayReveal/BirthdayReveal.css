@@ -34,14 +34,13 @@
 
 .ms-reveal-backdrop-img {
   position: absolute;
-  inset: -2% 0 2% 0;
+  inset: -3% 0 3% 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 42% 72%;
-  transform: scale(1.02);
-  transform-origin: 42% 66%;
+  object-position: 50% 62%;
+  transform: scale(1);
   opacity: 1;
   filter: saturate(1.08) contrast(1.04) brightness(1.02);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
@@ -231,34 +230,34 @@
 }
 
 /* =========================================================
-   MOONLIT GOLDEN LOVE-NECKLACE SANCTUARY
+   MOONLIT SAPPHIRE & GOLD SANCTUARY — CONQUERING FULL-WIDTH TIMER
    ========================================================= */
 .ms-reveal-tray.nk-sanctuary {
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 53rem;
+  max-width: 50rem;
   margin-top: auto;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
-  padding: 1.2rem clamp(0.85rem, 2.6vw, 1.6rem) 0.85rem;
-  border-radius: 38px 38px 24px 24px;
-  border: 1.25px solid rgba(250, 222, 146, 0.64);
+  gap: 0.72rem;
+  padding: 1.2rem clamp(0.85rem, 2.2vw, 1.35rem) 0.9rem;
+  border-radius: 36px 36px 24px 24px;
+  border: 1.25px solid rgba(250, 222, 146, 0.66);
   background:
-    radial-gradient(72% 60% at 50% 0%, rgba(255, 232, 168, 0.16) 0%, transparent 62%),
-    radial-gradient(84% 70% at 50% 100%, rgba(74, 128, 236, 0.18) 0%, transparent 64%),
+    radial-gradient(76% 62% at 50% 0%, rgba(255, 232, 168, 0.17) 0%, transparent 62%),
+    radial-gradient(88% 72% at 50% 100%, rgba(74, 128, 236, 0.2) 0%, transparent 64%),
     linear-gradient(
       174deg,
-      rgba(15, 34, 80, 0.82) 0%,
-      rgba(7, 17, 46, 0.91) 56%,
-      rgba(4, 10, 28, 0.96) 100%
+      rgba(15, 34, 80, 0.84) 0%,
+      rgba(7, 17, 46, 0.92) 56%,
+      rgba(4, 10, 28, 0.97) 100%
     );
   box-shadow:
-    0 26px 64px rgba(2, 5, 16, 0.82),
-    0 0 42px rgba(244, 210, 122, 0.14),
-    inset 0 1.5px 0 rgba(255, 248, 222, 0.44),
-    inset 0 0 38px rgba(108, 158, 255, 0.08);
+    0 26px 64px rgba(2, 5, 16, 0.84),
+    0 0 44px rgba(244, 210, 122, 0.16),
+    inset 0 1.5px 0 rgba(255, 248, 222, 0.46),
+    inset 0 0 38px rgba(108, 158, 255, 0.09);
   backdrop-filter: blur(20px);
 }
 
@@ -630,11 +629,11 @@
   }
 }
 
-/* Level grounded orbital progress row (no hanging droop!) */
+/* Conquering full-width orbital progress row — bold, lush, zero dead space! */
 .nk-necklace-stage {
   position: relative;
   width: 100%;
-  padding: 0.9rem 0.25rem 0.45rem;
+  padding: 0.72rem 0.15rem 0.25rem;
 }
 
 .nk-charms-row {
@@ -642,27 +641,26 @@
   z-index: 1;
   display: flex;
   width: 100%;
-  max-width: 42rem;
-  margin-inline: auto;
   align-items: center;
-  justify-content: center;
-  gap: clamp(0.45rem, 2vw, 1.45rem);
+  justify-content: space-between;
+  gap: clamp(0.35rem, 1.4vw, 0.95rem);
 }
 
-/* Individual Level Orbital Progress Ring */
+/* Much bolder, larger, commanding orbital progress ring filling the sanctuary! */
 .nk-charm {
   position: relative;
-  width: clamp(4.85rem, 12vw, 6.85rem);
-  height: clamp(4.85rem, 12vw, 6.85rem);
+  flex: 1 1 0;
+  max-width: 9.25rem;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nk-charm:hover {
-  transform: translateY(-4px) scale(1.04);
+  transform: translateY(-4px) scale(1.035);
 }
 
 /* Golden bail hook & blinking heart clasp perched atop every charm */
@@ -675,19 +673,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 240, 192, 0.88);
-  background: radial-gradient(circle at 35% 30%, #2a54b0 0%, #0d2152 70%, #050f2b 100%);
+  border: 1.25px solid rgba(255, 242, 196, 0.92);
+  background: radial-gradient(circle at 35% 30%, #2c58b8 0%, #0d2152 70%, #050f2b 100%);
   box-shadow:
-    0 3px 10px rgba(2, 6, 20, 0.65),
-    0 0 14px rgba(248, 214, 124, 0.6);
+    0 3px 12px rgba(2, 6, 20, 0.68),
+    0 0 16px rgba(248, 214, 124, 0.66);
 }
 
 .nk-bail-heart {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
 }
 
 /* Orbital Golden Progress Ring SVG */
@@ -697,39 +695,39 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 10px rgba(244, 210, 122, 0.32));
+  filter: drop-shadow(0 0 14px rgba(244, 210, 122, 0.38));
 }
 
 .nk-progress-arc {
   transition: stroke-dashoffset 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Luminous Frosted Sapphire Charm Core */
+/* Rich Luminous Frosted Sapphire Charm Core */
 .nk-core {
   position: relative;
   z-index: 2;
-  width: 78%;
-  height: 78%;
+  width: 80%;
+  height: 80%;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.1rem;
-  border: 1px solid rgba(248, 218, 138, 0.36);
+  gap: 0.16rem;
+  border: 1px solid rgba(248, 218, 138, 0.44);
   background:
-    radial-gradient(circle at 34% 24%, rgba(255, 238, 184, 0.24) 0%, transparent 58%),
-    radial-gradient(circle at 50% 62%, #183576 0%, #0a1840 68%, #040a20 100%);
+    radial-gradient(circle at 34% 22%, rgba(255, 238, 184, 0.28) 0%, transparent 56%),
+    radial-gradient(circle at 50% 62%, #1d3f8a 0%, #0b1b48 66%, #040a20 100%);
   box-shadow:
-    inset 0 2px 6px rgba(255, 248, 222, 0.32),
-    inset 0 -8px 16px rgba(2, 6, 20, 0.6),
-    0 10px 26px rgba(2, 6, 20, 0.66);
+    inset 0 2px 8px rgba(255, 248, 222, 0.36),
+    inset 0 -10px 18px rgba(2, 6, 20, 0.64),
+    0 12px 28px rgba(2, 6, 20, 0.7);
 }
 
-/* Smooth bold-stroke luxury serif: DM Serif Display with 3D Roll Animation */
+/* Bold luminous DM Serif Display numerals scaled to conquer the bigger rings! */
 .nk-number {
   font-family: 'DM Serif Display', Georgia, serif;
-  font-size: clamp(1.62rem, 3.35vw, 2.42rem);
+  font-size: clamp(1.95rem, 4.4vw, 3.1rem);
   font-weight: 400;
   font-style: normal;
   font-variant-numeric: tabular-nums;
@@ -746,13 +744,13 @@
 
 @keyframes nkDigitRoll {
   0% {
-    opacity: 0;
-    transform: perspective(260px) rotateX(-72deg) translateY(10px) scale(0.86);
-    filter: blur(2.5px) drop-shadow(0 0 22px rgba(255, 232, 160, 0.95));
+    opacity: 0.65;
+    transform: perspective(260px) rotateX(-54deg) translateY(7px) scale(0.9);
+    filter: blur(1.2px) drop-shadow(0 0 22px rgba(255, 232, 160, 0.95));
   }
   58% {
     opacity: 1;
-    transform: perspective(260px) rotateX(10deg) translateY(-1.5px) scale(1.07);
+    transform: perspective(260px) rotateX(8deg) translateY(-1px) scale(1.06);
     filter: blur(0) drop-shadow(0 0 24px rgba(255, 228, 148, 0.92));
   }
   100% {
@@ -764,32 +762,44 @@
 
 .nk-label {
   font-family: var(--ms-font-sans);
-  font-size: 0.48rem;
+  font-size: 0.56rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   line-height: 1.2;
-  color: #e2edff;
+  color: #e4eeff;
 }
 
 .nk-chain-heart {
-  font-size: 0.86rem;
+  flex: 0 0 auto;
+  font-size: 1rem;
   user-select: none;
 }
 
-/* Integrated Target Date Line with Blinking Hearts */
+/* Full-width balanced target date rule with blinking hearts */
 .nk-target-date {
-  margin: 0.42rem 0 0;
-  display: inline-flex;
+  margin: 0.35rem 0 0;
+  width: 100%;
+  display: flex;
   align-items: center;
-  gap: 0.48rem;
+  justify-content: center;
+  gap: 0.55rem;
   font-family: var(--ms-font-crest);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   line-height: 1.25;
   text-transform: uppercase;
-  color: rgba(255, 248, 222, 0.94);
+  color: rgba(255, 248, 222, 0.96);
   text-align: center;
+}
+
+.nk-target-date::before,
+.nk-target-date::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  max-width: 12rem;
+  background: linear-gradient(90deg, transparent, rgba(248, 218, 138, 0.52), transparent);
 }
 
 .nk-date-dot {
@@ -799,10 +809,19 @@
 /* =========================================================
    RESPONSIVE RULES
    ========================================================= */
+@media (min-aspect-ratio: 4 / 5) and (max-aspect-ratio: 5 / 4) {
+  .ms-reveal-backdrop-img {
+    inset: -2% 0 2% 0;
+    object-position: 40% 58%;
+    transform: scale(1);
+  }
+}
+
 @media (max-aspect-ratio: 4 / 5) {
   .ms-reveal-backdrop-img {
-    inset: -5% 0 5% 0;
+    inset: -4% 0 4% 0;
     object-position: 50% 68%;
+    transform: scale(1);
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
   }
@@ -874,18 +893,15 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-items: center;
-    gap: 0.9rem 0.85rem;
-    max-width: 13.5rem;
-  }
-
-  .nk-charm--outer,
-  .nk-charm--inner {
-    transform: none;
+    gap: 1rem 0.95rem;
+    max-width: 16.5rem;
+    margin-inline: auto;
   }
 
   .nk-charm {
-    width: 5.15rem;
-    height: 5.15rem;
+    width: 6.45rem;
+    height: 6.45rem;
+    max-width: none;
   }
 
   .nk-chain-heart {
@@ -893,11 +909,11 @@
   }
 
   .nk-number {
-    font-size: 1.56rem;
+    font-size: 2rem;
   }
 
   .nk-label {
-    font-size: 0.42rem;
+    font-size: 0.48rem;
   }
 
   .nk-target-date {
