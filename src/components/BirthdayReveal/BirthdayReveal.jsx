@@ -4,7 +4,7 @@ import './BirthdayReveal.css';
 
 const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
 const REVEAL_BACKDROP_SRC = './src/assets/images/sapphire_gold_reveal_pc.jpg';
-const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/sapphire_gold_reveal_mob.jpg';
+const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/sapphire_gold_reveal_pc.jpg';
 
 const MESSAGES = [
   'Advance Happy Birthday Hermy Alagi',
@@ -58,7 +58,7 @@ function pickNextWishLoveEmoji(previousDisplayed, previousForWish) {
 }
 
 /* Sapphire & Celestial Gold hue rotation */
-const WISH_ACCENT_HUES = [42, 46, 212, 38, 200, 48, 218, 36, 44, 206];
+const WISH_ACCENT_HUES = [206, 192, 218, 224, 188, 212, 200, 230, 196, 214];
 
 /**
  * Blinking golden SVG heart clasp / emblem (never touches Unicode emojis).
@@ -178,7 +178,7 @@ function NecklaceCharm({ label, value, fraction, offsetClass }) {
         <path
           d="M22 68 A34 34 0 0 0 82 68"
           fill="none"
-          stroke="rgba(255, 232, 168, 0.52)"
+          stroke="rgba(242, 249, 255, 0.52)"
           strokeWidth="1"
           strokeLinecap="round"
         />
@@ -359,14 +359,14 @@ export default function BirthdayReveal({
       <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none' }} aria-hidden="true">
         <defs>
           <linearGradient id="nk-heart-gold" x1="15%" y1="0%" x2="85%" y2="100%">
-            <stop offset="0%" stopColor="#FFFDF2" />
-            <stop offset="44%" stopColor="#FCE49C" />
-            <stop offset="100%" stopColor="#D69E3B" />
+            <stop offset="0%" stopColor="#FCFEFF" />
+            <stop offset="44%" stopColor="#EEF6FF" />
+            <stop offset="100%" stopColor="#A9CEFA" />
           </linearGradient>
           <linearGradient id="nk-arc-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFF8DC" />
-            <stop offset="52%" stopColor="#F4CA68" />
-            <stop offset="100%" stopColor="#C48F32" />
+            <stop offset="0%" stopColor="#FCFEFF" />
+            <stop offset="52%" stopColor="#D8EBFF" />
+            <stop offset="100%" stopColor="#95BEF3" />
           </linearGradient>
         </defs>
       </svg>
@@ -395,8 +395,8 @@ export default function BirthdayReveal({
               {sealMonogram === 'PB' ? (
                 <PBHeartLogo
                   className="ms-pb-logo ms-pb-logo--reveal"
-                  primaryColor="#FFFAF0"
-                  accentColor="#F4D586"
+                  primaryColor="#FCFEFF"
+                  accentColor="#E3F0FF"
                 />
               ) : (
                 sealMonogram
