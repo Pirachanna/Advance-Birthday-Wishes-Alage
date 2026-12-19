@@ -1,27 +1,26 @@
 /* =========================================================
-   P MODEL 6 — MOONLIT BLOSSOM TWILIGHT REVEAL & COUNTDOWN
-   Unified Twilight-Plum · Blossom-Blush · Moonlight-Pearl Palette
-   ZERO BROWN TONES · Uniform Heading Color · Horology Dials
+   SAPPHIRE & CELESTIAL GOLD — MOONLIT GOLDEN LOVE-NECKLACE
+   One-of-a-Kind Draped Chain · 4 Crescent-Cradled Orbital Charms
+   Wish Controls Straight Beside Wishes · Playfair Display Numerals
+   ALL Decorative Hearts Blink (Zero Effect on Unicode Emojis)
    ========================================================= */
 
 .ms-gift-root:has(.ms-reveal-stage) {
   min-height: 100svh;
   justify-content: flex-start;
-  padding: clamp(0.85rem, 2.5vh, 2rem) clamp(0.75rem, 3vw, 2.25rem)
-    max(0.9rem, env(safe-area-inset-bottom));
+  padding: clamp(0.7rem, 2vh, 1.55rem) clamp(0.75rem, 3vw, 2.25rem)
+    max(0.8rem, env(safe-area-inset-bottom));
 }
 
-/* Full-Bleed Dreamy Moonlit Couple Silhouette Backdrop */
+/* Full-Bleed Realistic Sapphire & Celestial Gold Couple Backdrop (Slightly Elevated Bottom) */
 .ms-reveal-backdrop {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 1;
   overflow: hidden;
-  background:
-    radial-gradient(60% 50% at 50% 42%, rgba(114, 78, 152, 0.16) 0%, transparent 72%),
-    linear-gradient(180deg, #090b1d 0%, #100e28 60%, #08091a 100%);
-  animation: msBackdropReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: linear-gradient(180deg, #030716 0%, #091536 58%, #04091c 100%);
+  animation: msBackdropReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes msBackdropReveal {
@@ -33,32 +32,20 @@
   }
 }
 
-.ms-reveal-backdrop-picture {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.ms-reveal-backdrop-fill {
-  display: none;
-}
-
 .ms-reveal-backdrop-img {
   position: absolute;
-  inset: -6% 0 6% 0;
+  inset: -2% 0 2% 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 68%;
-  transform: scale(1.03);
-  transform-origin: 64% 100%;
+  object-position: 42% 72%;
+  transform: scale(1.02);
+  transform-origin: 42% 66%;
   opacity: 1;
-  filter: saturate(1.08) contrast(1.03) brightness(1.04);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+  filter: saturate(1.08) contrast(1.04) brightness(1.02);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
 }
 
 .ms-reveal-backdrop-scrim {
@@ -67,34 +54,63 @@
   background:
     linear-gradient(
       180deg,
-      rgba(8, 10, 26, 0.42) 0%,
-      rgba(12, 12, 32, 0.1) 20%,
-      rgba(14, 12, 34, 0.02) 44%,
-      rgba(12, 12, 32, 0.04) 70%,
-      rgba(10, 10, 28, 0.12) 88%,
-      rgba(8, 8, 24, 0.24) 100%
+      rgba(3, 8, 24, 0.46) 0%,
+      rgba(5, 12, 34, 0.08) 22%,
+      rgba(5, 12, 34, 0.02) 48%,
+      rgba(5, 12, 34, 0.1) 76%,
+      rgba(3, 7, 22, 0.44) 100%
     ),
-    radial-gradient(ellipse at center, transparent 58%, rgba(8, 8, 24, 0.24) 100%);
+    radial-gradient(ellipse at center, transparent 60%, rgba(3, 7, 22, 0.28) 100%);
 }
 
-/* Keep reveal sky completely clear — zero white veil over the silhouette */
-.p6-reveal-warm-veil {
-  display: none;
+/* Global Smooth Romantic Blink Animation for ALL Decorative Hearts (NEVER Emojis!) */
+@keyframes luvHeartBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 12px rgba(255, 228, 138, 1));
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(0.84);
+    filter: drop-shadow(0 0 3px rgba(244, 206, 112, 0.35));
+  }
 }
 
-/* Stage layout: Crest near top, unobstructed couple silhouette center, dock bottom */
+.luv-blink-svg-heart {
+  animation: luvHeartBlink 1.55s ease-in-out infinite;
+}
+
+.luv-blink-sym-heart {
+  display: inline-block;
+  color: #f8d886;
+  text-shadow: 0 0 10px rgba(255, 224, 130, 0.92);
+  animation: luvHeartBlink 1.55s ease-in-out infinite;
+}
+
+/* Stagger alternating heart blink phases gently for a twinkling jewel feel */
+.nk-chain-heart:nth-of-type(even) {
+  animation-delay: -0.75s;
+}
+
+.nk-charm--inner .nk-bail-heart {
+  animation-delay: -0.5s;
+}
+
+/* Stage layout */
 .ms-reveal-stage {
   position: relative;
   z-index: 20;
   display: flex;
   width: 100%;
-  max-width: 58rem;
-  min-height: calc(100svh - clamp(1.75rem, 5vh, 4rem));
+  max-width: 62rem;
+  min-height: calc(100svh - clamp(1.4rem, 4vh, 3.1rem));
   margin-inline: auto;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.65rem;
   animation: msRevealFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -109,24 +125,20 @@
   }
 }
 
-.ms-reveal-ambient-glow {
-  display: none;
-}
-
-/* Top Monogram Wax Seal Crest & Heading */
+/* Top Monogram Crest & Heading */
 .ms-reveal-header {
   display: flex;
   width: 100%;
-  max-width: 48rem;
+  max-width: 50rem;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: 0.2rem;
+  padding-top: 0.08rem;
 }
 
 .ms-reveal-crest {
   display: flex;
-  width: min(100%, 17.5rem);
+  width: min(100%, 19rem);
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
@@ -138,55 +150,55 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(248, 206, 228, 0.82) 50%,
-    rgba(248, 206, 228, 0.22) 100%
+    rgba(244, 213, 134, 0.88) 50%,
+    rgba(244, 213, 134, 0.22) 100%
   );
 }
 
 .ms-reveal-crest-line:last-child {
   background: linear-gradient(
     90deg,
-    rgba(248, 206, 228, 0.22) 0%,
-    rgba(248, 206, 228, 0.82) 50%,
+    rgba(244, 213, 134, 0.22) 0%,
+    rgba(244, 213, 134, 0.88) 50%,
     transparent 100%
   );
 }
 
 .ms-reveal-seal {
   display: flex;
-  height: 3.6rem;
-  width: 3.6rem;
+  height: 3.2rem;
+  width: 3.2rem;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  padding: 0.48rem;
-  border: 1px solid rgba(250, 208, 230, 0.72);
-  background: radial-gradient(circle at 32% 28%, rgba(102, 52, 138, 0.86), rgba(34, 18, 62, 0.92));
+  padding: 0.42rem;
+  border: 1.5px solid rgba(248, 220, 142, 0.84);
+  background: radial-gradient(circle at 32% 28%, rgba(34, 72, 154, 0.9), rgba(8, 20, 52, 0.95));
   box-shadow:
-    0 8px 22px rgba(14, 7, 30, 0.58),
-    0 0 22px rgba(242, 169, 203, 0.36),
-    inset 0 1px 0 rgba(255, 242, 250, 0.4);
+    0 8px 24px rgba(2, 6, 20, 0.68),
+    0 0 24px rgba(244, 210, 122, 0.36),
+    inset 0 1px 0 rgba(255, 246, 214, 0.44);
 }
 
 .ms-pb-logo--reveal {
   filter:
-    drop-shadow(0 2px 8px rgba(14, 6, 30, 0.8))
-    drop-shadow(0 0 12px rgba(248, 194, 224, 0.55));
+    drop-shadow(0 2px 8px rgba(2, 6, 20, 0.85))
+    drop-shadow(0 0 12px rgba(244, 210, 122, 0.58));
 }
 
 .ms-reveal-dedication {
-  margin: 0.85rem 0 0;
+  margin: 0.55rem 0 0;
   font-family: var(--ms-font-crest);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #f8b8d6;
+  color: #f4d586;
   text-shadow:
-    0 2px 14px rgba(10, 6, 26, 0.98),
-    0 0 18px rgba(244, 152, 198, 0.58),
-    0 0 32px rgba(226, 128, 184, 0.28);
+    0 2px 14px rgba(2, 6, 20, 0.98),
+    0 0 18px rgba(244, 204, 108, 0.56),
+    0 0 32px rgba(212, 166, 72, 0.26);
 }
 
 .ms-reveal-tight-tail {
@@ -194,23 +206,22 @@
   font-style: normal;
 }
 
-/* Uniform color across ENTIRE heading with soft romantic Fraunces display serif */
 .ms-reveal-title {
-  margin: 0.62rem 0 0;
-  max-width: 48rem;
+  margin: 0.42rem 0 0;
+  max-width: 50rem;
   font-family: 'Fraunces', Georgia, serif;
   font-variation-settings: 'opsz' 36, 'SOFT' 100;
-  font-size: clamp(1.14rem, 2.15vw, 1.84rem);
+  font-size: clamp(1.04rem, 1.9vw, 1.64rem);
   font-style: normal;
   font-weight: 400;
-  line-height: 1.38;
+  line-height: 1.35;
   letter-spacing: 0.005em;
-  color: #edd8f8;
+  color: #eef4ff;
   text-wrap: balance;
   text-shadow:
-    0 2px 16px rgba(10, 6, 26, 0.98),
-    0 0 20px rgba(232, 168, 224, 0.46),
-    0 0 34px rgba(186, 134, 226, 0.24);
+    0 2px 16px rgba(2, 6, 20, 0.98),
+    0 0 22px rgba(142, 186, 255, 0.46),
+    0 0 34px rgba(244, 210, 122, 0.22);
 }
 
 .ms-reveal-title-accent {
@@ -220,149 +231,192 @@
 }
 
 /* =========================================================
-   MOONLIT TWILIGHT ATELIER KEEPSAKE DOCK
+   MOONLIT GOLDEN LOVE-NECKLACE SANCTUARY
    ========================================================= */
-.ms-reveal-tray.p6-reveal-dock {
+.ms-reveal-tray.nk-sanctuary {
   position: relative;
   display: flex;
   width: 100%;
+  max-width: 53rem;
   margin-top: auto;
   flex-direction: column;
   align-items: center;
   gap: 0.65rem;
-  overflow: hidden;
-  border-radius: 24px 24px 18px 18px;
-  border: 1px solid rgba(248, 206, 232, 0.52);
-  padding: 0.95rem 1.35rem 0.82rem;
+  padding: 1.2rem clamp(0.85rem, 2.6vw, 1.6rem) 0.85rem;
+  border-radius: 38px 38px 24px 24px;
+  border: 1.25px solid rgba(250, 222, 146, 0.64);
   background:
-    radial-gradient(96% 85% at 50% 0%, rgba(236, 174, 212, 0.14) 0%, transparent 58%),
-    radial-gradient(88% 90% at 88% 92%, rgba(118, 72, 168, 0.18) 0%, transparent 62%),
+    radial-gradient(72% 60% at 50% 0%, rgba(255, 232, 168, 0.16) 0%, transparent 62%),
+    radial-gradient(84% 70% at 50% 100%, rgba(74, 128, 236, 0.18) 0%, transparent 64%),
     linear-gradient(
-      172deg,
-      rgba(28, 18, 54, 0.82) 0%,
-      rgba(15, 10, 34, 0.91) 56%,
-      rgba(8, 7, 20, 0.96) 100%
+      174deg,
+      rgba(15, 34, 80, 0.82) 0%,
+      rgba(7, 17, 46, 0.91) 56%,
+      rgba(4, 10, 28, 0.96) 100%
     );
   box-shadow:
-    0 28px 66px rgba(10, 5, 24, 0.78),
-    inset 0 1px 0 rgba(255, 246, 252, 0.36),
-    inset 0 0 42px rgba(236, 172, 214, 0.12);
-  backdrop-filter: blur(16px);
+    0 26px 64px rgba(2, 5, 16, 0.82),
+    0 0 42px rgba(244, 210, 122, 0.14),
+    inset 0 1.5px 0 rgba(255, 248, 222, 0.44),
+    inset 0 0 38px rgba(108, 158, 255, 0.08);
+  backdrop-filter: blur(20px);
 }
 
-.p6-reveal-dock::before {
-  content: '';
+/* Top Centered Blinking Gold Heart Wing Crest */
+.nk-top-crest {
   position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='110' height='110' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-}
-
-/* Top Crest Hairline Fillet with Diamond */
-.p6-dock-crest-rule {
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  display: flex;
+  top: -13px;
+  left: 50%;
+  display: inline-flex;
   align-items: center;
-  transform: translateY(-50%);
+  gap: 0.55rem;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
-.p6-dock-crest-line {
+.nk-crest-wing {
+  width: 60px;
   height: 1.5px;
-  flex: 1;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 224, 240, 0.92) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent, rgba(252, 224, 152, 0.95), transparent);
 }
 
-.p6-dock-crest-gem {
-  width: 8px;
-  height: 8px;
-  transform: rotate(45deg);
-  border: 1px solid #fff8fc;
-  background: #f2a9cb;
-  box-shadow: 0 0 14px rgba(247, 186, 218, 0.9);
+.nk-crest-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(255, 242, 196, 0.9);
+  background: radial-gradient(circle at 35% 30%, #2a54b0 0%, #0e2254 70%, #06102c 100%);
+  box-shadow:
+    0 4px 14px rgba(2, 6, 20, 0.65),
+    0 0 18px rgba(248, 214, 124, 0.62);
 }
 
-/* Delicate Pearl-Blush Corner Brackets */
-.p6-dock-corner {
+.nk-crest-heart {
+  width: 13px;
+  height: 13px;
+}
+
+/* Corner Gold Filigree Accents */
+.nk-corner {
   position: absolute;
   width: 14px;
   height: 14px;
-  border-color: rgba(250, 206, 230, 0.6);
+  border-color: rgba(248, 218, 138, 0.68);
   pointer-events: none;
 }
 
-.p6-dock-corner--tl {
-  top: 10px;
-  left: 10px;
+.nk-corner--tl {
+  top: 12px;
+  left: 14px;
   border-top: 1.5px solid;
   border-left: 1.5px solid;
-  border-top-left-radius: 6px;
+  border-top-left-radius: 8px;
 }
 
-.p6-dock-corner--tr {
-  top: 10px;
-  right: 10px;
+.nk-corner--tr {
+  top: 12px;
+  right: 14px;
   border-top: 1.5px solid;
   border-right: 1.5px solid;
-  border-top-right-radius: 6px;
+  border-top-right-radius: 8px;
 }
 
-.p6-dock-corner--bl {
-  bottom: 10px;
-  left: 10px;
+.nk-corner--bl {
+  bottom: 11px;
+  left: 14px;
   border-bottom: 1.5px solid;
   border-left: 1.5px solid;
   border-bottom-left-radius: 6px;
 }
 
-.p6-dock-corner--br {
-  bottom: 10px;
-  right: 10px;
+.nk-corner--br {
+  bottom: 11px;
+  right: 14px;
   border-bottom: 1.5px solid;
   border-right: 1.5px solid;
   border-bottom-right-radius: 6px;
 }
 
 /* =========================================================
-   WORD-BY-WORD WISH ANIMATION + COLOR-COORDINATED ECG
+   WISH ROW WITH < > BUTTONS STRAIGHT BESIDE THE WISHES BOX
    ========================================================= */
-.ms-reveal-message-row {
-  --p6-wish-accent: #f2a9cb;
-  --p6-wish-glow: rgba(242, 169, 203, 0.56);
+.nk-wish-controls {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   width: 100%;
   align-items: center;
+  gap: clamp(0.45rem, 1.3vw, 0.8rem);
+}
+
+.nk-nav-btn {
+  display: inline-flex;
+  height: 2.55rem;
+  width: 2.55rem;
+  flex: 0 0 auto;
+  align-items: center;
   justify-content: center;
-  gap: clamp(0.5rem, 1.5vw, 1rem);
-  min-height: 3.1rem;
+  border-radius: 50%;
+  border: 1.25px solid rgba(252, 224, 152, 0.72);
+  background: radial-gradient(circle at 30% 28%, rgba(30, 64, 142, 0.88), rgba(7, 18, 48, 0.94));
+  color: #fff6dc;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.36),
+    0 8px 20px rgba(2, 6, 20, 0.55);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.nk-nav-btn:hover {
+  transform: scale(1.1);
+  border-color: rgba(255, 248, 218, 0.98);
+  box-shadow: 0 0 24px rgba(244, 210, 122, 0.58);
+}
+
+.ms-reveal-arrow-icon {
+  height: 1.12rem;
+  width: 1.12rem;
+}
+
+.ms-reveal-message-row.nk-wish-bay {
+  --p6-wish-accent: #f4d586;
+  --p6-wish-glow: rgba(244, 210, 122, 0.58);
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 1.4vw, 0.85rem);
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 218, 138, 0.34);
+  background:
+    radial-gradient(70% 100% at 50% 50%, rgba(244, 210, 122, 0.1) 0%, transparent 72%),
+    rgba(6, 16, 44, 0.66);
+  box-shadow: inset 0 1px 8px rgba(2, 6, 20, 0.45);
 }
 
 .ms-reveal-message {
   flex: 0 1 auto;
   width: max-content;
-  max-width: min(36rem, calc(100% - 210px));
+  max-width: min(32rem, calc(100% - 170px));
   margin: 0;
   font-family: var(--ms-font-display);
-  font-size: clamp(1.22rem, 2.25vw, 1.68rem);
+  font-size: clamp(1.14rem, 2.05vw, 1.54rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.28;
   text-align: center;
-  color: #fff8fc;
+  color: #fffaf0;
   text-shadow:
     0 2px 16px var(--p6-wish-glow),
-    0 1px 4px rgba(14, 7, 30, 0.88);
+    0 1px 4px rgba(2, 6, 20, 0.92);
   text-wrap: balance;
   opacity: 0;
   transform: translateY(6px);
@@ -403,13 +457,13 @@
   font-style: normal;
 }
 
-/* Color-Coordinated Dual Heartbeat ECG */
+/* Color-Coordinated Dual Heartbeat ECG (SVG heart blinks smoothly!) */
 .ms-reveal-heartbeat {
   position: relative;
   display: flex;
   flex: 1 1 0;
-  min-width: 5.5rem;
-  max-width: 15rem;
+  min-width: 3.8rem;
+  max-width: 11.5rem;
   align-items: center;
   color: var(--p6-wish-accent);
   opacity: 0.96;
@@ -428,7 +482,7 @@
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  height: 34px;
+  height: 26px;
   overflow: hidden;
 }
 
@@ -472,11 +526,11 @@
 }
 
 .ms-reveal-heartbeat-wing-base {
-  opacity: 0.45;
+  opacity: 0.48;
 }
 
 .ms-reveal-heartbeat-wing-pulse {
-  background-color: #fff8fc;
+  background-color: #fffaf0;
   filter: drop-shadow(0 0 5px var(--p6-wish-glow));
   clip-path: inset(0 100% 0 0);
 }
@@ -524,28 +578,29 @@
 .ms-reveal-heartbeat-heart {
   display: block;
   flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   overflow: visible;
-  filter: drop-shadow(0 0 7px var(--p6-wish-glow));
+  filter: drop-shadow(0 0 8px var(--p6-wish-glow));
+  animation: luvHeartBlink 1.55s ease-in-out infinite;
 }
 
 .ms-reveal-heartbeat-wave {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .ms-reveal-heartbeat-trace {
   fill: none;
-  stroke: #fff9fc;
-  stroke-width: 2.1;
+  stroke: #fffdf4;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.96;
+  opacity: 0.98;
   filter: drop-shadow(0 0 6px var(--p6-wish-glow));
   stroke-dasharray: 24 76;
   stroke-dashoffset: 100;
@@ -575,435 +630,291 @@
   }
 }
 
-/* Hairline Blossom-Pearl Divider */
-.ms-reveal-divider {
+/* Level grounded orbital progress row (no hanging droop!) */
+.nk-necklace-stage {
   position: relative;
-  z-index: 1;
-  display: flex;
-  width: min(100%, 26rem);
-  align-items: center;
-  gap: 0.75rem;
+  width: 100%;
+  padding: 0.9rem 0.25rem 0.45rem;
 }
 
-.ms-reveal-divider-rule {
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(246, 200, 226, 0.54) 50%,
-    transparent 100%
-  );
-}
-
-.ms-reveal-divider-diamond {
-  height: 6px;
-  width: 6px;
-  transform: rotate(45deg);
-  border: 1px solid rgba(255, 238, 248, 0.88);
-  background: rgba(242, 169, 203, 0.65);
-  box-shadow: 0 0 10px rgba(244, 178, 212, 0.7);
-}
-
-/* =========================================================
-   MOONLIT HOROLOGY MEDALLION COUNTDOWN
-   ========================================================= */
-.ms-reveal-timer-row {
+.nk-charms-row {
   position: relative;
   z-index: 1;
   display: flex;
   width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.65rem, 2.2vw, 1.4rem);
+  gap: clamp(0.45rem, 2vw, 1.45rem);
 }
 
-.ms-reveal-nav-arrow {
-  display: inline-flex;
-  height: 2.9rem;
-  width: 2.9rem;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(248, 202, 228, 0.62);
-  background: radial-gradient(circle at 30% 28%, rgba(92, 48, 126, 0.84), rgba(28, 16, 52, 0.92));
-  color: #fff2f9;
-  cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 242, 250, 0.34),
-    0 8px 22px rgba(14, 7, 30, 0.52);
-  transition:
-    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms ease,
-    box-shadow 220ms ease;
-}
-
-.ms-reveal-nav-arrow:hover {
-  transform: scale(1.08);
-  border-color: rgba(255, 236, 246, 0.98);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 252, 0.48),
-    0 0 24px rgba(242, 169, 203, 0.46);
-}
-
-.ms-reveal-nav-arrow:focus-visible {
-  outline: 2px solid #fbd3e4;
-  outline-offset: 3px;
-}
-
-.ms-reveal-arrow-icon {
-  height: 1.15rem;
-  width: 1.15rem;
-}
-
-.ms-reveal-timer-grid {
-  display: grid;
-  flex: 0 1 38rem;
-  min-width: 0;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.6rem, 2.2vw, 1.35rem);
-  justify-items: center;
-}
-
-.p6-horology-dial {
+/* Individual Level Orbital Progress Ring */
+.nk-charm {
   position: relative;
+  width: clamp(4.85rem, 12vw, 6.85rem);
+  height: clamp(4.85rem, 12vw, 6.85rem);
   display: flex;
-  width: min(100%, 7.4rem);
-  aspect-ratio: 1 / 1;
-  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nk-charm:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+/* Golden bail hook & blinking heart clasp perched atop every charm */
+.nk-bail {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 240, 192, 0.88);
+  background: radial-gradient(circle at 35% 30%, #2a54b0 0%, #0d2152 70%, #050f2b 100%);
+  box-shadow:
+    0 3px 10px rgba(2, 6, 20, 0.65),
+    0 0 14px rgba(248, 214, 124, 0.6);
+}
+
+.nk-bail-heart {
+  width: 11px;
+  height: 11px;
+}
+
+/* Orbital Golden Progress Ring SVG */
+.nk-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(244, 210, 122, 0.32));
+}
+
+.nk-progress-arc {
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Luminous Frosted Sapphire Charm Core */
+.nk-core {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
-  border-radius: 50%;
-  border: 1.5px solid rgba(252, 212, 236, 0.72);
+  gap: 0.1rem;
+  border: 1px solid rgba(248, 218, 138, 0.36);
   background:
-    radial-gradient(circle at 32% 24%, rgba(248, 194, 228, 0.24) 0%, transparent 56%),
-    radial-gradient(circle at 50% 60%, #2d1950 0%, #140c2a 68%, #090616 100%);
+    radial-gradient(circle at 34% 24%, rgba(255, 238, 184, 0.24) 0%, transparent 58%),
+    radial-gradient(circle at 50% 62%, #183576 0%, #0a1840 68%, #040a20 100%);
   box-shadow:
-    0 12px 28px rgba(10, 5, 24, 0.66),
-    0 0 26px rgba(242, 172, 218, 0.28),
-    inset 0 2px 6px rgba(255, 244, 252, 0.28),
-    inset 0 -8px 16px rgba(10, 4, 24, 0.56);
-  padding: 0.6rem;
-  overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    inset 0 2px 6px rgba(255, 248, 222, 0.32),
+    inset 0 -8px 16px rgba(2, 6, 20, 0.6),
+    0 10px 26px rgba(2, 6, 20, 0.66);
 }
 
-.p6-horology-dial:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 232, 246, 0.9);
-  box-shadow:
-    0 16px 34px rgba(12, 6, 28, 0.68),
-    0 0 28px rgba(242, 169, 203, 0.36),
-    inset 0 2px 8px rgba(255, 244, 250, 0.3);
-}
-
-.p6-dial-ticks {
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    from 0deg,
-    rgba(250, 210, 234, 0.54) 0deg 1.6deg,
-    transparent 1.6deg 15deg
-  );
-  -webkit-mask-image: radial-gradient(circle, transparent 62%, #000 63%, #000 72%, transparent 73%);
-  mask-image: radial-gradient(circle, transparent 62%, #000 63%, #000 72%, transparent 73%);
-  pointer-events: none;
-  opacity: 0.7;
-}
-
-.p6-dial-inner-ring {
-  position: absolute;
-  inset: 9px;
-  border-radius: 50%;
-  border: 1px solid rgba(246, 198, 228, 0.28);
-  pointer-events: none;
-}
-
-.ms-reveal-timer-number {
-  position: relative;
-  z-index: 1;
-  font-family: var(--ms-font-crest);
-  font-size: clamp(1.45rem, 3.2vw, 2.35rem);
-  font-weight: 600;
+/* Smooth bold-stroke luxury serif: DM Serif Display with 3D Roll Animation */
+.nk-number {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.62rem, 3.35vw, 2.42rem);
+  font-weight: 400;
+  font-style: normal;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  letter-spacing: 0.04em;
-  background: linear-gradient(180deg, #ffffff 0%, #ffeef7 56%, #f2b4da 100%);
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #ffffff 0%, #fff4ce 52%, #e8bc58 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 16px rgba(242, 169, 203, 0.65));
-  animation: p6DigitFlip 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 14px rgba(244, 210, 122, 0.62));
+  animation: nkDigitRoll 520ms cubic-bezier(0.22, 1.18, 0.36, 1) both;
 }
 
-@keyframes p6DigitFlip {
+@keyframes nkDigitRoll {
   0% {
-    opacity: 0.35;
-    transform: translateY(-5px) scale(0.95);
+    opacity: 0;
+    transform: perspective(260px) rotateX(-72deg) translateY(10px) scale(0.86);
+    filter: blur(2.5px) drop-shadow(0 0 22px rgba(255, 232, 160, 0.95));
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(260px) rotateX(10deg) translateY(-1.5px) scale(1.07);
+    filter: blur(0) drop-shadow(0 0 24px rgba(255, 228, 148, 0.92));
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: perspective(260px) rotateX(0deg) translateY(0) scale(1);
+    filter: blur(0) drop-shadow(0 0 14px rgba(244, 210, 122, 0.62));
   }
 }
 
-.ms-reveal-timer-label {
-  position: relative;
-  z-index: 1;
+.nk-label {
   font-family: var(--ms-font-sans);
-  font-size: 0.56rem;
+  font-size: 0.48rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   line-height: 1.2;
-  color: #f9dced;
+  color: #e2edff;
 }
 
-/* Target Date Footer */
-.ms-reveal-target-date {
-  position: relative;
-  z-index: 1;
-  margin: 0;
+.nk-chain-heart {
+  font-size: 0.86rem;
+  user-select: none;
+}
+
+/* Integrated Target Date Line with Blinking Hearts */
+.nk-target-date {
+  margin: 0.42rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
   font-family: var(--ms-font-crest);
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.22em;
-  line-height: 1.35;
-  text-align: center;
+  line-height: 1.25;
   text-transform: uppercase;
-  color: rgba(255, 240, 249, 0.94);
+  color: rgba(255, 248, 222, 0.94);
+  text-align: center;
 }
 
-.ms-reveal-target-date span {
-  padding: 0 0.5rem;
-  color: #f2a9cb;
+.nk-date-dot {
+  color: #f4d586;
 }
 
 /* =========================================================
    RESPONSIVE RULES
    ========================================================= */
 @media (max-aspect-ratio: 4 / 5) {
-  /* Native 9:16 portrait sakura silhouette — crisp edge-to-edge with zero blur */
-  .ms-reveal-backdrop-fill {
-    display: none;
-  }
-
   .ms-reveal-backdrop-img {
-    position: absolute;
-    inset: -7% 0 7% 0;
-    width: 100%;
-    height: 100%;
-    transform: none;
-    object-fit: cover;
-    object-position: 50% 62%;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
-  }
-}
-
-@media (min-aspect-ratio: 3 / 5) and (max-aspect-ratio: 4 / 5) {
-  .ms-reveal-backdrop-img {
-    object-position: 50% 36%;
-  }
-}
-
-@media (min-aspect-ratio: 4 / 5) and (max-aspect-ratio: 6 / 5) {
-  .ms-reveal-backdrop-img {
-    object-fit: cover;
-    object-position: 78% 48%;
-    transform: scale(1.04);
-    transform-origin: 76% 44%;
-  }
-}
-
-@media (min-aspect-ratio: 2 / 1) {
-  .ms-reveal-backdrop-img {
-    object-fit: cover;
+    inset: -5% 0 5% 0;
     object-position: 50% 68%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
   }
 }
 
-/* Mobile Layout (<= 639px) */
 @media (max-width: 639px) {
   .ms-reveal-header {
-    padding-top: 0.35rem;
+    padding-top: 0.2rem;
   }
 
   .ms-reveal-seal {
-    height: 3.1rem;
-    width: 3.1rem;
-    padding: 0.42rem;
+    height: 2.95rem;
+    width: 2.95rem;
+    padding: 0.38rem;
   }
 
   .ms-reveal-dedication {
-    margin-top: 0.7rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    margin-top: 0.48rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
   }
 
   .ms-reveal-title {
-    margin-top: 0.5rem;
-    font-size: clamp(1.04rem, 4.1vw, 1.38rem);
-    line-height: 1.34;
+    margin-top: 0.34rem;
+    font-size: clamp(0.95rem, 3.8vw, 1.24rem);
+    line-height: 1.32;
   }
 
-  .ms-reveal-tray.p6-reveal-dock {
-    border-radius: 20px 20px 14px 14px;
-    gap: 0.46rem;
-    padding: 0.78rem 0.65rem 0.66rem;
+  .ms-reveal-tray.nk-sanctuary {
+    padding: 1.05rem 0.55rem 0.72rem;
+    border-radius: 26px 26px 18px 18px;
+    gap: 0.5rem;
   }
 
-  .ms-reveal-message-row {
-    min-height: 2.55rem;
-    gap: 0.35rem;
+  .nk-nav-btn {
+    height: 2.15rem;
+    width: 2.15rem;
+  }
+
+  .ms-reveal-message-row.nk-wish-bay {
+    padding: 0.38rem 0.55rem;
+    border-radius: 18px;
+    gap: 0.25rem;
   }
 
   .ms-reveal-message {
-    max-width: calc(100% - 130px);
-    font-size: clamp(1.02rem, 4.2vw, 1.22rem);
+    max-width: calc(100% - 92px);
+    font-size: clamp(0.94rem, 3.9vw, 1.14rem);
   }
 
   .ms-reveal-heartbeat {
-    min-width: 3.5rem;
+    min-width: 2.3rem;
   }
 
   .ms-reveal-heartbeat-wing {
-    height: 24px;
+    height: 18px;
   }
 
   .ms-reveal-heartbeat-heart {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
   }
 
-  .ms-reveal-timer-row {
-    gap: 0.45rem;
+  .nk-chain-svg {
+    display: none;
   }
 
-  .ms-reveal-nav-arrow {
-    height: 2.45rem;
-    width: 2.45rem;
-  }
-
-  .ms-reveal-timer-grid {
+  .nk-charms-row {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-    max-width: 14.5rem;
+    justify-items: center;
+    gap: 0.9rem 0.85rem;
+    max-width: 13.5rem;
   }
 
-  .p6-horology-dial {
+  .nk-charm--outer,
+  .nk-charm--inner {
+    transform: none;
+  }
+
+  .nk-charm {
     width: 5.15rem;
-    aspect-ratio: 1 / 1;
-    padding: 0.35rem;
+    height: 5.15rem;
   }
 
-  .p6-dial-inner-ring {
-    inset: 6px;
+  .nk-chain-heart {
+    display: none;
   }
 
-  .ms-reveal-timer-number {
-    font-size: clamp(1.38rem, 6.2vw, 1.68rem);
+  .nk-number {
+    font-size: 1.56rem;
   }
 
-  .ms-reveal-timer-label {
-    font-size: 0.5rem;
+  .nk-label {
+    font-size: 0.42rem;
+  }
+
+  .nk-target-date {
+    font-size: 0.56rem;
     letter-spacing: 0.14em;
-  }
-
-  .ms-reveal-target-date {
-    font-size: 0.62rem;
-    letter-spacing: 0.14em;
+    margin-top: 0.2rem;
   }
 }
 
-/* Ultra-narrow phones (<= 375px) */
-@media (max-width: 375px) {
-  .ms-reveal-message {
-    max-width: calc(100% - 108px);
-    font-size: 0.98rem;
-  }
-
-  .ms-reveal-heartbeat {
-    min-width: 2.9rem;
-  }
-
-  .ms-reveal-heartbeat-wing {
-    height: 20px;
-  }
-
-  .ms-reveal-heartbeat-heart {
-    width: 20px;
-    height: 20px;
-  }
-
-  .ms-reveal-nav-arrow {
-    height: 2.25rem;
-    width: 2.25rem;
-  }
-
-  .p6-horology-dial {
-    width: 4.7rem;
-  }
-}
-
-/* Short Landscape Viewports (<= 580px height) */
 @media (max-height: 580px) {
-  .ms-gift-root:has(.ms-reveal-stage) {
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-  }
-
-  .ms-reveal-stage {
-    min-height: calc(100svh - 1.2rem);
-    gap: 0.45rem;
-  }
-
   .ms-reveal-crest {
     display: none;
   }
 
-  .ms-reveal-dedication {
-    margin-top: 0;
-    font-size: 0.64rem;
-  }
-
   .ms-reveal-title {
-    margin-top: 0.25rem;
-    font-size: clamp(1.05rem, 2.2vw, 1.38rem);
-  }
-
-  .ms-reveal-tray.p6-reveal-dock {
-    gap: 0.5rem;
-    padding: 0.85rem 1rem 0.7rem;
-  }
-
-  .ms-reveal-message-row {
-    min-height: 2rem;
-  }
-
-  .ms-reveal-message {
-    font-size: clamp(1.02rem, 2vw, 1.22rem);
-  }
-
-  .ms-reveal-timer-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.65rem;
-  }
-
-  .p6-horology-dial {
-    width: 4.9rem;
-    padding: 0.3rem;
-  }
-
-  .ms-reveal-timer-number {
-    font-size: 1.35rem;
-  }
-
-  .ms-reveal-target-date {
-    font-size: 0.6rem;
+    margin-top: 0.18rem;
+    font-size: clamp(0.98rem, 2vw, 1.24rem);
   }
 }
 
@@ -1011,7 +922,10 @@
   .ms-reveal-backdrop,
   .ms-reveal-stage,
   .p6-wish-word,
-  .ms-reveal-timer-number {
+  .nk-number,
+  .luv-blink-svg-heart,
+  .luv-blink-sym-heart,
+  .ms-reveal-heartbeat-heart {
     animation: none !important;
   }
   .ms-reveal-heartbeat-trace,
@@ -1021,7 +935,8 @@
     opacity: 0;
   }
   .ms-reveal-message,
-  .ms-reveal-nav-arrow {
+  .nk-nav-btn,
+  .nk-progress-arc {
     transition-duration: 0.01ms !important;
   }
 }

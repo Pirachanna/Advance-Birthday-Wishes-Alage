@@ -9,20 +9,20 @@ export default function App() {
   return (
     <main>
       <GiftBox
-        title={`Oii En Alagu Kutty Papa...${emojis.outerTitle}`}
-        invitationText={`I Love You Bhuvaneswariii Papa...${emojis.outerCaption}`}
-        buttonLabel={`Open Panri Ivaley...${emojis.openButton}`}
+        title={`Oii En Kutty Alagi...${emojis.outerTitle}`}
+        invitationText={`I Love You Ammu Kutty...${emojis.outerCaption}`}
+        buttonLabel={`Open Pannuga Chellame...${emojis.openButton}`}
         hintText=""
         untyingText=""
         openingText=""
         watchText=""
         sealMonogram="PB"
-        sealLabel={`I LOVE YOU BHUVANA...${emojis.cardLove}`}
+        sealLabel="I LOVE YOU HERMY ALAGI...🥰"
         enableSound={false}
       >
         <BirthdayReveal
           sealMonogram="PB"
-          sealLabel={`I LOVE YOU BUJJI KUTTY...${emojis.revealLove}`}
+          sealLabel="AMMADI I LOVE YOU...💋"
           headingEmoji={emojis.revealHeading}
         />
       </GiftBox>

@@ -3,8 +3,8 @@ import PBHeartLogo from '../PBHeartLogo.tsx';
 import './BirthdayReveal.css';
 
 const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
-const REVEAL_BACKDROP_SRC = './src/assets/images/p6_reveal_hiphold_final_pc_1797672200000.jpg';
-const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/p6_reveal_hiphold_v2_mob_1797672300000.jpg';
+const REVEAL_BACKDROP_SRC = './src/assets/images/sapphire_gold_reveal_pc.jpg';
+const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/sapphire_gold_reveal_mob.jpg';
 
 const MESSAGES = [
   'Advance Happy Birthday Hermy Alagi',
@@ -57,11 +57,26 @@ function pickNextWishLoveEmoji(previousDisplayed, previousForWish) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-/* Romantic Moonlit Blossom-Rose & Lavender hue rotation (Zero Brown/Orange) */
-const WISH_ACCENT_HUES = [332, 306, 342, 288, 324, 336, 298, 348, 316, 282];
+/* Sapphire & Celestial Gold hue rotation */
+const WISH_ACCENT_HUES = [42, 46, 212, 38, 200, 48, 218, 36, 44, 206];
 
 /**
- * Color-coordinated Heartbeat ECG wing accent.
+ * Blinking golden SVG heart clasp / emblem (never touches Unicode emojis).
+ * @param {{ className?: string }} props
+ */
+function GoldenHeart({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 22" className={`luv-blink-svg-heart ${className}`} aria-hidden="true">
+      <path
+        d="M12 20.2 C12 20.2, 2.2 13.7, 2.2 7.2 C2.2 3.8, 4.8 1.5, 7.9 1.5 C9.8 1.5, 11.4 2.5, 12 4.1 C12.6 2.5, 14.2 1.5, 16.1 1.5 C19.2 1.5, 21.8 3.8, 21.8 7.2 C21.8 13.7, 12 20.2, 12 20.2 Z"
+        fill="url(#nk-heart-gold)"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Color-coordinated Heartbeat ECG wing accent (SVG heart blinks too!).
  * @param {{ side: 'left' | 'right' }} props
  */
 function HeartbeatAccent({ side }) {
@@ -114,9 +129,75 @@ function ChevronIcon({ direction }) {
 }
 
 /**
- * P Model 6 — Nocturne Rose-Gold Atelier Birthday Reveal & Astronomical Horology Countdown.
- * Preserves 100% of existing text, all 30 wishes verbatim in original order,
- * exact emoji shuffle, 4500ms cadence, target date, and dual heartbeat ECG animations.
+ * One-of-a-kind Moonlit Golden Love-Necklace Countdown Charm.
+ * Features an open crescent-cradled sapphire glass pendant with a live sweeping
+ * SVG progress filament and blinking golden heart clasp at its bail.
+ *
+ * @param {{ label: string, value: number, fraction: number, offsetClass: string }} props
+ */
+function NecklaceCharm({ label, value, fraction, offsetClass }) {
+  const formatted = String(value).padStart(2, '0');
+  const radius = 44;
+  const circ = 2 * Math.PI * radius;
+  const dashOffset = circ * (1 - Math.max(0.05, Math.min(1, fraction)));
+
+  return (
+    <article
+      className={`nk-charm ${offsetClass}`}
+      aria-label={`${value} ${label.toLowerCase()}`}
+    >
+      {/* Golden bail hook + blinking heart clasp attaching to the draped chain */}
+      <span className="nk-bail" aria-hidden="true">
+        <GoldenHeart className="nk-bail-heart" />
+      </span>
+
+      {/* Sculpted Crescent-Moon & Orbital Progress Ring SVG */}
+      <svg viewBox="0 0 104 104" className="nk-ring-svg" aria-hidden="true">
+        <circle
+          cx="52"
+          cy="52"
+          r={radius}
+          fill="none"
+          stroke="rgba(164, 198, 255, 0.22)"
+          strokeWidth="1.6"
+        />
+        <circle
+          cx="52"
+          cy="52"
+          r={radius}
+          fill="none"
+          stroke="url(#nk-arc-gold)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeDasharray={circ}
+          strokeDashoffset={dashOffset}
+          transform="rotate(-90 52 52)"
+          className="nk-progress-arc"
+        />
+        {/* Delicate tilted inner crescent halo */}
+        <path
+          d="M22 68 A34 34 0 0 0 82 68"
+          fill="none"
+          stroke="rgba(255, 232, 168, 0.52)"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      {/* Luminous Frosted Sapphire Charm Core with Playfair Display 3D-Rolling Numerals */}
+      <div className="nk-core">
+        <span className="nk-number" key={`${label}-${formatted}`}>
+          {formatted}
+        </span>
+        <span className="nk-label">{label}</span>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Sapphire & Celestial Gold Birthday Reveal — Moonlit Golden Love-Necklace Edition.
+ * Wishes navigation buttons sit straight beside the wishes bay.
  *
  * @param {object} [props]
  * @param {string} [props.sealMonogram]
@@ -125,7 +206,7 @@ function ChevronIcon({ direction }) {
  */
 export default function BirthdayReveal({
   sealMonogram = 'PB',
-  sealLabel = 'I LOVE YOU BUJJI KUTTY...💓',
+  sealLabel = 'AMMADI I LOVE YOU...💋',
   headingEmoji = '😘',
 } = {}) {
   const [remaining, setRemaining] = useState(() => Math.max(0, TARGET_TIME - Date.now()));
@@ -143,6 +224,10 @@ export default function BirthdayReveal({
   const messageIndexRef = useRef(0);
   const activeWishEmojiRef = useRef(activeWishEmoji);
   const lastEmojiByWishRef = useRef(new Map([[0, activeWishEmoji]]));
+  const messageRowRef = useRef(null);
+  const messageTextRef = useRef(null);
+  const switchTimeoutRef = useRef(null);
+  const rotationRef = useRef(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -155,10 +240,6 @@ export default function BirthdayReveal({
       window.removeEventListener('resize', syncOrientation);
     };
   }, []);
-  const messageRowRef = useRef(null);
-  const messageTextRef = useRef(null);
-  const switchTimeoutRef = useRef(null);
-  const rotationRef = useRef(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -257,11 +338,16 @@ export default function BirthdayReveal({
   }, [messageIndex]);
 
   const totalSeconds = Math.floor(remaining / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
   const units = [
-    ['DAYS', Math.floor(totalSeconds / 86400)],
-    ['HOURS', Math.floor((totalSeconds % 86400) / 3600)],
-    ['MINUTES', Math.floor((totalSeconds % 3600) / 60)],
-    ['SECONDS', totalSeconds % 60],
+    ['DAYS', days, Math.min(1, days / 365), 'nk-charm--outer'],
+    ['HOURS', hours, (24 - hours) / 24, 'nk-charm--inner'],
+    ['MINUTES', minutes, (60 - minutes) / 60, 'nk-charm--inner'],
+    ['SECONDS', seconds, (60 - seconds) / 60, 'nk-charm--outer'],
   ];
 
   const wishWords = MESSAGES[messageIndex].split(' ');
@@ -269,7 +355,23 @@ export default function BirthdayReveal({
 
   return (
     <>
-      {/* Romantic Couple Silhouette Backdrop (Full-Bleed Landscape PC / Native Portrait Mobile) */}
+      {/* Shared gradients for blinking gold hearts & orbital progress arcs */}
+      <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none' }} aria-hidden="true">
+        <defs>
+          <linearGradient id="nk-heart-gold" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stopColor="#FFFDF2" />
+            <stop offset="44%" stopColor="#FCE49C" />
+            <stop offset="100%" stopColor="#D69E3B" />
+          </linearGradient>
+          <linearGradient id="nk-arc-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFF8DC" />
+            <stop offset="52%" stopColor="#F4CA68" />
+            <stop offset="100%" stopColor="#C48F32" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      {/* Backdrop */}
       <div className="ms-reveal-backdrop" aria-hidden="true">
         {backdropReady && (
           <img
@@ -282,14 +384,10 @@ export default function BirthdayReveal({
           />
         )}
         <div className="ms-reveal-backdrop-scrim" />
-        <div className="p6-reveal-warm-veil" />
       </div>
 
       <section className="ms-reveal-stage p6-reveal-stage" aria-label="Midnight Surprise Birthday Countdown">
-        {/* Soft Rose-Gold Volumetric Ambient Glow behind bottom stage */}
-        <div className="ms-reveal-ambient-glow" aria-hidden="true" />
-
-        {/* Wax-Seal Monogram Crest & Dedication Header */}
+        {/* Top Wax-Seal Monogram Crest & Updated Heading Texts */}
         <header className="ms-reveal-header">
           <div className="ms-reveal-crest" aria-hidden="true">
             <span className="ms-reveal-crest-line" />
@@ -297,8 +395,8 @@ export default function BirthdayReveal({
               {sealMonogram === 'PB' ? (
                 <PBHeartLogo
                   className="ms-pb-logo ms-pb-logo--reveal"
-                  primaryColor="#FFF7FC"
-                  accentColor="#F2A9CB"
+                  primaryColor="#FFFAF0"
+                  accentColor="#F4D586"
                 />
               ) : (
                 sealMonogram
@@ -321,105 +419,79 @@ export default function BirthdayReveal({
           </p>
 
           <h1 className="ms-reveal-title">
-            Oii En Alagiye eppadi en papa piranthanaal varum nu yengikitey iruka{' '}
+            Oii en papa kutty eh eppa en alagi piranthanaal varum nu kathukitey iruka{' '}
             <span className="ms-reveal-title-accent">
-              di ennavaley<span className="ms-reveal-tight-tail">...{headingEmoji}</span>
+              di ma<span className="ms-reveal-tight-tail">...{headingEmoji}</span>
             </span>
           </h1>
         </header>
 
-        {/* P Model 6 Open Atelier Keepsake Dock (Unobstructed Silhouette Sky Above) */}
-        <div className="ms-reveal-tray p6-reveal-dock" role="region" aria-label="Birthday countdown">
-          {/* Top Champagne Rose-Gold Crest Fillet with Centerpiece Diamond */}
-          <div className="p6-dock-crest-rule" aria-hidden="true">
-            <span className="p6-dock-crest-line" />
-            <span className="p6-dock-crest-gem" />
-            <span className="p6-dock-crest-line" />
-          </div>
+        {/* One-of-a-Kind Moonlit Golden Love-Necklace Sanctuary */}
+        <div className="ms-reveal-tray nk-sanctuary" role="region" aria-label="Birthday countdown">
+          {/* Top Centered Blinking Heart Wing Crest */}
+          <span className="nk-top-crest" aria-hidden="true">
+            <span className="nk-crest-wing" />
+            <span className="nk-crest-badge">
+              <GoldenHeart className="nk-crest-heart" />
+            </span>
+            <span className="nk-crest-wing" />
+          </span>
 
-          {/* Corner Filigree Accents */}
-          <span className="p6-dock-corner p6-dock-corner--tl" aria-hidden="true" />
-          <span className="p6-dock-corner p6-dock-corner--tr" aria-hidden="true" />
-          <span className="p6-dock-corner p6-dock-corner--bl" aria-hidden="true" />
-          <span className="p6-dock-corner p6-dock-corner--br" aria-hidden="true" />
+          {/* Corner Gold Filigree Accents */}
+          <span className="nk-corner nk-corner--tl" aria-hidden="true" />
+          <span className="nk-corner nk-corner--tr" aria-hidden="true" />
+          <span className="nk-corner nk-corner--bl" aria-hidden="true" />
+          <span className="nk-corner nk-corner--br" aria-hidden="true" />
 
-          {/* Rotating Romantic Wishes with Word-by-Word Reveal & Coordinated Dual Heartbeat ECG */}
-          <div
-            ref={messageRowRef}
-            className="ms-reveal-message-row"
-            style={{
-              '--p6-wish-hue': `${activeHue}`,
-              '--p6-wish-accent': `hsl(${activeHue} 82% 79%)`,
-              '--p6-wish-glow': `hsla(${activeHue}, 90%, 76%, 0.56)`,
-            }}
-          >
-            <HeartbeatAccent side="left" />
-            <p
-              ref={messageTextRef}
-              key={messageIndex}
-              className={`ms-reveal-message ${messageVisible ? 'is-visible' : ''}`}
-              aria-live="polite"
-            >
-              “
-              {wishWords.map((word, wordIdx) => (
-                <Fragment key={`${messageIndex}-${wordIdx}`}>
-                  <span
-                    className="p6-wish-word"
-                    style={{ animationDelay: `${wordIdx * 55}ms` }}
-                  >
-                    {word}
-                  </span>{' '}
-                </Fragment>
-              ))}
-              <span
-                className="ms-reveal-message-emoji p6-wish-word"
-                style={{ animationDelay: `${wishWords.length * 55}ms` }}
-                aria-hidden="true"
-              >
-                {activeWishEmoji}
-              </span>
-              ”
-            </p>
-            <HeartbeatAccent side="right" />
-          </div>
-
-          {/* Hairline Champagne Divider */}
-          <div className="ms-reveal-divider" aria-hidden="true">
-            <span className="ms-reveal-divider-rule" />
-            <span className="ms-reveal-divider-diamond" />
-            <span className="ms-reveal-divider-rule" />
-          </div>
-
-          {/* Astronomical Horology Medallion Countdown flanked by Gilded Circular Arrows */}
-          <div className="ms-reveal-timer-row">
+          {/* WISH ROW WITH < > NAVIGATION BUTTONS STRAIGHT BESIDE THE WISHES BOX */}
+          <div className="nk-wish-controls">
             <button
               type="button"
               onClick={() => handleStepWish(-1)}
               aria-label="Previous wish"
               title="Previous wish"
-              className="ms-reveal-nav-arrow"
+              className="nk-nav-btn"
             >
               <ChevronIcon direction="prev" />
             </button>
 
-            <div className="ms-reveal-timer-grid" aria-label="Time remaining">
-              {units.map(([label, value]) => {
-                const formatted = String(value).padStart(2, '0');
-                return (
-                  <article
-                    className="ms-reveal-timer-unit p6-horology-dial"
-                    key={label}
-                    aria-label={`${value} ${label.toLowerCase()}`}
-                  >
-                    <span className="p6-dial-ticks" aria-hidden="true" />
-                    <span className="p6-dial-inner-ring" aria-hidden="true" />
-                    <span className="ms-reveal-timer-number" key={`${label}-${formatted}`}>
-                      {formatted}
-                    </span>
-                    <span className="ms-reveal-timer-label">{label}</span>
-                  </article>
-                );
-              })}
+            <div
+              ref={messageRowRef}
+              className="ms-reveal-message-row nk-wish-bay"
+              style={{
+                '--p6-wish-hue': `${activeHue}`,
+                '--p6-wish-accent': `hsl(${activeHue} 88% 82%)`,
+                '--p6-wish-glow': `hsla(${activeHue}, 92%, 76%, 0.58)`,
+              }}
+            >
+              <HeartbeatAccent side="left" />
+              <p
+                ref={messageTextRef}
+                key={messageIndex}
+                className={`ms-reveal-message ${messageVisible ? 'is-visible' : ''}`}
+                aria-live="polite"
+              >
+                “
+                {wishWords.map((word, wordIdx) => (
+                  <Fragment key={`${messageIndex}-${wordIdx}`}>
+                    <span
+                      className="p6-wish-word"
+                      style={{ animationDelay: `${wordIdx * 55}ms` }}
+                    >
+                      {word}
+                    </span>{' '}
+                  </Fragment>
+                ))}
+                <span
+                  className="ms-reveal-message-emoji p6-wish-word"
+                  style={{ animationDelay: `${wishWords.length * 55}ms` }}
+                  aria-hidden="true"
+                >
+                  {activeWishEmoji}
+                </span>
+                ”
+              </p>
+              <HeartbeatAccent side="right" />
             </div>
 
             <button
@@ -427,15 +499,40 @@ export default function BirthdayReveal({
               onClick={() => handleStepWish(1)}
               aria-label="Next wish"
               title="Next wish"
-              className="ms-reveal-nav-arrow"
+              className="nk-nav-btn"
             >
               <ChevronIcon direction="next" />
             </button>
           </div>
 
-          {/* Clean Unboxed Target Date Line */}
-          <p className="ms-reveal-target-date">
-            3 February 2027 <span aria-hidden="true">·</span> 12:00 AM
+          {/* LEVEL GROUNDED ORBITAL PROGRESS RINGS (No Hanging Chain/Dip!) */}
+          <div className="nk-necklace-stage" aria-label="Time remaining">
+            <div className="nk-charms-row">
+              {units.map(([label, value, fraction], idx) => (
+                <Fragment key={label}>
+                  <NecklaceCharm
+                    label={label}
+                    value={value}
+                    fraction={fraction}
+                    offsetClass=""
+                  />
+                  {idx < units.length - 1 && (
+                    <span className="nk-chain-heart luv-blink-sym-heart" aria-hidden="true">
+                      ♥
+                    </span>
+                  )}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+
+          {/* Delicate Target Date Line with Blinking Hearts */}
+          <p className="nk-target-date">
+            <span className="luv-blink-sym-heart" aria-hidden="true">♥</span>
+            3 February 2027
+            <span className="nk-date-dot" aria-hidden="true">·</span>
+            12:00 AM
+            <span className="luv-blink-sym-heart" aria-hidden="true">♥</span>
           </p>
         </div>
       </section>
