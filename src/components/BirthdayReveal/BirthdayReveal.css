@@ -828,6 +828,21 @@
 }
 
 @media (max-aspect-ratio: 4 / 5) and (max-width: 639px) {
+  .ms-reveal-backdrop-scrim::before {
+    content: '';
+    position: absolute;
+    top: clamp(5.5rem, 15vh, 8rem);
+    left: clamp(0.65rem, 4vw, 1rem);
+    width: clamp(2.8rem, 14vw, 3.8rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-image: url('../../assets/images/sapphire_gold_reveal_pc.jpg');
+    background-repeat: no-repeat;
+    background-position: 29% 12.5%;
+    background-size: 1400% auto;
+    box-shadow: 0 0 14px rgba(255, 229, 170, 0.35);
+  }
+
   .ms-reveal-backdrop-img {
     inset: 0 auto auto 50%;
     width: 280vw;
@@ -835,7 +850,7 @@
     height: auto;
     object-fit: contain;
     object-position: center;
-    transform: translateX(-42%);
+    transform: translateX(-52%);
   }
 }
 
