@@ -827,6 +827,17 @@
   }
 }
 
+@media (max-aspect-ratio: 4 / 5) and (max-width: 639px) {
+  .ms-reveal-backdrop-img {
+    inset: 15% auto auto 50%;
+    width: 220vw;
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    transform: translateX(-47%);
+  }
+}
 @media (max-width: 639px) {
   .ms-gift-root:has(.ms-reveal-stage) {
     padding: 0.58rem 0.56rem max(0.58rem, env(safe-area-inset-bottom));
