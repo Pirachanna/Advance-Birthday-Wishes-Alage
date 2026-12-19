@@ -19,8 +19,8 @@
   z-index: 1;
   overflow: hidden;
   background:
-    radial-gradient(60% 50% at 50% 42%, rgba(114, 78, 152, 0.22) 0%, transparent 72%),
-    linear-gradient(180deg, #090b1d 0%, #151232 52%, #08091a 100%);
+    radial-gradient(60% 50% at 50% 42%, rgba(114, 78, 152, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, #090b1d 0%, #100e28 60%, #08091a 100%);
   animation: msBackdropReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -47,16 +47,18 @@
 
 .ms-reveal-backdrop-img {
   position: absolute;
-  inset: 0;
+  inset: -6% 0 6% 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 66%;
-  transform: scale(1.02);
-  transform-origin: 64% 64%;
+  object-position: 64% 68%;
+  transform: scale(1.03);
+  transform-origin: 64% 100%;
   opacity: 1;
-  filter: saturate(1.08) contrast(1.02) brightness(1.04);
+  filter: saturate(1.08) contrast(1.03) brightness(1.04);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
 }
 
 .ms-reveal-backdrop-scrim {
@@ -180,10 +182,11 @@
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #fce5f2;
+  color: #f8b8d6;
   text-shadow:
-    0 2px 14px rgba(14, 7, 30, 0.96),
-    0 0 20px rgba(242, 169, 203, 0.48);
+    0 2px 14px rgba(10, 6, 26, 0.98),
+    0 0 18px rgba(244, 152, 198, 0.58),
+    0 0 32px rgba(226, 128, 184, 0.28);
 }
 
 .ms-reveal-tight-tail {
@@ -202,11 +205,12 @@
   font-weight: 400;
   line-height: 1.38;
   letter-spacing: 0.005em;
-  color: #fff8fc;
+  color: #edd8f8;
   text-wrap: balance;
   text-shadow:
-    0 2px 16px rgba(14, 7, 30, 0.96),
-    0 0 22px rgba(242, 169, 203, 0.42);
+    0 2px 16px rgba(10, 6, 26, 0.98),
+    0 0 20px rgba(232, 168, 224, 0.46),
+    0 0 34px rgba(186, 134, 226, 0.24);
 }
 
 .ms-reveal-title-accent {
@@ -225,25 +229,25 @@
   margin-top: auto;
   flex-direction: column;
   align-items: center;
-  gap: 0.72rem;
+  gap: 0.65rem;
   overflow: hidden;
   border-radius: 24px 24px 18px 18px;
-  border: 1px solid rgba(246, 202, 226, 0.38);
-  padding: 1.05rem 1.35rem 0.9rem;
+  border: 1px solid rgba(248, 206, 232, 0.52);
+  padding: 0.95rem 1.35rem 0.82rem;
   background:
-    radial-gradient(96% 85% at 50% 0%, rgba(236, 174, 212, 0.1) 0%, transparent 58%),
-    radial-gradient(88% 90% at 88% 92%, rgba(118, 72, 168, 0.12) 0%, transparent 62%),
+    radial-gradient(96% 85% at 50% 0%, rgba(236, 174, 212, 0.14) 0%, transparent 58%),
+    radial-gradient(88% 90% at 88% 92%, rgba(118, 72, 168, 0.18) 0%, transparent 62%),
     linear-gradient(
       172deg,
-      rgba(28, 18, 52, 0.48) 0%,
-      rgba(16, 11, 34, 0.62) 56%,
-      rgba(9, 8, 22, 0.72) 100%
+      rgba(28, 18, 54, 0.82) 0%,
+      rgba(15, 10, 34, 0.91) 56%,
+      rgba(8, 7, 20, 0.96) 100%
     );
   box-shadow:
-    0 24px 56px rgba(12, 6, 28, 0.56),
-    inset 0 1px 0 rgba(255, 242, 250, 0.28),
-    inset 0 0 34px rgba(236, 172, 214, 0.08);
-  backdrop-filter: blur(8px);
+    0 28px 66px rgba(10, 5, 24, 0.78),
+    inset 0 1px 0 rgba(255, 246, 252, 0.36),
+    inset 0 0 42px rgba(236, 172, 214, 0.12);
+  backdrop-filter: blur(16px);
 }
 
 .p6-reveal-dock::before {
@@ -673,15 +677,15 @@
   justify-content: center;
   gap: 0.2rem;
   border-radius: 50%;
-  border: 1.5px solid rgba(248, 202, 228, 0.56);
+  border: 1.5px solid rgba(252, 212, 236, 0.72);
   background:
-    radial-gradient(circle at 32% 24%, rgba(242, 186, 222, 0.18) 0%, transparent 56%),
-    radial-gradient(circle at 50% 60%, #281848 0%, #140d2a 68%, #0a0818 100%);
+    radial-gradient(circle at 32% 24%, rgba(248, 194, 228, 0.24) 0%, transparent 56%),
+    radial-gradient(circle at 50% 60%, #2d1950 0%, #140c2a 68%, #090616 100%);
   box-shadow:
-    0 12px 28px rgba(12, 6, 28, 0.6),
-    0 0 22px rgba(232, 162, 212, 0.2),
-    inset 0 2px 6px rgba(255, 240, 249, 0.22),
-    inset 0 -8px 16px rgba(12, 5, 28, 0.56);
+    0 12px 28px rgba(10, 5, 24, 0.66),
+    0 0 26px rgba(242, 172, 218, 0.28),
+    inset 0 2px 6px rgba(255, 244, 252, 0.28),
+    inset 0 -8px 16px rgba(10, 4, 24, 0.56);
   padding: 0.6rem;
   overflow: hidden;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -728,11 +732,11 @@
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: 0.04em;
-  background: linear-gradient(180deg, #ffffff 0%, #fce5f2 58%, #e4aad0 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #ffeef7 56%, #f2b4da 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 14px rgba(242, 169, 203, 0.48));
+  filter: drop-shadow(0 0 16px rgba(242, 169, 203, 0.65));
   animation: p6DigitFlip 360ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -755,7 +759,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   line-height: 1.2;
-  color: #f0cce4;
+  color: #f9dced;
 }
 
 /* Target Date Footer */
@@ -789,14 +793,14 @@
 
   .ms-reveal-backdrop-img {
     position: absolute;
-    inset: 0;
+    inset: -7% 0 7% 0;
     width: 100%;
     height: 100%;
     transform: none;
     object-fit: cover;
-    object-position: 50% 66%;
-    -webkit-mask-image: none;
-    mask-image: none;
+    object-position: 50% 62%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
   }
 }
 
@@ -848,8 +852,8 @@
 
   .ms-reveal-tray.p6-reveal-dock {
     border-radius: 20px 20px 14px 14px;
-    gap: 0.5rem;
-    padding: 0.85rem 0.65rem 0.72rem;
+    gap: 0.46rem;
+    padding: 0.78rem 0.65rem 0.66rem;
   }
 
   .ms-reveal-message-row {

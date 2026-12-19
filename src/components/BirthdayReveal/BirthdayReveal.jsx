@@ -3,8 +3,8 @@ import PBHeartLogo from '../PBHeartLogo.tsx';
 import './BirthdayReveal.css';
 
 const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
-const REVEAL_BACKDROP_SRC = './src/assets/images/p6_reveal_v5_landscape_1797630500000.jpg';
-const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/p6_reveal_v5_portrait_1797630500000.jpg';
+const REVEAL_BACKDROP_SRC = './src/assets/images/p6_reveal_hiphold_final_pc_1797672200000.jpg';
+const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/p6_reveal_hiphold_v2_mob_1797672300000.jpg';
 
 const MESSAGES = [
   'Advance Happy Birthday Hermy Alagi',
