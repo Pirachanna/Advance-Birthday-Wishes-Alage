@@ -828,6 +828,17 @@
 }
 
 @media (max-aspect-ratio: 4 / 5) and (max-width: 639px) {
+  .ms-reveal-backdrop::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 15%;
+    background-image: url('../../assets/images/sapphire_gold_reveal_pc.jpg');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 500% auto;
+  }
+
   .ms-reveal-backdrop-img {
     inset: 15% auto auto 50%;
     width: 220vw;
