@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  /* Sapphire & Celestial Gold Palette */
+  --p6-bg-deep: #040817;
+  --p6-bg-twilight: #0b183a;
+  --p6-velvet-body: #112454;
+  --p6-velvet-dark: #060e24;
+  --p6-velvet-lid: #1d3978;
+  --p6-pearl-100: #fffaf0;
+  --p6-pearl-200: #f4e8ce;
+  --p6-blush-200: #fbe4a4;
+  --p6-blush-300: #f4d586;
+  --p6-blush-400: #d6a84c;
+  --p6-lavender-200: #d6e4ff;
+  --p6-lavender-300: #8cb2f8;
+  --p6-lavender-500: #3a60b0;
+
+  --p6-font-display: 'Cormorant Garamond', Georgia, serif;
+  --p6-font-crest: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --p6-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--p6-bg-deep);
+  color: var(--p6-pearl-100);
+  overflow-x: hidden;
+}
+
+#root,
+main {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+}

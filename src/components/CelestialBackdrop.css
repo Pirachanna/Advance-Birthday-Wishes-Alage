@@ -1,0 +1,473 @@
+/* =========================================================
+   SAPPHIRE & CELESTIAL GOLD — PURE ANIMATED CSS/SVG BACKDROP
+   Zero raster photos · Deep Royal Midnight Blue · Starlight Gold
+   ========================================================= */
+
+.cel-backdrop {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #040817;
+  transition: filter 1.1s ease;
+}
+
+.cel-backdrop--lit {
+  filter: brightness(1.12) saturate(1.1);
+}
+
+/* 1. Royal Sapphire Sky Vault */
+.cel-sky-base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(72% 58% at 50% 42%, rgba(28, 62, 138, 0.42) 0%, transparent 68%),
+    radial-gradient(60% 46% at 22% 18%, rgba(244, 210, 126, 0.14) 0%, transparent 62%),
+    linear-gradient(180deg, #030716 0%, #071230 34%, #0f2456 68%, #071333 100%);
+}
+
+/* Soft Drifting Celestial Auroras */
+.cel-aurora {
+  position: absolute;
+  width: 68vw;
+  height: 44vh;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.42;
+  will-change: transform, opacity;
+}
+
+.cel-aurora--left {
+  left: -14vw;
+  top: 10vh;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(66, 122, 232, 0.5) 0%,
+    rgba(30, 68, 160, 0.24) 48%,
+    transparent 74%
+  );
+  animation: celAuroraFloatA 16s ease-in-out infinite alternate;
+}
+
+.cel-aurora--right {
+  right: -12vw;
+  top: 18vh;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(244, 202, 112, 0.26) 0%,
+    rgba(72, 118, 224, 0.28) 50%,
+    transparent 76%
+  );
+  animation: celAuroraFloatB 19s ease-in-out infinite alternate;
+}
+
+@keyframes celAuroraFloatA {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+  to {
+    transform: translate3d(6vw, 4vh, 0) scale(1.12);
+    opacity: 0.54;
+  }
+}
+
+@keyframes celAuroraFloatB {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.32;
+  }
+  to {
+    transform: translate3d(-5vw, -3vh, 0) scale(0.95);
+    opacity: 0.52;
+  }
+}
+
+.cel-horizon-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 96vw;
+  height: 46vh;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 64% 62% at 50% 82%,
+    rgba(244, 210, 126, 0.22) 0%,
+    rgba(52, 102, 212, 0.28) 44%,
+    transparent 76%
+  );
+  filter: blur(28px);
+}
+
+/* 2. Constellation Lines */
+.cel-constellations {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+/* 3. Rotating Astrolabe Rings */
+.cel-astrolabe {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(84vmin, 620px);
+  height: min(84vmin, 620px);
+  transform: translate(-50%, -50%);
+  opacity: 0.72;
+}
+
+.cel-astrolabe--reveal {
+  top: 40%;
+  width: min(76vmin, 560px);
+  height: min(76vmin, 560px);
+  opacity: 0.56;
+}
+
+.cel-astrolabe-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cel-astrolabe-spin-slow {
+  transform-origin: 300px 300px;
+  animation: celSpin 88s linear infinite;
+}
+
+.cel-astrolabe-spin-reverse {
+  transform-origin: 300px 300px;
+  animation: celSpinReverse 64s linear infinite;
+}
+
+@keyframes celSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes celSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* 4. Luminous Pearl-Gold Moon */
+.cel-moon-wrap {
+  position: absolute;
+  left: clamp(5%, 10vw, 15%);
+  top: clamp(5%, 8vh, 13%);
+  width: clamp(92px, 14vmin, 158px);
+  height: clamp(92px, 14vmin, 158px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cel-moon-wrap--reveal {
+  left: clamp(5%, 12vw, 18%);
+  top: clamp(6%, 10vh, 14%);
+  width: clamp(84px, 13vmin, 146px);
+  height: clamp(84px, 13vmin, 146px);
+}
+
+.cel-moon-halo {
+  position: absolute;
+  inset: -115%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 192, 0.38) 0%,
+    rgba(232, 194, 112, 0.16) 24%,
+    rgba(116, 162, 255, 0.09) 46%,
+    rgba(50, 96, 196, 0.03) 64%,
+    transparent 80%
+  );
+  filter: blur(18px);
+  animation: celMoonPulse 7.5s ease-in-out infinite alternate;
+}
+
+@keyframes celMoonPulse {
+  from {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.cel-moon-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 26px rgba(255, 232, 168, 0.56));
+}
+
+/* 5. Twinkling Stars & Starbursts */
+.cel-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.cel-star {
+  position: absolute;
+  border-radius: 50%;
+  animation: celStarTwinkle var(--cel-d, 4.4s) ease-in-out var(--cel-delay, 0s) infinite;
+}
+
+@keyframes celStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.68);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.26);
+  }
+}
+
+.cel-starburst {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 8px rgba(255, 234, 170, 0.85));
+  animation: celBurstTwinkle var(--cel-d, 5.6s) ease-in-out var(--cel-delay, 0s) infinite;
+}
+
+@keyframes celBurstTwinkle {
+  0%,
+  100% {
+    opacity: 0.26;
+    transform: translate(-50%, -50%) scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.16) rotate(12deg);
+  }
+}
+
+/* 6. Shooting Star Streaks */
+.cel-shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(255, 246, 206, 0) 0%, rgba(255, 244, 198, 0.95) 100%);
+  filter: drop-shadow(0 0 6px rgba(255, 232, 162, 0.9));
+  opacity: 0;
+  transform: rotate(-28deg);
+}
+
+.cel-shooting-star--1 {
+  top: 16%;
+  left: 62%;
+  animation: celShoot 9.5s ease-in-out 1.2s infinite;
+}
+
+.cel-shooting-star--2 {
+  top: 28%;
+  left: 22%;
+  animation: celShoot 13s ease-in-out 6.4s infinite;
+}
+
+@keyframes celShoot {
+  0%,
+  82% {
+    opacity: 0;
+    transform: translate3d(-120px, 60px, 0) rotate(-28deg) scaleX(0.4);
+  }
+  86% {
+    opacity: 0.95;
+  }
+  96% {
+    opacity: 0;
+    transform: translate3d(240px, -120px, 0) rotate(-28deg) scaleX(1.15);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 7. Romantic Couple Silhouette Stage (Boy on Left, Girl Lifted Hip-Hold, Legs Wrapped!) */
+.cel-couple-stage {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22%, 26vh, 30%);
+  z-index: 3;
+  display: flex;
+  width: clamp(300px, 48vmin, 470px);
+  height: clamp(325px, 50vmin, 490px);
+  transform: translateX(-50%);
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cel-couple-halo {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 118%;
+  height: 92%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 224, 146, 0.34) 0%,
+    rgba(116, 166, 255, 0.24) 40%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  animation: celMoonPulse 6.5s ease-in-out infinite alternate;
+}
+
+.cel-couple-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 22px rgba(244, 210, 122, 0.24));
+}
+
+.cel-couple-shawl {
+  transform-origin: 234px 180px;
+  animation: celBreezeSway 5.8s ease-in-out infinite alternate;
+}
+
+.cel-couple-hair {
+  transform-origin: 232px 116px;
+  animation: celBreezeSway 4.8s ease-in-out -1.4s infinite alternate;
+}
+
+.cel-couple-skirt {
+  transform-origin: 236px 264px;
+  animation: celBreezeSubtle 5.2s ease-in-out -0.6s infinite alternate;
+}
+
+@keyframes celBreezeSway {
+  from {
+    transform: rotate(-1.6deg) skewY(-0.6deg);
+  }
+  to {
+    transform: rotate(2.4deg) skewY(1deg);
+  }
+}
+
+@keyframes celBreezeSubtle {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+
+.cel-kiss-spark {
+  transform-origin: 195px 111px;
+  animation: celKissSparkle 3.8s ease-in-out infinite;
+}
+
+@keyframes celKissSparkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* 8. Horizon Clouds & Ridges */
+.cel-horizon-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: clamp(160px, 28vh, 270px);
+}
+
+.cel-cloud-drift {
+  animation: celCloudDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes celCloudDrift {
+  from {
+    transform: translateX(-18px);
+  }
+  to {
+    transform: translateX(18px);
+  }
+}
+
+.cel-bottom-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 7, 22, 0.36) 0%,
+      transparent 24%,
+      transparent 68%,
+      rgba(3, 7, 22, 0.56) 100%
+    ),
+    radial-gradient(ellipse 84% 78% at 50% 50%, transparent 52%, rgba(2, 5, 16, 0.42) 100%);
+}
+
+/* Mobile Portrait Adjustments so Silhouette Sits Centered & Crisp Above Dock */
+@media (max-aspect-ratio: 4 / 5) {
+  .cel-moon-wrap--reveal {
+    left: 6%;
+    top: 10%;
+    width: 82px;
+    height: 82px;
+  }
+
+  .cel-couple-stage {
+    bottom: clamp(27%, 31vh, 36%);
+    width: clamp(250px, 72vw, 340px);
+    height: clamp(285px, 42vh, 390px);
+  }
+
+  .cel-horizon-hills {
+    height: clamp(180px, 34vh, 290px);
+  }
+}
+
+/* Short Landscape Viewports */
+@media (max-height: 580px) {
+  .cel-couple-stage {
+    bottom: 24%;
+    width: 240px;
+    height: 265px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cel-aurora,
+  .cel-astrolabe-spin-slow,
+  .cel-astrolabe-spin-reverse,
+  .cel-moon-halo,
+  .cel-star,
+  .cel-starburst,
+  .cel-shooting-star,
+  .cel-couple-halo,
+  .cel-couple-shawl,
+  .cel-couple-hair,
+  .cel-couple-skirt,
+  .cel-kiss-spark,
+  .cel-cloud-drift {
+    animation: none !important;
+  }
+}
