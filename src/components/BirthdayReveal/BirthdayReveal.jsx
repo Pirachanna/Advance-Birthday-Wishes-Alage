@@ -1,10 +1,10 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import PBHeartLogo from '../PBHeartLogo.tsx';
+import landscapeRevealBackdrop from '../../assets/images/landscape_with_silhouette.jpeg';
+import portraitRevealBackdrop from '../../assets/images/portrait_with_silhouette.jpeg';
 import './BirthdayReveal.css';
 
 const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
-const REVEAL_BACKDROP_SRC = './src/assets/images/sapphire_gold_reveal_pc.jpg';
-const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/sapphire_gold_reveal_pc_mob.jpg';
 
 const MESSAGES = [
   'Advance Happy Birthday Hermy Alagi',
@@ -215,12 +215,6 @@ export default function BirthdayReveal({
     () => WISH_LOVE_EMOJIS[Math.floor(Math.random() * WISH_LOVE_EMOJIS.length)]
   );
   const [messageVisible, setMessageVisible] = useState(true);
-  const [backdropReady, setBackdropReady] = useState(true);
-  const [isPortrait, setIsPortrait] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(max-aspect-ratio: 4 / 5)').matches
-      : false
-  );
   const messageIndexRef = useRef(0);
   const activeWishEmojiRef = useRef(activeWishEmoji);
   const lastEmojiByWishRef = useRef(new Map([[0, activeWishEmoji]]));
@@ -228,18 +222,6 @@ export default function BirthdayReveal({
   const messageTextRef = useRef(null);
   const switchTimeoutRef = useRef(null);
   const rotationRef = useRef(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-    const mq = window.matchMedia('(max-aspect-ratio: 4 / 5)');
-    const syncOrientation = () => setIsPortrait(mq.matches);
-    mq.addEventListener('change', syncOrientation);
-    window.addEventListener('resize', syncOrientation);
-    return () => {
-      mq.removeEventListener('change', syncOrientation);
-      window.removeEventListener('resize', syncOrientation);
-    };
-  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -373,16 +355,24 @@ export default function BirthdayReveal({
 
       {/* Backdrop */}
       <div className="ms-reveal-backdrop" aria-hidden="true">
-        {backdropReady && (
+        <picture className="ms-reveal-backdrop-picture">
+          <source media="(orientation: portrait)" srcSet={portraitRevealBackdrop} />
           <img
-            key={isPortrait ? 'reveal-portrait' : 'reveal-landscape'}
-            src={isPortrait ? REVEAL_BACKDROP_PORTRAIT_SRC : REVEAL_BACKDROP_SRC}
+            src={landscapeRevealBackdrop}
             alt=""
-            referrerPolicy="no-referrer"
-            className="ms-reveal-backdrop-img"
-            onError={() => setBackdropReady(false)}
+            className="ms-reveal-backdrop-edge"
+            decoding="async"
           />
-        )}
+        </picture>
+        <picture className="ms-reveal-backdrop-picture">
+          <source media="(orientation: portrait)" srcSet={portraitRevealBackdrop} />
+          <img
+            src={landscapeRevealBackdrop}
+            alt=""
+            className="ms-reveal-backdrop-img"
+            decoding="async"
+          />
+        </picture>
         <div className="ms-reveal-backdrop-scrim" />
       </div>
 

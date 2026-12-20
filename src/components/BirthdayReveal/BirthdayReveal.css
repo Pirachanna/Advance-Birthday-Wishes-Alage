@@ -16,7 +16,7 @@
     max(0.8rem, env(safe-area-inset-bottom));
 }
 
-/* Full-Bleed Realistic Sapphire & Celestial Gold Couple Backdrop (Slightly Elevated Bottom) */
+/* Full-Bleed Night Sky, Moon, Kissing Couple & Elevated Mountain Backdrop */
 .ms-reveal-backdrop {
   pointer-events: none;
   position: fixed;
@@ -24,9 +24,11 @@
   min-height: 100vh;
   min-height: 100svh;
   min-height: 100dvh;
+  width: 100%;
+  height: 100%;
   z-index: 1;
   overflow: hidden;
-  background: linear-gradient(180deg, #030716 0%, #091536 58%, #04091c 100%);
+  background: #051932;
   animation: msBackdropReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -39,34 +41,56 @@
   }
 }
 
-.ms-reveal-backdrop-img {
+.ms-reveal-backdrop-picture {
   position: absolute;
-  inset: -11% 0 auto;
+  inset: 0;
   display: block;
   width: 100%;
-  height: 114%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Atmospheric edge extension — hidden on standard ratios, fills wings only on ultrawide / portrait-tablet ratios */
+.ms-reveal-backdrop-edge {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 58%;
-  transform: none;
+  object-position: 50% 45%;
+  filter: blur(26px) brightness(0.76) saturate(1.06);
+  transform: scale(1.08);
+  opacity: 0.96;
+}
+
+.ms-reveal-backdrop-img {
+  position: absolute;
+  top: -7%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 56%;
   opacity: 1;
-  filter: saturate(1.08) contrast(1.05) brightness(1.02);
-  -webkit-mask-image: none;
-  mask-image: none;
+  filter: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
 }
 
 .ms-reveal-backdrop-scrim {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(3, 8, 24, 0.46) 0%,
-      rgba(5, 12, 34, 0.08) 22%,
-      rgba(5, 12, 34, 0.02) 48%,
-      rgba(5, 12, 34, 0.1) 76%,
-      rgba(3, 7, 22, 0.44) 100%
-    ),
-    radial-gradient(ellipse at center, transparent 60%, rgba(3, 7, 22, 0.28) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(3, 8, 24, 0.32) 0%,
+    rgba(5, 12, 34, 0.04) 18%,
+    transparent 42%,
+    transparent 78%,
+    rgba(4, 14, 30, 0.22) 100%
+  );
 }
 
 /* Global Smooth Romantic Blink Animation for ALL Decorative Hearts (NEVER Emojis!) */
@@ -817,47 +841,164 @@
 }
 
 /* =========================================================
-   RESPONSIVE RULES
+   RESPONSIVE RULES — ALL RESOLUTIONS & ASPECT RATIOS
    ========================================================= */
-@media (min-aspect-ratio: 4 / 5) and (max-aspect-ratio: 5 / 4) {
-  .ms-reveal-backdrop-img {
-    inset: -11% 0 auto;
-    height: 114%;
-    object-position: 50% 45%;
+
+/* Slightly more compact countdown sanctuary on standard desktop/laptop so elevated mountains & wrapped leg stay fully clear */
+@media (min-width: 640px) and (max-height: 820px) {
+  .ms-gift-root:has(.ms-reveal-stage) {
+    padding-top: 0.55rem;
+    padding-bottom: max(0.55rem, env(safe-area-inset-bottom));
+  }
+
+  .ms-reveal-seal {
+    height: 2.75rem;
+    width: 2.75rem;
+    padding: 0.36rem;
+  }
+
+  .ms-reveal-dedication {
+    margin-top: 0.32rem;
+    font-size: 0.76rem;
+  }
+
+  .ms-reveal-title {
+    margin-top: 0.24rem;
+    font-size: clamp(0.98rem, 1.7vw, 1.38rem);
+    line-height: 1.28;
+  }
+
+  .ms-reveal-tray.nk-sanctuary {
+    gap: 0.46rem;
+    padding: 0.85rem clamp(0.8rem, 2vw, 1.2rem) 0.62rem;
+  }
+
+  .nk-necklace-stage {
+    padding: 0.42rem 0.15rem 0.14rem;
+  }
+
+  .nk-charm {
+    max-width: clamp(5.6rem, 13.5vh, 7.6rem);
+  }
+
+  .nk-number {
+    font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+  }
+
+  .nk-target-date {
+    margin-top: 0.16rem;
   }
 }
 
-@media (max-aspect-ratio: 4 / 5) {
+/* Near-square landscape (e.g., iPad landscape 1024x768, 1280x1024, 1180x820) */
+@media (orientation: landscape) and (max-aspect-ratio: 145 / 100) {
   .ms-reveal-backdrop-img {
-    inset: -3% 0 auto;
+    top: -6%;
+    height: 98%;
+    object-fit: cover;
+    object-position: 50% 54%;
+  }
+}
+
+/* Tall / standard widescreen laptop (e.g., 1280x720, 1366x768, 1440x900, 1920x1080, 2560x1440) */
+@media (orientation: landscape) and (min-aspect-ratio: 145 / 100) and (max-aspect-ratio: 204 / 100) {
+  .ms-reveal-backdrop-img {
+    top: -7%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 56%;
+  }
+}
+
+/* Wide desktop / laptop with taller height (keep extra clarity for moon below header) */
+@media (orientation: landscape) and (min-height: 821px) and (max-aspect-ratio: 204 / 100) {
+  .ms-reveal-backdrop-img {
+    top: -6%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 54%;
+  }
+}
+
+/* Ultrawide monitors (21:9, 32:9, e.g., 2560x1080, 3440x1440, 3840x1080) — seamless sky/mountain edge fill + uncropped crisp centerpiece */
+@media (orientation: landscape) and (min-aspect-ratio: 205 / 100) {
+  .ms-reveal-backdrop-picture:has(.ms-reveal-backdrop-img) {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  }
+
+  .ms-reveal-backdrop-edge {
+    display: block;
+    object-position: 50% 55%;
+  }
+
+  .ms-reveal-backdrop-img {
+    top: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: 98%;
+    max-width: none;
+    object-fit: contain;
+    object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  }
+}
+
+/* Portrait screens base (phones & tablets) */
+@media (orientation: portrait) {
+  .ms-reveal-backdrop-img {
+    top: -4%;
+    height: 97%;
     width: 100%;
-    max-width: 100%;
-    height: 106%;
     object-fit: cover;
     object-position: 50% 50%;
-    transform: none;
-    -webkit-mask-image: none;
-    mask-image: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
   }
 }
 
-@media (max-aspect-ratio: 4 / 5) and (max-width: 639px) {
+/* Portrait tablets / wider portrait windows (e.g., 768x1024, 820x1180, 1024x1366) — prevent top/bottom moon & mountain crop */
+@media (orientation: portrait) and (min-aspect-ratio: 62 / 100) {
+  .ms-reveal-backdrop-picture:has(.ms-reveal-backdrop-img) {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 85%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 85%, transparent 100%);
+  }
+
+  .ms-reveal-backdrop-edge {
+    display: block;
+    object-position: 50% 42%;
+  }
+
   .ms-reveal-backdrop-img {
-    inset: -5% 0 auto;
-    width: 100%;
-    max-width: 100%;
-    height: 108%;
-    object-fit: cover;
+    top: -3%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: 98%;
+    max-width: none;
+    object-fit: contain;
     object-position: 50% 50%;
-    transform: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
   }
 }
 
-@media (min-aspect-ratio: 2 / 1) {
+/* Shorter mobile portrait screens (e.g., 360x640, 375x667, 320x568) */
+@media (orientation: portrait) and (max-height: 700px) {
   .ms-reveal-backdrop-img {
-    inset: -9% 0 auto;
-    height: 112%;
-    object-position: 50% 30%;
+    top: -3%;
+    height: 95%;
+  }
+}
+
+/* Narrow very-tall phones (e.g., 360x800, 390x844, 412x915, 430x932) */
+@media (orientation: portrait) and (max-aspect-ratio: 48 / 100) {
+  .ms-reveal-backdrop-img {
+    top: -5%;
+    height: 97%;
+    object-position: 47% 50%;
   }
 }
 
