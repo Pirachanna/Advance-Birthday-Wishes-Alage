@@ -6,7 +6,11 @@
    ========================================================= */
 
 .ms-gift-root:has(.ms-reveal-stage) {
+  min-height: 100vh;
   min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100vw;
   justify-content: flex-start;
   padding: clamp(0.7rem, 2vh, 1.55rem) clamp(0.75rem, 3vw, 2.25rem)
     max(0.8rem, env(safe-area-inset-bottom));
@@ -17,6 +21,9 @@
   pointer-events: none;
   position: fixed;
   inset: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
   z-index: 1;
   overflow: hidden;
   background: linear-gradient(180deg, #030716 0%, #091536 58%, #04091c 100%);
@@ -34,10 +41,10 @@
 
 .ms-reveal-backdrop-img {
   position: absolute;
-  inset: 0;
+  inset: -11% 0 auto;
   display: block;
   width: 100%;
-  height: 100%;
+  height: 114%;
   object-fit: cover;
   object-position: 50% 58%;
   transform: none;
@@ -104,7 +111,9 @@
   display: flex;
   width: 100%;
   max-width: 62rem;
+  min-height: calc(100vh - clamp(1.4rem, 4vh, 3.1rem));
   min-height: calc(100svh - clamp(1.4rem, 4vh, 3.1rem));
+  min-height: calc(100dvh - clamp(1.4rem, 4vh, 3.1rem));
   margin-inline: auto;
   flex-direction: column;
   align-items: center;
@@ -349,6 +358,7 @@
   width: 100%;
   align-items: center;
   gap: clamp(0.45rem, 1.3vw, 0.8rem);
+  padding-inline: 1.1rem;
 }
 
 .nk-nav-btn {
@@ -811,16 +821,20 @@
    ========================================================= */
 @media (min-aspect-ratio: 4 / 5) and (max-aspect-ratio: 5 / 4) {
   .ms-reveal-backdrop-img {
-    inset: -2% 0 2% 0;
-    object-position: 40% 58%;
-    transform: scale(1);
+    inset: -11% 0 auto;
+    height: 114%;
+    object-position: 50% 45%;
   }
 }
 
 @media (max-aspect-ratio: 4 / 5) {
   .ms-reveal-backdrop-img {
-    inset: 0;
-    object-position: 49% 54%;
+    inset: -3% 0 auto;
+    width: 100%;
+    max-width: 100%;
+    height: 106%;
+    object-fit: cover;
+    object-position: 50% 50%;
     transform: none;
     -webkit-mask-image: none;
     mask-image: none;
@@ -828,29 +842,22 @@
 }
 
 @media (max-aspect-ratio: 4 / 5) and (max-width: 639px) {
-  .ms-reveal-backdrop-scrim::before {
-    content: '';
-    position: absolute;
-    top: clamp(5.5rem, 15vh, 8rem);
-    left: clamp(0.65rem, 4vw, 1rem);
-    width: clamp(2.8rem, 14vw, 3.8rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background-image: url('../../assets/images/sapphire_gold_reveal_pc.jpg');
-    background-repeat: no-repeat;
-    background-position: 29% 12.5%;
-    background-size: 1400% auto;
-    box-shadow: 0 0 14px rgba(255, 229, 170, 0.35);
-  }
-
   .ms-reveal-backdrop-img {
-    inset: 0 auto auto 50%;
-    width: 280vw;
-    max-width: none;
-    height: auto;
-    object-fit: contain;
-    object-position: center;
-    transform: translateX(-52%);
+    inset: -5% 0 auto;
+    width: 100%;
+    max-width: 100%;
+    height: 108%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transform: none;
+  }
+}
+
+@media (min-aspect-ratio: 2 / 1) {
+  .ms-reveal-backdrop-img {
+    inset: -9% 0 auto;
+    height: 112%;
+    object-position: 50% 30%;
   }
 }
 
@@ -1001,13 +1008,69 @@
 }
 
 @media (max-height: 580px) {
+  .ms-gift-root:has(.ms-reveal-stage) {
+    padding-top: 0.4rem;
+    padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+  }
+
+  .ms-reveal-stage {
+    min-height: calc(100vh - 1rem);
+    min-height: calc(100svh - 1rem);
+    min-height: calc(100dvh - 1rem);
+    gap: 0.35rem;
+  }
+
   .ms-reveal-crest {
     display: none;
   }
 
+  .ms-reveal-header {
+    padding-top: 0;
+  }
+
+  .ms-reveal-dedication {
+    margin-top: 0;
+  }
+
   .ms-reveal-title {
-    margin-top: 0.18rem;
-    font-size: clamp(0.98rem, 2vw, 1.24rem);
+    margin-top: 0.12rem;
+    font-size: clamp(0.98rem, 2.7vh, 1.2rem);
+  }
+
+  .ms-reveal-tray.nk-sanctuary {
+    gap: 0.35rem;
+    padding: 0.58rem 0.8rem 0.45rem;
+  }
+
+  .nk-wish-controls {
+    gap: 0.35rem;
+  }
+
+  .nk-nav-btn {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .ms-reveal-message-row.nk-wish-bay {
+    min-height: 2.15rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .ms-reveal-message {
+    font-size: clamp(0.9rem, 2.6vh, 1.08rem);
+  }
+
+  .nk-necklace-stage {
+    padding: 0.25rem 0.15rem 0.1rem;
+  }
+
+  .nk-charm {
+    max-width: clamp(5rem, 15vh, 6.25rem);
+  }
+
+  .nk-target-date {
+    margin-top: 0.12rem;
+    font-size: 0.64rem;
   }
 }
 

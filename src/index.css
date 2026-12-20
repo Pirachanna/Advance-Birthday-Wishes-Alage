@@ -25,7 +25,17 @@ html,
 body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  min-height: 100%;
   background-color: var(--p6-bg-deep);
   color: var(--p6-pearl-100);
   overflow-x: hidden;
+}
+
+#root,
+main {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
 }

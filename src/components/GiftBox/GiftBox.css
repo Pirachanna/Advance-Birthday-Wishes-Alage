@@ -21,8 +21,11 @@
   position: relative;
   isolation: isolate;
   display: flex;
+  min-height: 100vh;
   min-height: 100svh;
+  min-height: 100dvh;
   width: 100%;
+  max-width: 100vw;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -115,13 +118,25 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 80%;
+  object-position: 50% 50%;
   transform: none;
   opacity: 1;
   filter: saturate(1.08) contrast(1.05) brightness(1);
   transition: filter 1.1s ease, opacity 1.1s ease;
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 18%;
+  }
+}
+
+@media (min-aspect-ratio: 2 / 1) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 28%;
+  }
 }
 
 .ms-gift-backdrop--lit .ms-gift-backdrop-img {
@@ -364,7 +379,7 @@
 .ms-gift-title {
   margin: 0;
   font-family: var(--ms-font-display);
-  font-size: 1.72rem;
+  font-size: 1.82rem;
   font-style: italic;
   font-weight: 600;
   line-height: 1.2;
@@ -378,13 +393,13 @@
 
 @media (min-width: 640px) {
   .ms-gift-title {
-    font-size: 2.15rem;
+    font-size: 2.25rem;
   }
 }
 
 @media (min-width: 768px) {
   .ms-gift-title {
-    font-size: 2.38rem;
+    font-size: 2.5rem;
   }
 }
 
@@ -488,6 +503,41 @@
   }
   .ms-gift-footer {
     margin-top: 0.3rem;
+  }
+}
+
+@media (max-height: 580px) {
+  .ms-gift-root:not(:has(.ms-reveal-stage)) {
+    --box-w: clamp(150px, 22vw, 190px);
+    --box-h: clamp(116px, 35vh, 146px);
+    --box-d: clamp(150px, 22vw, 190px);
+    --lid-w: clamp(166px, 24vw, 216px);
+    --lid-h: clamp(34px, 10vh, 42px);
+    --lid-d: clamp(166px, 24vw, 216px);
+    --ribbon-w: clamp(20px, 3.5vw, 30px);
+    padding: 0.5rem 1rem;
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-box-slot {
+    margin-top: 0.3rem;
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-perspective {
+    width: min(82vw, 360px);
+    height: min(42vh, 210px);
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-footer {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-caption {
+    font-size: clamp(1.2rem, 4vh, 1.55rem);
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-action-wrap {
+    margin-top: 0.55rem;
   }
 }
 

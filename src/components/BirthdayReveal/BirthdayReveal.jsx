@@ -4,7 +4,7 @@ import './BirthdayReveal.css';
 
 const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
 const REVEAL_BACKDROP_SRC = './src/assets/images/sapphire_gold_reveal_pc.jpg';
-const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/sapphire_gold_reveal_pc.jpg';
+const REVEAL_BACKDROP_PORTRAIT_SRC = './src/assets/images/sapphire_gold_reveal_pc_mob.jpg';
 
 const MESSAGES = [
   'Advance Happy Birthday Hermy Alagi',
