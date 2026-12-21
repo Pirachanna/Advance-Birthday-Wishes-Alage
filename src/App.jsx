@@ -39,7 +39,7 @@ const messages = [
 ]
 const initialMessageEmojis = [
   '💖', '🥰', '💞', '💝', '💗', '💓', '😘', '💕', '😍', '💋', '❤️', '💘',
-  '💌', '💟', '💓', '💖', '💝', '💞', '💗', '💋', '💘', '💐', '💓', '😘',
+  '💓', '💖', '💝', '💞', '💗', '💋', '💘', '💓', '😘',
   '💞', '❤️', '💝', '💕', '💖', '💗',
 ]
 function shuffleEmojis(previous, previousLastEmoji) {

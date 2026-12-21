@@ -44,6 +44,9 @@ export const MIDDLE_WISHES = [
   'Advance Happy Birthday Pallavi Amma',
   'Advance Happy Birthday Di En Thaarame',
   'Advance Happy Birthday Di En Alagu Thaarame',
+  'Advance Happy Birthday Di En Alagu Chamathu Kutty',
+  'Advance Happy Birthday Chamathu Kutty',
+  'Advance Happy Birthday Kutty Alagi',
 ] as const;
 
 export const LAST_FIXED_WISHES = [
