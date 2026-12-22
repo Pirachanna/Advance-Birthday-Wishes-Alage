@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  /* Midnight Plum-Indigo, Champagne Moon-Gold & Rose-Blush Palette */
+  --p6-bg-deep: #090c1f;
+  --p6-bg-twilight: #1b1735;
+  --p6-velvet-body: #2c1e3e;
+  --p6-velvet-dark: #100b1e;
+  --p6-velvet-lid: #3f264f;
+  --p6-pearl-100: #fff8ee;
+  --p6-pearl-200: #f6e2cb;
+  --p6-blush-200: #f9cbd8;
+  --p6-blush-300: #eb9ab5;
+  --p6-blush-400: #c9688b;
+  --p6-gold-100: #fff4d6;
+  --p6-gold-200: #f8d89b;
+  --p6-gold-300: #e3af68;
+  --p6-gold-400: #b87e42;
+  --p6-lavender-200: #e6d6f5;
+  --p6-lavender-300: #a899cf;
+  --p6-lavender-500: #4c3b73;
+
+  --p6-font-display: 'Cormorant Garamond', Georgia, serif;
+  --p6-font-crest: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --p6-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--p6-bg-deep);
+  color: var(--p6-pearl-100);
+  overflow-x: hidden;
+}
+
+#root,
+main {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+}

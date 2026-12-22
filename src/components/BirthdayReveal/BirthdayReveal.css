@@ -1,0 +1,1318 @@
+/* =========================================================
+   TWILIGHT COMET OBSERVATORY — COMPLETE VISUAL REDESIGN
+   Palette derived directly from the twilight comet artwork:
+     Deep Starry Indigo   #0b1224 · #111b36 · #18274c
+     Aurora Cyan / Sky    #65d6ff · #9df0ff · #5d87ff
+     Comet Pink / Violet  #ff8cd0 · #d687ff · #c86cd9
+     Horizon Sunrise Gold #ffd28a · #ffad73 · #fff5df
+     Ribbon Crimson Rose  #e85a6f
+   Zero silhouettes · Pure circular SVG progress dials
+   ========================================================= */
+
+.ms-gift-root:has(.tc-stage) {
+  --tc-indigo-950: #091021;
+  --tc-indigo-900: #101933;
+  --tc-indigo-800: #19264a;
+  --tc-cyan: #65d6ff;
+  --tc-cyan-soft: #b6f2ff;
+  --tc-pink: #ff8cd0;
+  --tc-violet: #d687ff;
+  --tc-gold: #ffd28a;
+  --tc-amber: #ffad73;
+  --tc-ivory: #fdf8f2;
+  --tc-mist: #d2def7;
+  --tc-font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --tc-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --tc-font-crest: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --tc-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100vw;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  padding: clamp(0.65rem, 1.9vh, 1.4rem) clamp(0.75rem, 3vw, 2.2rem)
+    max(0.75rem, env(safe-area-inset-bottom));
+  background: var(--tc-indigo-950);
+  color: var(--tc-ivory);
+}
+
+/* =========================================================
+   FULL-SCREEN RESPONSIVE TWILIGHT COMET BACKDROP
+   Zero silhouettes · Crisp native 2000x2000 artwork quality
+   ========================================================= */
+.tc-backdrop {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  z-index: 1;
+  overflow: hidden;
+  background: #0c1428;
+  animation: tcBackdropEnter 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tcBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tc-backdrop-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 34%;
+  image-rendering: auto;
+}
+
+/* Delicate outer atmospheric lighting keeping center couple crisp & unobstructed */
+.tc-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 16, 40, 0.56) 0%,
+      rgba(22, 18, 46, 0.2) 18%,
+      rgba(16, 18, 40, 0) 34%,
+      rgba(16, 18, 40, 0) 70%,
+      rgba(10, 12, 30, 0.58) 100%
+    );
+}
+
+/* Cinematic perimeter vignette hugging ONLY the outer edges (center 60%+ crystal clear) */
+.tc-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    78% 72% at 50% 48%,
+    transparent 56%,
+    rgba(18, 13, 36, 0.24) 80%,
+    rgba(8, 10, 26, 0.62) 100%
+  );
+}
+
+/* =========================================================
+   MAIN STAGE LAYOUT
+   ========================================================= */
+.ms-reveal-stage.tc-stage {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  width: 100%;
+  max-width: 74rem;
+  min-height: calc(100vh - clamp(1.4rem, 3.8vh, 2.8rem));
+  min-height: calc(100svh - clamp(1.4rem, 3.8vh, 2.8rem));
+  min-height: calc(100dvh - clamp(1.4rem, 3.8vh, 2.8rem));
+  margin-inline: auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  overflow-x: hidden;
+  animation: tcStageLift 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tcStageLift {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   PLAIN HEADER ELEMENTS — PB MONOGRAM · LOVE TEXT · "YOU ARE" TEXT
+   ========================================================= */
+.tc-header {
+  display: flex;
+  width: 100%;
+  max-width: min(92vw, 66rem);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(1rem, 2.2vh, 1.8rem);
+  padding-top: clamp(0.5rem, 1.4vh, 1rem);
+}
+
+/* PB monogram medallion — colours matched to the twilight-comet inside bg */
+.tc-badge-monogram {
+  display: inline-flex;
+  height: clamp(3.2rem, 6vw, 4.5rem);
+  width: clamp(3.2rem, 6vw, 4.5rem);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 0.44rem;
+  /* border: indigo-cyan hairline matching the dock/badge glass tones */
+  border: 2px solid rgba(101, 214, 255, 0.52);
+  /* fill: same deep starry-indigo as the inside backdrop */
+  background: linear-gradient(
+    145deg,
+    rgba(18, 26, 56, 0.96) 0%,
+    rgba(11, 18, 38, 0.98) 55%,
+    rgba(9, 14, 30, 1) 100%
+  );
+  box-shadow:
+    0 0 20px rgba(101, 214, 255, 0.28),
+    0 0 38px rgba(214, 135, 255, 0.18),
+    inset 0 1px 0 rgba(190, 230, 255, 0.28);
+}
+
+.tc-pb-logo {
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 1px 4px rgba(6, 10, 24, 0.9))
+    drop-shadow(0 0 10px rgba(101, 214, 255, 0.55));
+}
+
+/* Love dedication text */
+.tc-dedication {
+  margin: 0;
+  font-family: var(--tc-font-crest);
+  font-size: clamp(0.64rem, 1.02vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffe9d0;
+  text-shadow:
+    0 1px 10px rgba(6, 10, 26, 0.9),
+    0 0 16px rgba(255, 178, 138, 0.42);
+}
+
+.tc-tight-tail {
+  letter-spacing: 0;
+}
+
+/* "You are" headline text */
+.tc-title {
+  margin: 0;
+  max-width: min(86vw, 56rem);
+  font-family: var(--tc-font-serif);
+  font-size: clamp(1.1rem, 1.85vw, 1.56rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: 0.012em;
+  color: #fff8f0;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 16px rgba(6, 10, 26, 0.96),
+    0 1px 3px rgba(6, 10, 26, 0.98);
+}
+
+.tc-title-accent-wrap {
+  white-space: nowrap;
+}
+
+.tc-title-accent {
+  font-style: italic;
+  font-weight: 600;
+  color: #ffe4ad;
+  text-shadow:
+    0 2px 14px rgba(6, 10, 26, 0.96),
+    0 0 18px rgba(255, 200, 128, 0.62),
+    0 0 30px rgba(255, 152, 196, 0.36);
+}
+
+.tc-title-emoji {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 0.06em;
+  color: initial;
+  -webkit-text-fill-color: initial;
+}
+
+/* =========================================================
+   FLOATING TWILIGHT COMET GLASS OBSERVATORY DOCK
+   Clean, modern, airy glass surface — zero heavy ornaments
+   ========================================================= */
+.tc-dock {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 47rem;
+  margin-top: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.68rem, 1.4vh, 1rem);
+  padding: clamp(0.95rem, 2vh, 1.35rem) clamp(0.95rem, 2.6vw, 1.9rem)
+    clamp(0.82rem, 1.6vh, 1.12rem);
+  border-radius: 30px;
+  border: 1px solid rgba(196, 224, 255, 0.22);
+  background:
+    radial-gradient(62% 72% at 14% 0%, rgba(255, 168, 122, 0.14) 0%, transparent 62%),
+    radial-gradient(60% 72% at 88% 4%, rgba(101, 214, 255, 0.15) 0%, transparent 62%),
+    radial-gradient(72% 80% at 50% 100%, rgba(214, 135, 255, 0.14) 0%, transparent 65%),
+    linear-gradient(
+      172deg,
+      rgba(18, 28, 56, 0.62) 0%,
+      rgba(11, 18, 38, 0.74) 55%,
+      rgba(9, 14, 31, 0.84) 100%
+    );
+  box-shadow:
+    0 24px 64px rgba(4, 8, 22, 0.66),
+    0 0 44px rgba(101, 214, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(190, 216, 255, 0.08);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  overflow: hidden;
+}
+
+/* Luminous aurora comet streak across the top rim of the glass dock */
+.tc-dock-shimmer {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 206, 138, 0.75) 22%,
+    rgba(255, 140, 208, 0.92) 50%,
+    rgba(101, 214, 255, 0.85) 78%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 6px rgba(255, 154, 214, 0.6));
+}
+
+/* =========================================================
+   WISH CAROUSEL BAR WITH PRESERVED DUAL HEARTBEAT ECG
+   ========================================================= */
+.tc-wish-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: clamp(0.4rem, 1.2vw, 0.72rem);
+}
+
+.tc-nav-btn {
+  display: inline-flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 224, 255, 0.34);
+  background: linear-gradient(
+    145deg,
+    rgba(42, 62, 108, 0.56),
+    rgba(16, 25, 50, 0.72)
+  );
+  color: #f8f5ff;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 6px 16px rgba(4, 8, 22, 0.44);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.tc-nav-btn:hover {
+  transform: scale(1.09);
+  border-color: rgba(158, 232, 255, 0.82);
+  background: linear-gradient(
+    145deg,
+    rgba(66, 108, 178, 0.72),
+    rgba(28, 36, 74, 0.85)
+  );
+  box-shadow:
+    0 0 18px rgba(101, 214, 255, 0.45),
+    0 0 26px rgba(255, 140, 208, 0.22);
+}
+
+.tc-nav-btn:focus-visible {
+  outline: 2px solid #9df0ff;
+  outline-offset: 2px;
+}
+
+.tc-arrow-icon {
+  height: 1.05rem;
+  width: 1.05rem;
+}
+
+.ms-reveal-message-row.tc-wish-bay {
+  --p6-wish-accent: #90e2ff;
+  --p6-wish-glow: rgba(101, 214, 255, 0.54);
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 1.3vw, 0.8rem);
+  min-height: 2.85rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(188, 216, 255, 0.18);
+  background:
+    radial-gradient(65% 120% at 50% 50%, rgba(160, 145, 255, 0.12) 0%, transparent 74%),
+    rgba(9, 15, 34, 0.48);
+  box-shadow: inset 0 1px 10px rgba(4, 8, 22, 0.42);
+}
+
+.ms-reveal-message.tc-wish-text {
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: min(31rem, calc(100% - 140px));
+  margin: 0;
+  font-family: var(--tc-font-serif);
+  font-size: clamp(1.06rem, 1.8vw, 1.42rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.24;
+  text-align: center;
+  color: #fffaf5;
+  text-shadow:
+    0 2px 14px var(--p6-wish-glow),
+    0 1px 4px rgba(6, 10, 26, 0.9);
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 500ms ease;
+}
+
+.ms-reveal-message.tc-wish-text.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Preserved word-by-word animation */
+.p6-wish-word {
+  display: inline-block;
+  animation: p6WordRise 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes p6WordRise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    filter: blur(2.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.ms-reveal-message-row.is-multiline-wish .ms-reveal-message {
+  margin-inline: calc(var(--wish-line-inset, 0px) * -0.4);
+}
+
+.ms-reveal-message-emoji {
+  font-style: normal;
+}
+
+/* =========================================================
+   PRESERVED DUAL HEARTBEAT ECG ANIMATIONS (LEFT & RIGHT)
+   ========================================================= */
+@keyframes tcHeartBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 9px var(--p6-wish-glow));
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.88);
+    filter: drop-shadow(0 0 3px var(--p6-wish-glow));
+  }
+}
+
+.ms-reveal-heartbeat {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 3rem;
+  max-width: 9.5rem;
+  align-items: center;
+  color: var(--p6-wish-accent);
+  opacity: 0.96;
+  transition: color 500ms ease;
+}
+
+.ms-reveal-heartbeat--left {
+  flex-direction: row;
+}
+
+.ms-reveal-heartbeat--right {
+  flex-direction: row-reverse;
+}
+
+.ms-reveal-heartbeat-wing {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 24px;
+  overflow: hidden;
+}
+
+.ms-reveal-heartbeat-wing--outer {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.94) 30%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.94) 30%, #000 100%);
+}
+
+.ms-reveal-heartbeat-wing--inner {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.94) 70%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.94) 70%, transparent 100%);
+}
+
+.ms-reveal-heartbeat--right .ms-reveal-heartbeat-wing {
+  transform: scaleX(-1);
+}
+
+.ms-reveal-heartbeat-wing-base,
+.ms-reveal-heartbeat-wing-pulse {
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44' viewBox='0 0 60 44'%3E%3Cpath d='M0 22H16L20 18L24 27L29 8L35 28L39 22H60' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44' viewBox='0 0 60 44'%3E%3Cpath d='M0 22H16L20 18L24 27L29 8L35 28L39 22H60' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+}
+
+.ms-reveal-heartbeat-wing--outer .ms-reveal-heartbeat-wing-base,
+.ms-reveal-heartbeat-wing--outer .ms-reveal-heartbeat-wing-pulse {
+  -webkit-mask-position: right center;
+  mask-position: right center;
+}
+
+.ms-reveal-heartbeat-wing--inner .ms-reveal-heartbeat-wing-base,
+.ms-reveal-heartbeat-wing--inner .ms-reveal-heartbeat-wing-pulse {
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
+.ms-reveal-heartbeat-wing-base {
+  opacity: 0.48;
+}
+
+.ms-reveal-heartbeat-wing-pulse {
+  background-color: #fffaf2;
+  filter: drop-shadow(0 0 5px var(--p6-wish-glow));
+  clip-path: inset(0 100% 0 0);
+}
+
+.ms-reveal-heartbeat-wing--outer .ms-reveal-heartbeat-wing-pulse {
+  animation: p6WingOuterSweep 2.4s linear infinite;
+}
+
+.ms-reveal-heartbeat-wing--inner .ms-reveal-heartbeat-wing-pulse {
+  animation: p6WingInnerSweep 2.4s linear infinite;
+}
+
+@keyframes p6WingOuterSweep {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  18% {
+    clip-path: inset(0 45% 0 0);
+  }
+  38% {
+    clip-path: inset(0 0% 0 70%);
+  }
+  44%,
+  100% {
+    clip-path: inset(0 0% 0 100%);
+  }
+}
+
+@keyframes p6WingInnerSweep {
+  0%,
+  58% {
+    clip-path: inset(0 100% 0 0);
+  }
+  78% {
+    clip-path: inset(0 40% 0 12%);
+  }
+  96% {
+    clip-path: inset(0 0% 0 75%);
+  }
+  100% {
+    clip-path: inset(0 0% 0 100%);
+  }
+}
+
+.ms-reveal-heartbeat-heart {
+  display: block;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px var(--p6-wish-glow));
+  animation: tcHeartBlink 1.55s ease-in-out infinite;
+}
+
+.ms-reveal-heartbeat-wave {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.ms-reveal-heartbeat-trace {
+  fill: none;
+  stroke: #fff9f2;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.98;
+  filter: drop-shadow(0 0 6px var(--p6-wish-glow));
+  stroke-dasharray: 24 76;
+  stroke-dashoffset: 100;
+  animation: msHeartbeatTrace 2.4s linear infinite;
+}
+
+.ms-reveal-heartbeat--right .ms-reveal-heartbeat-heart {
+  transform: scaleX(-1);
+}
+
+@keyframes msHeartbeatTrace {
+  0%,
+  30% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  36% {
+    opacity: 0.98;
+  }
+  62% {
+    opacity: 0.98;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   4-UNIT CIRCULAR PROGRESS COUNTDOWN DIALS
+   True smooth SVG circular progress rings · 60fps synced
+   ========================================================= */
+.tc-dials-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.42rem, 1.8vw, 1.15rem);
+  padding: 0.15rem 0.1rem;
+}
+
+.tc-dial {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 8.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tc-dial:hover {
+  transform: translateY(-3px);
+}
+
+.tc-dial-ring-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Unit-specific subtle ambient aura colors matching the artwork */
+.tc-dial--days {
+  --tc-unit-glow: rgba(255, 186, 122, 0.42);
+  --tc-unit-tip: #fff3db;
+  --tc-unit-label: #ffe2b8;
+  --tc-unit-tick: rgba(255, 212, 148, 0.34);
+}
+
+.tc-dial--hours {
+  --tc-unit-glow: rgba(101, 214, 255, 0.44);
+  --tc-unit-tip: #e8fcff;
+  --tc-unit-label: #b8eeff;
+  --tc-unit-tick: rgba(122, 224, 255, 0.34);
+}
+
+.tc-dial--minutes {
+  --tc-unit-glow: rgba(226, 135, 255, 0.44);
+  --tc-unit-tip: #fdeaff;
+  --tc-unit-label: #efc8ff;
+  --tc-unit-tick: rgba(228, 158, 255, 0.34);
+}
+
+.tc-dial--seconds {
+  --tc-unit-glow: rgba(255, 148, 212, 0.5);
+  --tc-unit-tip: #ffffff;
+  --tc-unit-label: #ffd0eb;
+  --tc-unit-tick: rgba(255, 176, 224, 0.36);
+}
+
+.tc-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px var(--tc-unit-glow));
+}
+
+.tc-ring-ticks {
+  stroke: var(--tc-unit-tick);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.tc-ring-track {
+  stroke: rgba(214, 230, 255, 0.14);
+  stroke-width: 5.2;
+}
+
+.tc-ring-inner-halo {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 0.9;
+}
+
+.tc-ring-arc {
+  stroke-width: 5.4;
+  will-change: stroke-dashoffset;
+}
+
+.tc-ring-tip-glow {
+  fill: var(--tc-unit-glow);
+  filter: blur(2.4px);
+}
+
+.tc-ring-tip-core {
+  fill: var(--tc-unit-tip);
+  filter: drop-shadow(0 0 4px var(--tc-unit-tip));
+}
+
+/* Circular frosted dark glass dial core housing prominent numbers */
+.tc-dial-core {
+  position: relative;
+  z-index: 2;
+  width: 67%;
+  height: 67%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background:
+    radial-gradient(circle at 35% 22%, rgba(255, 255, 255, 0.12) 0%, transparent 56%),
+    radial-gradient(circle at 50% 72%, rgba(22, 34, 68, 0.72) 0%, rgba(9, 14, 30, 0.88) 100%);
+  box-shadow:
+    inset 0 1px 6px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 16px rgba(4, 8, 22, 0.56),
+    0 8px 20px rgba(4, 8, 22, 0.45);
+}
+
+.tc-dial-number {
+  font-family: var(--tc-font-display);
+  font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #fffbf6;
+  text-shadow:
+    0 2px 12px rgba(6, 10, 26, 0.75),
+    0 0 18px var(--tc-unit-glow);
+  animation: tcDigitPop 380ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.tc-dial-number--wide {
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
+}
+
+@keyframes tcDigitPop {
+  0% {
+    opacity: 0.72;
+    transform: translateY(4px) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tc-dial-label {
+  font-family: var(--tc-font-sans);
+  font-size: clamp(0.42rem, 0.78vw, 0.56rem);
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  line-height: 1;
+  color: var(--tc-unit-label);
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(6, 10, 24, 0.85);
+}
+
+/* Minimal glowing diamond-dot separator between dials */
+.tc-dial-separator {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tc-sep-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd28a, #ff8cd0, #65d6ff);
+  box-shadow: 0 0 10px rgba(255, 166, 214, 0.75);
+  animation: tcStarPulse 2.4s ease-in-out infinite;
+}
+
+/* =========================================================
+   MINIMAL TARGET DATE FOOTER
+   ========================================================= */
+.tc-target-date {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.52rem;
+  font-family: var(--tc-font-crest);
+  font-size: clamp(0.56rem, 0.92vw, 0.7rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: rgba(242, 246, 255, 0.92);
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(6, 10, 24, 0.9);
+}
+
+.tc-target-date::before,
+.tc-target-date::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  max-width: 9rem;
+}
+
+.tc-target-date::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 198, 152, 0.55));
+}
+
+.tc-target-date::after {
+  background: linear-gradient(90deg, rgba(101, 214, 255, 0.55), transparent);
+}
+
+.tc-date-star {
+  color: #ffd9a0;
+  font-size: 0.65rem;
+  text-shadow: 0 0 10px rgba(255, 206, 138, 0.85);
+}
+
+.tc-date-star:last-of-type {
+  color: #9df0ff;
+  text-shadow: 0 0 10px rgba(101, 214, 255, 0.85);
+}
+
+.tc-date-dot {
+  color: #ff9fd6;
+}
+
+/* =========================================================
+   RESPONSIVE RULES — ALL RESOLUTIONS & ORIENTATIONS
+   Desktop · Laptop · Tablet · Mobile · Portrait · Landscape
+   ========================================================= */
+
+/* Desktop & PC widescreen landscape (>= 1024px) */
+@media (orientation: landscape) and (min-width: 1024px) {
+  .ms-gift-root:has(.tc-stage) {
+    padding-top: 0.65rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .tc-stage {
+    max-width: min(96vw, 86rem);
+  }
+
+  .tc-header {
+    max-width: min(92vw, 72rem);
+    padding-top: clamp(0.25rem, 0.9vh, 0.65rem);
+  }
+
+  .tc-badge-monogram {
+    height: 3.8rem;
+    width: 3.8rem;
+  }
+
+  .tc-dedication {
+    font-size: 0.78rem;
+  }
+
+  .tc-title {
+    max-width: min(82vw, 60rem);
+    font-size: clamp(1.12rem, 1.48vw, 1.46rem);
+    line-height: 1.24;
+  }
+
+  .tc-dock {
+    max-width: min(88vw, 44rem);
+    padding: 0.96rem 1.7rem 0.86rem;
+    gap: 0.62rem;
+    border-radius: 28px;
+  }
+
+  .ms-reveal-message-row.tc-wish-bay {
+    min-height: 2.48rem;
+    padding: 0.28rem 0.72rem;
+  }
+
+  .ms-reveal-message.tc-wish-text {
+    max-width: min(30rem, calc(100% - 108px));
+    font-size: clamp(0.98rem, 1.32vw, 1.18rem);
+  }
+
+  .ms-reveal-heartbeat {
+    min-width: 2.7rem;
+  }
+
+  .ms-reveal-heartbeat-wing {
+    height: 19px;
+  }
+
+  .ms-reveal-heartbeat-heart {
+    width: 19px;
+    height: 19px;
+  }
+
+  .tc-dial {
+    max-width: 6.15rem;
+  }
+
+  .tc-dial-number {
+    font-size: clamp(1.5rem, 2.05vw, 1.98rem);
+  }
+
+  .tc-dial-number--wide {
+    font-size: clamp(1.22rem, 1.65vw, 1.58rem);
+  }
+
+  .tc-dial-label {
+    font-size: 0.46rem;
+    letter-spacing: 0.14em;
+  }
+
+  .tc-target-date {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* Laptop / shorter desktop heights (1280x720, 1366x768, 1440x800) */
+@media (min-width: 640px) and (max-height: 820px) {
+  .ms-gift-root:has(.tc-stage) {
+    padding-top: 0.45rem;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .tc-badge-monogram {
+    height: 3.2rem;
+    width: 3.2rem;
+  }
+
+  .tc-dedication {
+    font-size: 0.72rem;
+  }
+
+  .tc-title {
+    font-size: clamp(1rem, 1.52vw, 1.3rem);
+    line-height: 1.22;
+  }
+
+  .tc-dock {
+    padding: 0.78rem 1.45rem 0.7rem;
+    gap: 0.46rem;
+  }
+
+  .tc-dial {
+    max-width: clamp(4.7rem, 12.2vh, 5.75rem);
+  }
+
+  .tc-dial-number {
+    font-size: clamp(1.34rem, 2.4vw, 1.72rem);
+  }
+
+  .tc-dial-number--wide {
+    font-size: clamp(1.08rem, 1.9vw, 1.38rem);
+  }
+}
+
+/* Framing per screen aspect ratio (native 2000x2000 square artwork) */
+@media (orientation: landscape) and (max-aspect-ratio: 145 / 100) {
+  .tc-backdrop-img {
+    object-position: 50% 36%;
+  }
+}
+
+@media (orientation: landscape) and (min-aspect-ratio: 145 / 100) and (max-aspect-ratio: 204 / 100) {
+  .tc-backdrop-img {
+    object-position: 50% 34%;
+  }
+}
+
+@media (orientation: landscape) and (min-aspect-ratio: 205 / 100) {
+  .tc-backdrop-img {
+    object-position: 50% 35%;
+  }
+}
+
+/* Portrait tablets (768x1024, 820x1180, 1024x1366) */
+@media (orientation: portrait) and (min-aspect-ratio: 62 / 100) {
+  .tc-backdrop-img {
+    object-position: 50% 40%;
+  }
+
+  .tc-title {
+    max-width: 44rem;
+    font-size: clamp(1.16rem, 2.35vw, 1.46rem);
+  }
+
+  .tc-dock {
+    max-width: 42rem;
+    margin-bottom: clamp(0.45rem, 1.8vh, 1.1rem);
+  }
+
+  .tc-dial {
+    max-width: 6.8rem;
+  }
+}
+
+/* Portrait phones base (360x800, 390x844, 412x915, 430x932) */
+@media (orientation: portrait) and (max-aspect-ratio: 61 / 100) {
+  .tc-backdrop-img {
+    object-position: 50% 42%;
+  }
+}
+
+/* Mobile widths (<= 639px) */
+@media (max-width: 639px) {
+  .ms-gift-root:has(.tc-stage) {
+    padding: 0.45rem 0.56rem max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .tc-badge-monogram {
+    height: 2.6rem;
+    width: 2.6rem;
+    padding: 0.22rem;
+  }
+
+  .tc-dedication {
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+  }
+
+  .tc-title {
+    font-size: clamp(0.88rem, 3.45vw, 1.06rem);
+    line-height: 1.24;
+  }
+
+  .tc-dock {
+    padding: 0.82rem 0.72rem 0.74rem;
+    gap: 0.54rem;
+    border-radius: 24px;
+  }
+
+  .tc-wish-bar {
+    gap: 0.3rem;
+  }
+
+  .tc-nav-btn {
+    height: 1.92rem;
+    width: 1.92rem;
+  }
+
+  .tc-arrow-icon {
+    height: 0.96rem;
+    width: 0.96rem;
+  }
+
+  .ms-reveal-message-row.tc-wish-bay {
+    min-height: 2.3rem;
+    padding: 0.26rem 0.42rem;
+    border-radius: 18px;
+    gap: 0.22rem;
+  }
+
+  .ms-reveal-message.tc-wish-text {
+    max-width: calc(100% - 70px);
+    font-size: clamp(0.86rem, 3.7vw, 1.06rem);
+    line-height: 1.18;
+  }
+
+  .ms-reveal-heartbeat {
+    min-width: 1.8rem;
+  }
+
+  .ms-reveal-heartbeat-wing {
+    height: 16px;
+  }
+
+  .ms-reveal-heartbeat-heart {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tc-dials-row {
+    gap: 0.22rem;
+    padding-inline: 0.04rem;
+  }
+
+  .tc-dial {
+    max-width: 4.8rem;
+  }
+
+  .tc-ring-track {
+    stroke-width: 5.8;
+  }
+
+  .tc-ring-arc {
+    stroke-width: 6.2;
+  }
+
+  .tc-dial-core {
+    width: 72%;
+    height: 72%;
+    gap: 0.08rem;
+  }
+
+  .tc-dial-number {
+    font-size: clamp(1.22rem, 5.1vw, 1.62rem);
+  }
+
+  .tc-dial-number--wide {
+    font-size: clamp(0.98rem, 4.1vw, 1.28rem);
+  }
+
+  .tc-dial-label {
+    font-size: clamp(0.36rem, 1.65vw, 0.44rem);
+    letter-spacing: 0.09em;
+  }
+
+  .tc-sep-dot {
+    width: 3.5px;
+    height: 3.5px;
+  }
+
+  .tc-target-date {
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    gap: 0.34rem;
+  }
+}
+
+/* Short portrait phones (360x640, 375x667) */
+@media (orientation: portrait) and (max-width: 639px) and (max-height: 700px) {
+  .ms-gift-root:has(.tc-stage) {
+    padding: 0.32rem 0.46rem max(0.36rem, env(safe-area-inset-bottom));
+  }
+
+  .tc-badge-monogram {
+    height: 2.4rem;
+    width: 2.4rem;
+  }
+
+  .tc-dedication {
+    font-size: 0.54rem;
+    letter-spacing: 0.11em;
+  }
+
+  .tc-title {
+    font-size: clamp(0.82rem, 3.2vw, 0.94rem);
+    line-height: 1.18;
+  }
+
+  .tc-dock {
+    padding: 0.68rem 0.62rem 0.62rem;
+    gap: 0.4rem;
+  }
+
+  .tc-dial {
+    max-width: 4.15rem;
+  }
+
+  .tc-dial-number {
+    font-size: clamp(1.08rem, 4.6vw, 1.38rem);
+  }
+
+  .tc-dial-number--wide {
+    font-size: clamp(0.9rem, 3.8vw, 1.12rem);
+  }
+}
+
+/* Very short viewports & landscape phones (e.g. 667x375, 844x390, 915x412) */
+@media (max-height: 520px) {
+  .ms-gift-root:has(.tc-stage) {
+    padding: 0.24rem 0.65rem max(0.24rem, env(safe-area-inset-bottom));
+  }
+
+  .tc-backdrop-img {
+    object-position: 50% 31%;
+  }
+
+  .tc-stage {
+    min-height: calc(100vh - 0.6rem);
+    min-height: calc(100svh - 0.6rem);
+    min-height: calc(100dvh - 0.6rem);
+    gap: 0.25rem;
+  }
+
+  .tc-header {
+    gap: 0.5rem;
+    padding-top: 0.1rem;
+  }
+
+  .tc-badge-monogram {
+    height: 2.2rem;
+    width: 2.2rem;
+    padding: 0.16rem;
+  }
+
+  .tc-dedication {
+    font-size: 0.56rem;
+    letter-spacing: 0.15em;
+  }
+
+  .tc-title {
+    font-size: clamp(0.76rem, 2.2vh, 0.92rem);
+    line-height: 1.18;
+  }
+
+  .tc-dock {
+    max-width: 34rem;
+    padding: 0.56rem 1rem 0.52rem;
+    gap: 0.34rem;
+    border-radius: 20px;
+  }
+
+  .tc-nav-btn {
+    width: 1.78rem;
+    height: 1.78rem;
+  }
+
+  .ms-reveal-message-row.tc-wish-bay {
+    min-height: 1.78rem;
+    padding: 0.16rem 0.44rem;
+  }
+
+  .ms-reveal-message.tc-wish-text {
+    font-size: clamp(0.8rem, 2.3vh, 0.96rem);
+  }
+
+  .ms-reveal-heartbeat-wing {
+    height: 15px;
+  }
+
+  .ms-reveal-heartbeat-heart {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tc-dial {
+    flex: 0 0 3.7rem;
+    max-width: 3.7rem;
+  }
+
+  .tc-dial-core {
+    width: 80%;
+    height: 80%;
+    gap: 0.04rem;
+  }
+
+  .tc-dial-number {
+    font-size: 1.06rem;
+  }
+
+  .tc-dial-number--wide {
+    font-size: 0.84rem;
+  }
+
+  .tc-dial-label {
+    font-size: 0.31rem;
+    letter-spacing: 0.03em;
+  }
+
+  .tc-target-date {
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tc-backdrop,
+  .tc-stage,
+  .tc-sep-dot,
+  .p6-wish-word,
+  .tc-dial-number,
+  .ms-reveal-heartbeat-heart {
+    animation: none !important;
+  }
+  .ms-reveal-heartbeat-trace,
+  .ms-reveal-heartbeat-wing-pulse {
+    animation: none;
+    clip-path: none;
+    opacity: 0;
+  }
+  .ms-reveal-message.tc-wish-text,
+  .tc-nav-btn,
+  .tc-dial {
+    transition-duration: 0.01ms !important;
+  }
+}

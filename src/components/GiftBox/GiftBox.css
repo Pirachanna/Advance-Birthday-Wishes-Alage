@@ -1,0 +1,1600 @@
+/* =========================================================
+   SAPPHIRE & CELESTIAL GOLD — 3D ROYAL KEEPSAKE GIFT BOX
+   Deep Royal Midnight Sapphire Velvet · Brushed Celestial Gold Silk
+   Pure Animated CSS/SVG Backdrop (Zero Photos)
+   ========================================================= */
+
+.ms-gift-root {
+  --ms-font-display: 'Cormorant Garamond', Georgia, serif;
+  --ms-font-crest: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --ms-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Fresh regal keepsake proportions */
+  --box-w: 192px;
+  --box-h: 162px;
+  --box-d: 192px;
+  --lid-w: 214px;
+  --lid-h: 48px;
+  --lid-d: 214px;
+  --ribbon-w: 28px;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100vw;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2.25rem 1.25rem;
+  box-sizing: border-box;
+  font-family: var(--ms-font-sans);
+  color: #fdf8f2;
+  background: linear-gradient(180deg, #0c1428 0%, #101933 52%, #091021 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ms-gift-root *,
+.ms-gift-root *::before,
+.ms-gift-root *::after {
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .ms-gift-root {
+    --box-w: 244px;
+    --box-h: 204px;
+    --box-d: 244px;
+    --lid-w: 272px;
+    --lid-h: 58px;
+    --lid-d: 272px;
+    --ribbon-w: 36px;
+    padding: 2.5rem 1.5rem 2.75rem;
+  }
+}
+
+.p6-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* =========================================================
+   ATMOSPHERE LAYER: STARLIGHT SPARKLES & GOLD STAR-SHARDS
+   ========================================================= */
+.ms-atmosphere {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.ms-atmosphere-bloom {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  background: radial-gradient(
+    56% 48% at 50% 48%,
+    rgba(255, 232, 184, 0.36) 0%,
+    rgba(136, 166, 232, 0.24) 38%,
+    rgba(52, 68, 134, 0.34) 70%,
+    transparent 100%
+  );
+}
+
+.ms-atmosphere-bloom--active {
+  opacity: 1;
+}
+
+.ms-gift-root:has(.ms-reveal-stage) .ms-atmosphere-bloom {
+  opacity: 0;
+  display: none;
+}
+
+/* =========================================================
+   FULL-BLEED SCENIC BACKDROP — NO COUPLES
+   scenery_only_landscape_16_9  · scenery_only_portrait_9_16
+   ========================================================= */
+.ms-gift-backdrop {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  /* fallback colour pulled from the aurora scene */
+  background: #130b22;
+}
+
+.ms-gift-backdrop-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* default: landscape — keep the comet streak & horizon centred */
+  object-position: 50% 52%;
+  transform: none;
+  opacity: 1;
+  filter: saturate(1.1) contrast(1.05) brightness(0.88);
+  transition: filter 1.1s ease, opacity 1.1s ease;
+}
+
+/* Portrait tablets (768px+ wide in portrait) */
+@media (orientation: portrait) and (min-width: 600px) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 40%;
+  }
+}
+
+/* Portrait phones — push the horizon down so the sky comet fills upper half */
+@media (orientation: portrait) and (max-width: 599px) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 35%;
+  }
+}
+
+/* Narrow/tall phones (aspect ≤ 9/16) — full sky bias */
+@media (orientation: portrait) and (max-aspect-ratio: 9 / 16) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 30%;
+  }
+}
+
+/* Standard landscape desktops */
+@media (orientation: landscape) and (min-width: 1024px) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 55%;
+  }
+}
+
+/* Ultra-wide landscape (21:9 and beyond) */
+@media (min-aspect-ratio: 21 / 9) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 60%;
+  }
+}
+
+/* Short landscape (phones on side, e.g. 844×390) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .ms-gift-backdrop-img {
+    object-position: 50% 45%;
+  }
+}
+
+.ms-gift-backdrop--lit .ms-gift-backdrop-img {
+  filter: saturate(1.18) contrast(1.06) brightness(1.02);
+}
+
+.ms-gift-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 16, 33, 0.5) 0%,
+      rgba(16, 20, 44, 0.1) 28%,
+      rgba(16, 20, 44, 0.08) 64%,
+      rgba(9, 16, 33, 0.42) 100%
+    ),
+    radial-gradient(ellipse 82% 76% at 50% 50%, transparent 44%, rgba(9, 14, 30, 0.4) 100%);
+}
+
+/* Dancing Golden Fireflies & Mini Heart Motes */
+
+@keyframes celFireflyDance {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate3d(10px, -14px, 0) scale(1.25);
+  }
+  65% {
+    opacity: 0.65;
+    transform: translate3d(-8px, -22px, 0) scale(1.05);
+  }
+}
+
+.cel-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e4 0%, #f5c989 48%, rgba(245, 201, 137, 0) 100%);
+  box-shadow: 0 0 14px rgba(250, 214, 152, 0.9);
+  pointer-events: none;
+  animation: celFireflyDance var(--ff-d, 6.5s) ease-in-out var(--ff-delay, 0s) infinite;
+}
+
+@keyframes celMiniHeartRise {
+  0% {
+    transform: translate3d(0, 102vh, 0) scale(0.75);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  26% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 0.98;
+  }
+  54% {
+    opacity: 0.22;
+  }
+  68% {
+    opacity: 0.96;
+  }
+  82% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(var(--mh-drift, 18px), -8vh, 0) scale(1.1) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.cel-mini-heart {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(248, 198, 216, 0.9));
+  animation: celMiniHeartRise var(--mh-duration, 20s) linear var(--mh-delay, 0s) infinite;
+}
+
+@keyframes msPetalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.58);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.58);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 45px), 112vh, 0) rotate(260deg) rotateY(190deg);
+    opacity: 0;
+  }
+}
+
+.ms-floating-petal {
+  position: absolute;
+  top: -8%;
+  pointer-events: none;
+  animation: msPetalDrift var(--petal-duration, 20s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes msSparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.24);
+  }
+}
+
+.ms-ambient-sparkle {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: msSparkleTwinkle var(--sparkle-duration, 4.5s) ease-in-out
+    var(--sparkle-delay, 0s) infinite;
+}
+
+@keyframes p6BokehDrift {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(6px, -12px, 0) scale(1.1);
+  }
+}
+
+.p6-bokeh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  filter: blur(8px);
+  animation: p6BokehDrift var(--bokeh-duration, 9s) ease-in-out var(--bokeh-delay, 0s) infinite;
+}
+
+/* =========================================================
+   STAGE LAYOUT & EDITORIAL TYPOGRAPHY
+   ========================================================= */
+.ms-gift-stage {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  width: 100%;
+  max-width: 44rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ms-gift-stage--children {
+  z-index: auto;
+  max-width: 68rem;
+}
+
+.ms-gift-stage--fading {
+  opacity: 0;
+  transform: scale(0.94);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.ms-gift-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ms-gift-header--hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.p6-title-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 11.5rem;
+}
+
+.p6-ornament-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 210, 138, 0.9), transparent);
+}
+
+.p6-ornament-heart {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 11px rgba(255, 224, 162, 0.95));
+  animation: p6OrnamentBlink 1.55s ease-in-out infinite;
+}
+
+@keyframes p6OrnamentBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 14px rgba(255, 228, 174, 1));
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(0.88);
+    filter: drop-shadow(0 0 4px rgba(240, 182, 200, 0.45));
+  }
+}
+
+.ms-gift-eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #d2def7;
+}
+
+.ms-gift-title {
+  margin: 0;
+  font-family: var(--ms-font-display);
+  font-size: 2.08rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  color: #fff8f0;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 12px rgba(6, 8, 22, 0.98),
+    0 0 24px rgba(8, 10, 26, 0.92),
+    0 0 30px rgba(255, 210, 138, 0.42),
+    0 0 28px rgba(101, 214, 255, 0.3),
+    0 0 44px rgba(255, 140, 208, 0.28);
+}
+
+@media (min-width: 640px) {
+  .ms-gift-title {
+    font-size: 2.55rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .ms-gift-title {
+    font-size: 2.82rem;
+  }
+}
+
+.ms-gift-box-slot {
+  margin: 3.8rem 0 0;
+}
+
+@media (min-width: 640px) {
+  .ms-gift-box-slot {
+    margin: 4.8rem 0 0;
+  }
+}
+
+.ms-gift-footer {
+  margin-top: 0.65rem;
+  display: flex;
+  min-height: 112px;
+  max-width: 38rem;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .ms-gift-footer {
+    margin-top: 0.9rem;
+  }
+}
+
+.ms-gift-caption {
+  margin: 0;
+  font-family: var(--ms-font-display);
+  font-size: 1.76rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  color: #fff8f0;
+  text-shadow:
+    0 2px 20px rgba(10, 8, 24, 0.96),
+    0 0 26px rgba(255, 210, 138, 0.46),
+    0 0 40px rgba(101, 214, 255, 0.3);
+  animation: msCaptionFade 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  .ms-gift-caption {
+    font-size: 2.18rem;
+  }
+}
+
+@keyframes msCaptionFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ms-gift-action-wrap {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .ms-gift-action-wrap {
+    margin-top: 1.4rem;
+  }
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+  .ms-gift-root:not(:has(.ms-reveal-stage)) {
+    --box-w: 178px;
+    --box-h: 150px;
+    --box-d: 178px;
+    --lid-w: 198px;
+    --lid-h: 44px;
+    --lid-d: 198px;
+    --ribbon-w: 26px;
+    padding: 2rem 1.25rem;
+    justify-content: center;
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-box-slot {
+    margin: 3.6rem 0 0;
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-perspective {
+    height: 236px;
+    width: 300px;
+  }
+}
+
+@media (min-width: 640px) and (max-height: 740px) {
+  .ms-gift-root {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+  .ms-gift-box-slot {
+    margin-top: 3.6rem;
+  }
+  .ms-gift-footer {
+    margin-top: 0.3rem;
+  }
+}
+
+@media (max-height: 580px) {
+  .ms-gift-root:not(:has(.ms-reveal-stage)) {
+    --box-w: clamp(150px, 22vw, 190px);
+    --box-h: clamp(116px, 35vh, 146px);
+    --box-d: clamp(150px, 22vw, 190px);
+    --lid-w: clamp(166px, 24vw, 216px);
+    --lid-h: clamp(34px, 10vh, 42px);
+    --lid-d: clamp(166px, 24vw, 216px);
+    --ribbon-w: clamp(20px, 3.5vw, 30px);
+    padding: 0.5rem 1rem;
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-box-slot {
+    margin-top: 0.3rem;
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-perspective {
+    width: min(82vw, 360px);
+    height: min(42vh, 210px);
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-footer {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-caption {
+    font-size: clamp(1.2rem, 4vh, 1.55rem);
+  }
+
+  .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-action-wrap {
+    margin-top: 0.55rem;
+  }
+}
+
+/* Jewelled Twilight-Indigo & Comet-Gold Wax-Seal Clasp Button */
+.ms-open-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 210, 138, 0.58);
+  background: linear-gradient(
+    130deg,
+    rgba(25, 38, 74, 0.92) 0%,
+    rgba(16, 25, 51, 0.95) 54%,
+    rgba(9, 14, 31, 0.98) 100%
+  );
+  padding: 0.56rem 1.9rem 0.56rem 0.64rem;
+  font-family: var(--ms-font-display);
+  font-size: 1.28rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fdf8f2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 16px 40px rgba(4, 8, 24, 0.8),
+    0 0 32px rgba(255, 210, 138, 0.28),
+    0 0 46px rgba(101, 214, 255, 0.26),
+    inset 0 1px 0 rgba(255, 240, 214, 0.5),
+    inset 0 -1px 0 rgba(146, 214, 255, 0.4);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ms-open-button:hover {
+  transform: translateY(-2.5px) scale(1.02);
+  border-color: rgba(255, 238, 198, 0.94);
+  box-shadow:
+    0 20px 48px rgba(4, 8, 24, 0.88),
+    0 0 44px rgba(255, 210, 138, 0.5),
+    0 0 60px rgba(101, 214, 255, 0.36),
+    inset 0 1px 0 rgba(255, 248, 228, 0.7);
+}
+
+.ms-open-button:focus-visible {
+  outline: 2px solid #ffd28a;
+  outline-offset: 4px;
+}
+
+.ms-open-button-seal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 210, 138, 0.6);
+  background: radial-gradient(circle at 32% 28%, #22335f 0%, #101b3a 68%, #090f24 100%);
+  box-shadow:
+    inset 0 1px 4px rgba(255, 240, 214, 0.38),
+    0 2px 10px rgba(4, 8, 24, 0.68);
+  padding: 0.28rem;
+  transition: transform 0.25s ease;
+}
+
+.p6-open-button-text {
+  position: relative;
+  z-index: 1;
+}
+
+.ms-pb-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ms-pb-logo--button {
+  filter: drop-shadow(0 0 8px rgba(255, 138, 208, 0.6));
+}
+
+.ms-open-button:hover .ms-open-button-seal {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.ms-watch-label {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d2def7;
+}
+
+.ms-hint-text {
+  margin: 0.875rem 0 0;
+  font-size: 0.78rem;
+  color: #c9d8f7;
+}
+
+/* =========================================================
+   3D ROYAL SAPPHIRE GIFT BOX SCENE & GEOMETRY
+   ========================================================= */
+.ms-box-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.p6-box-back-halo {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 350px;
+  height: 300px;
+  transform: translate(-50%, -48%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 226, 168, 0.28) 0%,
+    rgba(116, 148, 228, 0.24) 48%,
+    transparent 76%
+  );
+  filter: blur(28px);
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .p6-box-back-halo {
+    width: 460px;
+    height: 380px;
+  }
+}
+
+.ms-gift-perspective {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  height: 262px;
+  width: 320px;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+@media (min-width: 640px) {
+  .ms-gift-perspective {
+    height: 324px;
+    width: 420px;
+  }
+}
+
+.ms-gift-perspective--interactive {
+  cursor: pointer;
+}
+
+.ms-gift-perspective--interactive:focus-visible {
+  outline: 2px solid #ffd28a;
+  outline-offset: 8px;
+}
+
+.ms-gift-rig {
+  position: relative;
+  width: var(--box-w);
+  height: var(--box-h);
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ms-gift-float {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: msGiftBreath 6.2s ease-in-out infinite;
+}
+
+.ms-gift-float--still {
+  animation: none;
+}
+
+@keyframes msGiftBreath {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Base Box Faces (Deep Celestial Midnight Sapphire-Indigo Velvet) */
+.ms-box-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: visible;
+  overflow: hidden;
+  border: 1px solid rgba(255, 210, 138, 0.52);
+}
+
+.p6-velvet-body {
+  background:
+    radial-gradient(125% 90% at 22% 10%, rgba(101, 214, 255, 0.18) 0%, transparent 56%),
+    radial-gradient(90% 80% at 86% 78%, rgba(255, 210, 138, 0.14) 0%, transparent 62%),
+    radial-gradient(70% 60% at 14% 88%, rgba(255, 140, 208, 0.12) 0%, transparent 58%),
+    linear-gradient(158deg, #1d2c5e 0%, #101a3c 54%, #080d20 100%);
+}
+
+.p6-velvet-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23v)' opacity='0.22'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Cast shadow projected beneath the overhanging lid */
+.p6-lid-cast-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 48px;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 7, 22, 0.9) 0%,
+    rgba(10, 16, 40, 0.54) 52%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (min-width: 640px) {
+  .p6-lid-cast-shadow {
+    height: 56px;
+  }
+}
+
+/* Double-line champagne-gold recessed frame molding */
+.p6-face-molding {
+  position: absolute;
+  inset: 14px 14px 16px;
+  border: 1px solid rgba(248, 218, 158, 0.5);
+  box-shadow:
+    inset 0 0 0 3px rgba(7, 11, 28, 0.54),
+    inset 0 0 0 4px rgba(248, 218, 158, 0.2),
+    inset 0 0 18px rgba(4, 8, 24, 0.52);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Delicate corner champagne-gold filigree L-ticks */
+.p6-corner-flourish {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-color: rgba(255, 234, 188, 0.88);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.p6-corner-flourish--tl {
+  top: 9px;
+  left: 9px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.p6-corner-flourish--tr {
+  top: 9px;
+  right: 9px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.p6-corner-flourish--bl {
+  bottom: 11px;
+  left: 9px;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.p6-corner-flourish--br {
+  bottom: 11px;
+  right: 9px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+/* Brushed Champagne Moon-Gold bottom plinth trim */
+.p6-box-foot-trim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    #6e5645 0%,
+    #e6c084 22%,
+    #fff8e8 50%,
+    #dfb474 78%,
+    #634d42 100%
+  );
+  box-shadow: 0 -2px 8px rgba(4, 7, 22, 0.56);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ms-box-face--front {
+  width: var(--box-w);
+  height: var(--box-h);
+  transform: translateZ(calc(var(--box-d) / 2));
+  box-shadow:
+    inset 0 18px 30px rgba(14, 5, 18, 0.52),
+    inset 0 -10px 22px rgba(248, 212, 146, 0.16);
+}
+
+.ms-box-face--back {
+  width: var(--box-w);
+  height: var(--box-h);
+  transform: rotateY(180deg) translateZ(calc(var(--box-d) / 2));
+  filter: brightness(0.72);
+}
+
+.ms-box-face--left {
+  width: var(--box-d);
+  height: var(--box-h);
+  left: calc((var(--box-w) - var(--box-d)) / 2);
+  transform: rotateY(-90deg) translateZ(calc(var(--box-w) / 2));
+  filter: brightness(0.86);
+}
+
+.ms-box-face--right {
+  width: var(--box-d);
+  height: var(--box-h);
+  left: calc((var(--box-w) - var(--box-d)) / 2);
+  transform: rotateY(90deg) translateZ(calc(var(--box-w) / 2));
+  filter: brightness(0.78);
+}
+
+.ms-box-face--bottom {
+  width: var(--box-w);
+  height: var(--box-d);
+  top: calc((var(--box-h) - var(--box-d)) / 2);
+  transform: rotateX(-90deg) translateZ(calc(var(--box-h) / 2));
+  background: #060a1c;
+}
+
+/* Sculpted stepped plinth shadow base */
+.p6-plinth-skirt {
+  position: absolute;
+  width: calc(var(--box-w) + 14px);
+  height: calc(var(--box-d) + 14px);
+  left: -7px;
+  top: calc((var(--box-h) - var(--box-d)) / 2 - 7px);
+  transform: rotateX(-90deg) translateZ(calc(var(--box-h) / 2 + 1px));
+  background: radial-gradient(circle at 50% 50%, #24356d 0%, #0a102a 78%);
+  border: 1.5px solid rgba(248, 218, 158, 0.6);
+  box-shadow: 0 0 30px rgba(4, 7, 22, 0.84);
+  pointer-events: none;
+}
+
+/* Interior Glowing Champagne-Gold & Starlight-Rose Chamber */
+.ms-box-interior-cavity {
+  position: absolute;
+  width: calc(var(--box-w) - 10px);
+  height: calc(var(--box-d) - 10px);
+  left: 5px;
+  top: calc((var(--box-h) - var(--box-d)) / 2 + 5px);
+  transform: rotateX(90deg) translateZ(calc(var(--box-h) / 2 - 4px));
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 232, 184, 0.56) 0%,
+    rgba(74, 96, 166, 0.86) 54%,
+    #0a102b 100%
+  );
+  box-shadow: inset 0 0 38px rgba(4, 8, 24, 0.84);
+  border: 1px solid rgba(255, 234, 188, 0.64);
+  transition: box-shadow 1.2s ease, filter 1.2s ease;
+}
+
+.ms-box-interior-cavity--lit {
+  background: radial-gradient(
+    circle at 50% 50%,
+    #fffdf4 0%,
+    #ffeab4 28%,
+    #f0b3c8 62%,
+    #182552 100%
+  );
+  box-shadow:
+    inset 0 0 36px rgba(255, 248, 224, 0.94),
+    0 0 74px rgba(248, 214, 148, 0.78),
+    0 0 124px rgba(132, 164, 236, 0.5);
+}
+
+.ms-box-inner-rim {
+  position: absolute;
+  inset: 0;
+  border-top: 3px solid rgba(248, 218, 158, 0.86);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Ornate Midnight Sapphire-Indigo & Champagne-Gold Medallion */
+.p6-face-medallion {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  z-index: 5;
+  width: 74px;
+  height: 74px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(248, 220, 162, 0.94);
+  background: radial-gradient(
+    circle at 32% 28%,
+    #32488f 0%,
+    #15204d 66%,
+    #080d24 100%
+  );
+  box-shadow:
+    0 8px 22px rgba(4, 7, 22, 0.78),
+    0 0 20px rgba(248, 214, 148, 0.36),
+    inset 0 1px 0 rgba(255, 244, 218, 0.56),
+    inset 0 -3px 8px rgba(4, 8, 24, 0.64);
+  pointer-events: none;
+}
+
+.p6-medallion-ring {
+  position: absolute;
+  inset: 3.5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(248, 218, 158, 0.64);
+  pointer-events: none;
+}
+
+.ms-pb-logo--box {
+  position: relative;
+  z-index: 1;
+  filter:
+    drop-shadow(0 2px 5px rgba(4, 7, 22, 0.88))
+    drop-shadow(0 0 11px rgba(248, 214, 148, 0.62));
+}
+
+@media (min-width: 640px) {
+  .p6-face-medallion {
+    width: 90px;
+    height: 90px;
+    padding: 14px;
+  }
+}
+
+/* =========================================================
+   3D HINGED ROYAL COBALT-SAPPHIRE VELVET LID
+   ========================================================= */
+.ms-lid-hinge {
+  position: absolute;
+  width: var(--lid-w);
+  height: var(--lid-h);
+  left: calc((var(--box-w) - var(--lid-w)) / 2);
+  top: calc(var(--lid-h) * -0.44);
+  transform-style: preserve-3d;
+  transform-origin: 50% 100% calc(var(--lid-d) / -2);
+  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ms-lid-hinge--closed {
+  transform: translateY(0px) rotateX(0deg);
+}
+
+.ms-lid-hinge--untying {
+  transform: translateY(-4px) rotateX(2.5deg);
+}
+
+.ms-lid-hinge--open {
+  transform: translateY(-18px) rotateX(122deg);
+}
+
+.ms-lid-face {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid rgba(248, 216, 155, 0.56);
+}
+
+.p6-velvet-lid {
+  background:
+    radial-gradient(120% 95% at 24% 18%, rgba(146, 180, 244, 0.28) 0%, transparent 56%),
+    radial-gradient(92% 90% at 84% 78%, rgba(248, 214, 152, 0.18) 0%, transparent 62%),
+    linear-gradient(148deg, #2d4284 0%, #172456 54%, #0b102c 100%);
+}
+
+.p6-velvet-lid--top {
+  background:
+    radial-gradient(88% 88% at 30% 24%, rgba(255, 232, 188, 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, #32488e 0%, #19265c 56%, #0c1230 100%);
+}
+
+.p6-velvet-lid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='lv'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23lv)' opacity='0.22'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Brushed Champagne-Gold Lower Lid Flange */
+.p6-lid-pearl-flange {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5.5px;
+  background: linear-gradient(
+    90deg,
+    #6e5645 0%,
+    #edd092 24%,
+    #fff8e8 50%,
+    #e2b97b 76%,
+    #634d42 100%
+  );
+  box-shadow: 0 -1px 6px rgba(4, 7, 22, 0.56);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.p6-lid-top-border {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(248, 218, 158, 0.48);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ms-lid-face--front {
+  width: var(--lid-w);
+  height: var(--lid-h);
+  transform: translateZ(calc(var(--lid-d) / 2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 218, 0.48),
+    0 12px 24px rgba(4, 7, 22, 0.62);
+}
+
+.ms-lid-face--back {
+  width: var(--lid-w);
+  height: var(--lid-h);
+  transform: rotateY(180deg) translateZ(calc(var(--lid-d) / 2));
+  filter: brightness(0.74);
+}
+
+.ms-lid-face--left {
+  width: var(--lid-d);
+  height: var(--lid-h);
+  left: calc((var(--lid-w) - var(--lid-d)) / 2);
+  transform: rotateY(-90deg) translateZ(calc(var(--lid-w) / 2));
+  filter: brightness(0.88);
+}
+
+.ms-lid-face--right {
+  width: var(--lid-d);
+  height: var(--lid-h);
+  left: calc((var(--lid-w) - var(--lid-d)) / 2);
+  transform: rotateY(90deg) translateZ(calc(var(--lid-w) / 2));
+  filter: brightness(0.78);
+}
+
+.ms-lid-face--top {
+  width: var(--lid-w);
+  height: var(--lid-d);
+  top: calc((var(--lid-h) - var(--lid-d)) / 2);
+  transform: rotateX(90deg) translateZ(calc(var(--lid-h) / 2));
+  box-shadow: inset 0 0 34px rgba(248, 216, 154, 0.24);
+}
+
+.ms-lid-face--underside {
+  width: calc(var(--lid-w) - 4px);
+  height: calc(var(--lid-d) - 4px);
+  left: 2px;
+  top: calc((var(--lid-h) - var(--lid-d)) / 2 + 2px);
+  transform: rotateX(-90deg) translateZ(calc(var(--lid-h) / 2 - 2px));
+  background: radial-gradient(circle at 50% 60%, #2c4180 0%, #15214d 72%, #090e26 100%);
+  border: 1px solid rgba(248, 218, 158, 0.48);
+}
+
+/* =========================================================
+   CHAMPAGNE MOON-GOLD & PEARL SATIN RIBBONS
+   ========================================================= */
+.p6-satin-vertical {
+  background: linear-gradient(
+    90deg,
+    #6e5645 0%,
+    #dbb274 18%,
+    #fff1d4 38%,
+    #fffcf4 50%,
+    #efd094 64%,
+    #c6975e 84%,
+    #624c41 100%
+  );
+  box-shadow:
+    0 0 14px rgba(4, 7, 22, 0.62),
+    inset 0 0 3px rgba(255, 248, 232, 0.68);
+}
+
+.p6-satin-horizontal {
+  background: linear-gradient(
+    180deg,
+    #6e5645 0%,
+    #dbb274 18%,
+    #fff1d4 38%,
+    #fffcf4 50%,
+    #efd094 64%,
+    #c6975e 84%,
+    #624c41 100%
+  );
+  box-shadow:
+    0 0 14px rgba(4, 7, 22, 0.62),
+    inset 0 0 3px rgba(255, 248, 232, 0.68);
+}
+
+.ms-ribbon-band-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--ribbon-w);
+  transform: translateX(-50%);
+  z-index: 2;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+}
+
+.ms-ribbon-band-v::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 10, 28, 0.84) 0%,
+    rgba(16, 22, 48, 0.44) 20%,
+    rgba(16, 22, 48, 0.12) 36%,
+    transparent 48%
+  );
+  pointer-events: none;
+}
+
+.ms-ribbon-band-v--loose {
+  transform: translateX(-50%) translateY(105%) scaleX(1.16);
+  opacity: 0;
+}
+
+.ms-ribbon-band-lid-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--ribbon-w);
+  transform: translateX(-50%);
+  z-index: 2;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+}
+
+.ms-ribbon-band-lid-v--loose {
+  transform: translateX(-50%) translateY(-42px) scaleY(0.5);
+  opacity: 0;
+}
+
+.ms-ribbon-band-lid-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--ribbon-w);
+  transform: translateY(-50%);
+  z-index: 2;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+}
+
+.ms-ribbon-band-lid-h--loose {
+  transform: translateY(-50%) scaleX(1.26);
+  opacity: 0;
+}
+
+/* Sculpted 2-Loop Celestial Gold Bow */
+.ms-bow-stage {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -88%) translateZ(6px) rotateX(10deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.p6-bow-contact-shadow {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 220px;
+  height: 76px;
+  transform: translate(-50%, -26%) rotateX(78deg) translateZ(-4px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(14, 5, 18, 0.74) 0%,
+    rgba(38, 14, 34, 0.36) 54%,
+    transparent 78%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.ms-bow-untied .p6-bow-contact-shadow {
+  opacity: 0;
+}
+
+.ms-bow-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ms-bow-loop {
+  position: absolute;
+  bottom: 2px;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 12px 18px rgba(12, 5, 18, 0.65));
+}
+
+.ms-bow-loop--left {
+  right: 19px;
+  width: 118px;
+  height: 66px;
+  transform-origin: 96% 68%;
+  transform: rotateZ(4deg) rotateY(-8deg) translateZ(6px);
+}
+
+.ms-bow-loop--right {
+  left: 19px;
+  width: 118px;
+  height: 66px;
+  transform-origin: 4% 68%;
+  transform: rotateZ(-4deg) rotateY(8deg) translateZ(6px);
+}
+
+.ms-bow-untied .ms-bow-loop--left {
+  transform: translateX(-92px) translateY(-22px) rotateZ(-34deg) rotateY(-20deg) scale(0.92);
+  opacity: 0;
+}
+
+.ms-bow-untied .ms-bow-loop--right {
+  transform: translateX(92px) translateY(-22px) rotateZ(34deg) rotateY(20deg) scale(0.92);
+  opacity: 0;
+}
+
+.ms-bow-knot {
+  position: relative;
+  width: 44px;
+  height: 40px;
+  transform: translateZ(18px);
+  filter: drop-shadow(0 6px 14px rgba(12, 5, 18, 0.66));
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+}
+
+.ms-bow-untied .ms-bow-knot {
+  transform: translateY(-32px) translateZ(24px) rotateZ(-14deg) scale(0.84);
+  opacity: 0;
+}
+
+.ms-bow-tail {
+  position: absolute;
+  top: 24px;
+  width: 52px;
+  height: 128px;
+  filter: drop-shadow(0 6px 10px rgba(12, 5, 18, 0.64));
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+}
+
+.ms-bow-tail--left {
+  right: 12px;
+  transform-origin: 58% 2%;
+  transform: translateZ(16px) rotateX(81deg) rotateZ(30deg);
+}
+
+.ms-bow-tail--right {
+  left: 12px;
+  transform-origin: 42% 2%;
+  transform: translateZ(16px) rotateX(81deg) rotateZ(-34deg);
+}
+
+.ms-bow-untied .ms-bow-tail--left {
+  transform: translateX(-72px) translateY(-16px) translateZ(56px) rotateX(56deg) rotateZ(44deg);
+  opacity: 0;
+}
+
+.ms-bow-untied .ms-bow-tail--right {
+  transform: translateX(72px) translateY(-16px) translateZ(56px) rotateX(56deg) rotateZ(-62deg);
+  opacity: 0;
+}
+
+@media (max-width: 639px) {
+  .ms-bow-loop--left {
+    right: 15px;
+    width: 90px;
+    height: 52px;
+  }
+  .ms-bow-loop--right {
+    left: 15px;
+    width: 90px;
+    height: 52px;
+  }
+  .ms-bow-knot {
+    width: 36px;
+    height: 32px;
+  }
+  .ms-bow-tail {
+    top: 19px;
+    width: 38px;
+    height: 92px;
+  }
+  .ms-bow-tail--left {
+    right: 8px;
+  }
+  .ms-bow-tail--right {
+    left: 8px;
+  }
+}
+
+/* =========================================================
+   VOLUMETRIC STARLIGHT-GOLD BEAM, SPARKLES & SEAL CARD
+   ========================================================= */
+.ms-box-magic-beam {
+  position: absolute;
+  left: 50%;
+  bottom: 42%;
+  width: 380px;
+  height: 330px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 58% 72% at 50% 85%,
+    rgba(255, 244, 214, 0.92) 0%,
+    rgba(248, 204, 134, 0.56) 36%,
+    rgba(216, 126, 160, 0.36) 66%,
+    transparent 84%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms-box-magic-beam--active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-30px) scale(1.16);
+}
+
+.ms-rising-sparkles {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes msSparkleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.3);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(calc(var(--spark-x) * 0.42), calc(var(--spark-y) * 0.42), 0) scale(1.25);
+  }
+  72% {
+    opacity: 0.88;
+    transform: translate3d(calc(var(--spark-x) * 0.86), calc(var(--spark-y) * 0.86), 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--spark-x), var(--spark-y), 0) scale(0.35);
+  }
+}
+
+.ms-rising-sparkle {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: msSparkleRise 2.3s cubic-bezier(0.16, 1, 0.3, 1) var(--spark-delay, 0s) both;
+}
+
+.ms-rising-sparkle--loop {
+  animation-iteration-count: infinite;
+}
+
+@keyframes msEnvelopeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.74);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-118px) scale(1);
+  }
+}
+
+.ms-rising-seal-card {
+  pointer-events: none;
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  height: 8.6rem;
+  width: 15.2rem;
+  padding: 0 0.9rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid rgba(248, 218, 158, 0.92);
+  background: linear-gradient(142deg, #2b3f7d 0%, #141f4b 52%, #090e26 100%);
+  box-shadow:
+    0 22px 60px rgba(4, 7, 22, 0.86),
+    0 0 60px rgba(246, 204, 138, 0.48),
+    inset 0 1px 0 rgba(255, 244, 220, 0.5);
+  animation: msEnvelopeRise 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.ms-rising-seal-badge {
+  display: flex;
+  height: 3.55rem;
+  width: 3.9rem;
+  align-items: center;
+  justify-content: center;
+  color: #fff6e4;
+}
+
+.ms-pb-logo--card {
+  filter:
+    drop-shadow(0 2px 10px rgba(4, 7, 22, 0.9))
+    drop-shadow(0 0 14px rgba(248, 214, 148, 0.66));
+}
+
+.ms-rising-seal-label {
+  margin-top: 0.42rem;
+  font-family: var(--ms-font-crest);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff5e2;
+  text-shadow: 0 0 14px rgba(248, 210, 142, 0.56);
+  text-align: center;
+}
+
+/* Grounded Midnight-Indigo Pedestal Shadow & Golden Bounce Glow */
+.ms-pedestal-shadow {
+  margin-top: -1rem;
+  height: 3.5rem;
+  width: 17.5rem;
+  border-radius: 9999px;
+  filter: blur(28px);
+  transition: background 1s ease;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(4, 8, 24, 0.94),
+    rgba(44, 62, 128, 0.48) 55%,
+    transparent 82%
+  );
+}
+
+@media (min-width: 640px) {
+  .ms-pedestal-shadow {
+    width: 23rem;
+  }
+}
+
+.ms-pedestal-shadow--lit {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(248, 214, 148, 0.48),
+    rgba(118, 150, 226, 0.34) 52%,
+    transparent 82%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-gift-float,
+  .ms-floating-petal,
+  .ms-ambient-sparkle,
+  .p6-bokeh-orb,
+  .ms-rising-sparkle,
+  .ms-rising-seal-card {
+    animation: none !important;
+  }
+  .ms-gift-rig,
+  .ms-lid-hinge,
+  .ms-bow-loop,
+  .ms-bow-knot,
+  .ms-bow-tail,
+  .ms-ribbon-band-v,
+  .ms-ribbon-band-lid-v,
+  .ms-ribbon-band-lid-h {
+    transition-duration: 0.25s !important;
+  }
+}
