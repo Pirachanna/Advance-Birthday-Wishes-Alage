@@ -1,17 +1,16 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import PBHeartLogo from '../PBHeartLogo.tsx';
-import twilightCometBackdrop from '../../assets/images/twilight_comet_reveal.jpg';
+import RomanticSilhouettes from '../RomanticSilhouettes.tsx';
+import midnightLandscapeBackdrop from '../../assets/images/refined_couple_landscape.jpg';
+import midnightPortraitBackdrop from '../../assets/images/refined_couple_portrait.jpg';
 import { buildShuffledWishes } from '../../utils/wishOrder.ts';
+import {
+  TARGET_TIME,
+  computeCountdownUnits,
+  computeRingFractions,
+  getRemainingMs,
+} from '../../utils/countdown.ts';
 import './BirthdayReveal.css';
-
-/* Exact preserved target date (3 February 2027, 12:00 AM IST) */
-const TARGET_TIME = Date.parse('2027-02-02T18:30:00Z');
-
-const MS_SECOND = 1000;
-const MS_MINUTE = 60 * MS_SECOND;
-const MS_HOUR = 60 * MS_MINUTE;
-const MS_DAY = 24 * MS_HOUR;
-const MS_YEAR = 365 * MS_DAY;
 
 /* Pure love heart emojis only (preserved verbatim) */
 const WISH_LOVE_EMOJIS = ['💖', '💞', '💝', '💗', '💓', '💕', '💘', '❤️'];
@@ -27,42 +26,19 @@ function pickNextWishLoveEmoji(previousDisplayed, previousForWish) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-/* Aurora Cyan, Comet Pink, Sunrise Gold, Nebula Lavender & Crimson Ribbon hue palette */
-const WISH_ACCENT_HUES = [196, 326, 36, 272, 186, 344, 212, 28, 304, 198];
+/* Midnight Romantic Rose-Gold, Cherry-Crimson, Wine & Champagne hue palette */
+const WISH_ACCENT_HUES = [346, 354, 24, 338, 14, 330, 358, 28, 344, 18];
 
 /* Circular Progress Ring Geometry */
 const RING_SIZE = 128;
 const RING_CENTER = RING_SIZE / 2;
-const RING_RADIUS = 51;
+const RING_RADIUS = 52;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-const TICK_RADIUS = 59.5;
+const TICK_RADIUS = 60.5;
 const TICK_CIRCUMFERENCE = 2 * Math.PI * TICK_RADIUS;
 
 /**
- * Computes consistent remaining progress fractions (0..1) for all four countdown units.
- * All rings drain smoothly clockwise back toward 12 o'clock as remaining time decreases.
- *
- * @param {number} remainingMs
- */
-function computeRingFractions(remainingMs) {
-  if (remainingMs <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-  }
-  return {
-    days: Math.min(1, remainingMs / MS_YEAR),
-    hours: (remainingMs % MS_DAY) / MS_DAY,
-    minutes: (remainingMs % MS_HOUR) / MS_HOUR,
-    seconds: (remainingMs % MS_MINUTE) / MS_MINUTE,
-  };
-}
-
-/**
- * Updates an SVG progress ring arc and its glowing comet-pearl tip beacon directly.
- *
- * @param {SVGCircleElement | null} arcEl
- * @param {SVGCircleElement | null} glowEl
- * @param {SVGCircleElement | null} tipEl
- * @param {number} rawFraction
+ * Updates an SVG progress ring arc and its glowing champagne-pearl tip beacon directly.
  */
 function applyRingVisual(arcEl, glowEl, tipEl, rawFraction) {
   const f = Math.max(0, Math.min(1, rawFraction));
@@ -88,8 +64,7 @@ function applyRingVisual(arcEl, glowEl, tipEl, rawFraction) {
 }
 
 /**
- * Preserved Dual Heartbeat ECG wing accent (harmoniously styled with twilight comet hues).
- * @param {{ side: 'left' | 'right' }} props
+ * Preserved Dual Heartbeat ECG wing accent styled in rose-gold & cherry-crimson hues.
  */
 function HeartbeatAccent({ side }) {
   const heartWaveform =
@@ -118,7 +93,6 @@ function HeartbeatAccent({ side }) {
 
 /**
  * Minimal directional chevron icon for wish carousel controls.
- * @param {{ direction: 'prev' | 'next' }} props
  */
 function ChevronIcon({ direction }) {
   return (
@@ -144,8 +118,6 @@ function ChevronIcon({ direction }) {
 /**
  * Renders text with its trailing emoji isolated in a normal-style span so
  * wide letter-spacing never stretches the emoji glyph.
- *
- * @param {string} text
  */
 function renderWithTrailingEmoji(text) {
   const match = text.match(
@@ -161,18 +133,8 @@ function renderWithTrailingEmoji(text) {
 }
 
 /**
- * Precision Astronomical Circular Progress Dial for a single countdown unit.
+ * Luminous Rose-Gold & Champagne Circular Countdown Dial.
  * Smooth 60fps SVG stroke animation is driven directly via refs synced to TARGET_TIME.
- *
- * @param {{
- *   unitKey: 'days' | 'hours' | 'minutes' | 'seconds',
- *   label: string,
- *   value: number,
- *   initialFraction: number,
- *   gradientId: string,
- *   tickCount: number,
- *   registerRefs: (key: 'days' | 'hours' | 'minutes' | 'seconds', refs: object | null) => void,
- * }} props
  */
 function CountdownDial({
   unitKey,
@@ -203,9 +165,8 @@ function CountdownDial({
   const initialTipX = RING_CENTER + RING_RADIUS * Math.cos(initialAngle);
   const initialTipY = RING_CENTER + RING_RADIUS * Math.sin(initialAngle);
 
-  /* Crisp tick interval around outer astronomical track */
   const tickStep = TICK_CIRCUMFERENCE / tickCount;
-  const tickStroke = 1.25;
+  const tickStroke = 1.15;
   const tickGap = Math.max(1, tickStep - tickStroke);
 
   return (
@@ -219,7 +180,6 @@ function CountdownDial({
           className="tc-ring-svg"
           aria-hidden="true"
         >
-          {/* Outer celestial dial ticks */}
           <circle
             cx={RING_CENTER}
             cy={RING_CENTER}
@@ -230,7 +190,6 @@ function CountdownDial({
             transform={`rotate(-90 ${RING_CENTER} ${RING_CENTER})`}
           />
 
-          {/* Subtle frosted circular base track */}
           <circle
             cx={RING_CENTER}
             cy={RING_CENTER}
@@ -239,7 +198,6 @@ function CountdownDial({
             className="tc-ring-track"
           />
 
-          {/* Inner delicate orbital halo */}
           <circle
             cx={RING_CENTER}
             cy={RING_CENTER}
@@ -248,7 +206,6 @@ function CountdownDial({
             className="tc-ring-inner-halo"
           />
 
-          {/* Active smooth remaining-progress stroke arc */}
           <circle
             ref={arcRef}
             cx={RING_CENTER}
@@ -263,7 +220,6 @@ function CountdownDial({
             className="tc-ring-arc"
           />
 
-          {/* Soft comet-pearl halo traveling at active arc tip */}
           <circle
             ref={glowRef}
             cx={initialTipX}
@@ -273,18 +229,16 @@ function CountdownDial({
             style={{ opacity: clampedInitial > 0.002 ? 1 : 0 }}
           />
 
-          {/* Bright starlight pearl tip marker */}
           <circle
             ref={tipRef}
             cx={initialTipX}
             cy={initialTipY}
-            r="2.9"
+            r="2.8"
             className="tc-ring-tip-core"
             style={{ opacity: clampedInitial > 0.002 ? 1 : 0 }}
           />
         </svg>
 
-        {/* Translucent midnight glass center disc with prominent numerals */}
         <div className="tc-dial-core">
           <span
             className={`tc-dial-number ${formatted.length >= 3 ? 'tc-dial-number--wide' : ''}`}
@@ -300,27 +254,28 @@ function CountdownDial({
 }
 
 /**
- * Twilight Comet Observatory — Complete Visual Redesign of the Birthday Reveal Screen.
+ * Midnight Romantic Birthday Reveal Screen.
  * Preserves target date, countdown math, wish order/texts/timing/word-by-word animation,
- * and both ECG/heartbeat animations. Zero silhouettes.
- *
- * @param {object} [props]
- * @param {string} [props.sealMonogram]
- * @param {string} [props.sealLabel]
- * @param {string} [props.headingEmoji]
+ * and both ECG/heartbeat animations while introducing a luxurious midnight-burgundy
+ * atmosphere, integrated rose-gold countdown dials, and non-overlapping couple silhouettes.
  */
 export default function BirthdayReveal({
   sealMonogram = 'PB',
-  sealLabel = 'I LOVE YOU DI EN ALAGU THANGAME',
+  sealLabel = 'I LOVE YOU DI EN ALAGU THAARAME',
   headingEmoji = '😘',
 } = {}) {
-  const [remaining, setRemaining] = useState(() => Math.max(0, TARGET_TIME - Date.now()));
+  const [remaining, setRemaining] = useState(() => getRemainingMs());
   const [wishes] = useState(() => buildShuffledWishes());
   const [messageIndex, setMessageIndex] = useState(0);
   const [activeWishEmoji, setActiveWishEmoji] = useState(
     () => WISH_LOVE_EMOJIS[Math.floor(Math.random() * WISH_LOVE_EMOJIS.length)]
   );
   const [messageVisible, setMessageVisible] = useState(true);
+  const [isPortrait, setIsPortrait] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(orientation: portrait)').matches
+      : false
+  );
 
   const messageIndexRef = useRef(0);
   const activeWishEmojiRef = useRef(activeWishEmoji);
@@ -330,7 +285,19 @@ export default function BirthdayReveal({
   const switchTimeoutRef = useRef(null);
   const rotationRef = useRef(null);
   const ringRefsMap = useRef({});
-  const lastSecondRef = useRef(Math.floor(Math.max(0, TARGET_TIME - Date.now()) / 1000));
+  const lastSecondRef = useRef(Math.floor(getRemainingMs() / 1000));
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(orientation: portrait)');
+    const syncOrientation = () => setIsPortrait(mq.matches);
+    mq.addEventListener('change', syncOrientation);
+    window.addEventListener('resize', syncOrientation);
+    return () => {
+      mq.removeEventListener('change', syncOrientation);
+      window.removeEventListener('resize', syncOrientation);
+    };
+  }, []);
 
   const registerRingRefs = useCallback((unitKey, refs) => {
     if (refs) {
@@ -357,12 +324,12 @@ export default function BirthdayReveal({
       });
     };
 
-    const initialRemaining = Math.max(0, TARGET_TIME - Date.now());
+    const initialRemaining = getRemainingMs();
     syncVisuals(initialRemaining);
 
     if (prefersReducedMotion) {
       const timer = window.setInterval(() => {
-        const nextRemaining = Math.max(0, TARGET_TIME - Date.now());
+        const nextRemaining = getRemainingMs();
         setRemaining(nextRemaining);
         syncVisuals(nextRemaining);
       }, 1000);
@@ -371,7 +338,7 @@ export default function BirthdayReveal({
 
     let rafId = 0;
     const tick = () => {
-      const nextRemaining = Math.max(0, TARGET_TIME - Date.now());
+      const nextRemaining = getRemainingMs();
       const nextSecond = Math.floor(nextRemaining / 1000);
       if (nextSecond !== lastSecondRef.current) {
         lastSecondRef.current = nextSecond;
@@ -457,11 +424,13 @@ export default function BirthdayReveal({
         line.right = Math.max(line.right, rect.right);
         lines.set(lineTop, line);
       });
+
       if (lines.size < 2) {
         row.classList.remove('is-multiline-wish');
         row.style.setProperty('--wish-line-inset', '0px');
         return;
       }
+
       const widestLine = Math.max(...[...lines.values()].map((line) => line.right - line.left));
       const unusedSideSpace = Math.max(0, (message.getBoundingClientRect().width - widestLine) / 2);
       row.style.setProperty('--wish-line-inset', `${unusedSideSpace}px`);
@@ -481,13 +450,7 @@ export default function BirthdayReveal({
     };
   }, [messageIndex]);
 
-  /* Exact preserved countdown calculations */
-  const totalSeconds = Math.floor(remaining / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
+  const { days, hours, minutes, seconds } = computeCountdownUnits(remaining);
   const initialFractions = computeRingFractions(remaining);
 
   const dialConfigs = [
@@ -496,7 +459,7 @@ export default function BirthdayReveal({
       label: 'DAYS',
       value: days,
       initialFraction: initialFractions.days,
-      gradientId: 'tc-arc-days',
+      gradientId: 'mr-arc-days',
       tickCount: 36,
     },
     {
@@ -504,7 +467,7 @@ export default function BirthdayReveal({
       label: 'HOURS',
       value: hours,
       initialFraction: initialFractions.hours,
-      gradientId: 'tc-arc-hours',
+      gradientId: 'mr-arc-hours',
       tickCount: 24,
     },
     {
@@ -512,7 +475,7 @@ export default function BirthdayReveal({
       label: 'MINUTES',
       value: minutes,
       initialFraction: initialFractions.minutes,
-      gradientId: 'tc-arc-minutes',
+      gradientId: 'mr-arc-minutes',
       tickCount: 60,
     },
     {
@@ -520,7 +483,7 @@ export default function BirthdayReveal({
       label: 'SECONDS',
       value: seconds,
       initialFraction: initialFractions.seconds,
-      gradientId: 'tc-arc-seconds',
+      gradientId: 'mr-arc-seconds',
       tickCount: 60,
     },
   ];
@@ -530,7 +493,7 @@ export default function BirthdayReveal({
 
   return (
     <>
-      {/* Shared twilight comet gradients for all four circular progress rings */}
+      {/* Shared rose-gold, champagne, wine & cherry SVG gradients for all four countdown rings */}
       <svg
         width="0"
         height="0"
@@ -538,34 +501,36 @@ export default function BirthdayReveal({
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="tc-arc-days" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFF5DF" />
-            <stop offset="45%" stopColor="#FFD28A" />
-            <stop offset="100%" stopColor="#FF8599" />
+          <linearGradient id="mr-arc-days" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFF6EA" />
+            <stop offset="48%" stopColor="#F7E2BE" />
+            <stop offset="100%" stopColor="#D8957E" />
           </linearGradient>
-          <linearGradient id="tc-arc-hours" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#E6FBFF" />
-            <stop offset="48%" stopColor="#65D6FF" />
-            <stop offset="100%" stopColor="#5D87FF" />
+          <linearGradient id="mr-arc-hours" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFF2E8" />
+            <stop offset="48%" stopColor="#E8B4A0" />
+            <stop offset="100%" stopColor="#B8254A" />
           </linearGradient>
-          <linearGradient id="tc-arc-minutes" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FCEBFF" />
-            <stop offset="48%" stopColor="#D687FF" />
-            <stop offset="100%" stopColor="#FF7CC8" />
+          <linearGradient id="mr-arc-minutes" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FCE7EE" />
+            <stop offset="48%" stopColor="#F4A6B8" />
+            <stop offset="100%" stopColor="#9B1C3B" />
           </linearGradient>
-          <linearGradient id="tc-arc-seconds" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFF9F0" />
-            <stop offset="46%" stopColor="#FF9AD5" />
-            <stop offset="100%" stopColor="#72E6FF" />
+          <linearGradient id="mr-arc-seconds" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFF9F2" />
+            <stop offset="46%" stopColor="#F3CCBC" />
+            <stop offset="100%" stopColor="#D49A6A" />
           </linearGradient>
         </defs>
       </svg>
 
-      {/* Full-Screen Responsive Twilight Comet Background Artwork (Couple Intact & Unobstructed) */}
+      {/* Responsive Midnight-Burgundy Backdrop (Landscape / Portrait) */}
       <div className="tc-backdrop" aria-hidden="true">
         <img
-          src={twilightCometBackdrop}
+          key={isPortrait ? 'reveal-portrait' : 'reveal-landscape'}
+          src={isPortrait ? midnightPortraitBackdrop : midnightLandscapeBackdrop}
           alt=""
+          referrerPolicy="no-referrer"
           className="tc-backdrop-img"
           decoding="async"
           fetchPriority="high"
@@ -578,14 +543,14 @@ export default function BirthdayReveal({
         className="ms-reveal-stage tc-stage"
         aria-label="Midnight Surprise Birthday Countdown"
       >
-        {/* Plain Floating Header — Monogram, Love Text & "You Are" Text */}
+        {/* Romantic Header — PB Monogram · Dedication · Poetic Heading */}
         <header className="tc-header">
           <span className="tc-badge-monogram" aria-hidden="true">
             {sealMonogram === 'PB' ? (
               <PBHeartLogo
                 className="tc-pb-logo"
-                primaryColor="#FFF9F2"
-                accentColor="#FF7A94"
+                primaryColor="#FFF6EA"
+                accentColor="#E8B4A0"
               />
             ) : (
               sealMonogram
@@ -608,22 +573,21 @@ export default function BirthdayReveal({
           </p>
 
           <h1 className="tc-title">
-            You are the happiness of my life alage and also your are the one who gave me that
-            ma before you my life was hellish then my angel came into my life then suddenly its
-            turned into a paradise{' '}
+            ஓய் என்னவளே... உனதவனுக்காக உன்னவன் முன்பே பிறந்த என் அழகியே, என்னவள் பிறந்த
+            அந்நொடிக்காக ஒவ்வொரு நொடிகளையும் எண்ணிக்கொண்டு காத்திருக்கிறேன்{' '}
             <span className="tc-title-accent-wrap">
-              <span className="tc-title-accent">
-                alage...now my life is yours then yours is mine alage...
-              </span>
+              <span className="tc-title-accent">அன்பே...</span>
               <span className="tc-title-emoji">{headingEmoji}</span>
             </span>
           </h1>
         </header>
 
-        {/* Sleek Floating Twilight Comet Glass Observatory Dock */}
-        <div className="tc-dock" role="region" aria-label="Birthday countdown">
-          {/* Luminous Comet Ribbon Top Hairline */}
-          <span className="tc-dock-shimmer" aria-hidden="true" />
+        {/* Central Romantic Movie-Poster Couple Silhouette */}
+        <RomanticSilhouettes />
+
+        {/* Seamlessly Integrated Midnight Observatory (No Boxy Rectangle) */}
+        <div className="mr-observatory" role="region" aria-label="Birthday countdown">
+          <div className="mr-observatory-scrim" aria-hidden="true" />
 
           {/* Wish Rotation Bar with Preserved Dual Heartbeat ECG Animations */}
           <div className="tc-wish-bar">
@@ -642,8 +606,8 @@ export default function BirthdayReveal({
               className="ms-reveal-message-row tc-wish-bay"
               style={{
                 '--p6-wish-hue': `${activeHue}`,
-                '--p6-wish-accent': `hsl(${activeHue} 92% 80%)`,
-                '--p6-wish-glow': `hsla(${activeHue}, 95%, 72%, 0.56)`,
+                '--p6-wish-accent': `hsl(${activeHue} 78% 78%)`,
+                '--p6-wish-glow': `hsla(${activeHue}, 82%, 64%, 0.52)`,
               }}
             >
               <HeartbeatAccent side="left" />
@@ -687,7 +651,7 @@ export default function BirthdayReveal({
             </button>
           </div>
 
-          {/* 4 Animated Circular Progress Countdown Dials */}
+          {/* 4 Integrated Rose-Gold & Champagne Circular Countdown Dials */}
           <div className="tc-dials-row" aria-label="Time remaining">
             {dialConfigs.map((cfg, idx) => (
               <Fragment key={cfg.unitKey}>

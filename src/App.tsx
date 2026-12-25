@@ -1,30 +1,50 @@
 import { useState } from 'react';
 import GiftBox from './components/GiftBox/GiftBox.jsx';
+import AtmosphereLayer from './components/GiftBox/AtmosphereLayer.jsx';
 import BirthdayReveal from './components/BirthdayReveal/BirthdayReveal.jsx';
 import { pickFreshNonWishEmojis } from './utils/romanticEmojis.ts';
 
 export default function App() {
   const [emojis] = useState(() => pickFreshNonWishEmojis());
+  const [autostart] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('autostart') === '1';
+  });
+
+  const revealContent = (
+    <BirthdayReveal
+      sealMonogram="PB"
+      sealLabel="I LOVE YOU DI EN ALAGU THAARAME"
+      headingEmoji={emojis.revealHeading}
+    />
+  );
+
+  if (autostart) {
+    return (
+      <main>
+        <div className="ms-gift-root p6-gift-root">
+          <AtmosphereLayer illuminated={false} showPetals={true} />
+          <div className="ms-gift-stage ms-gift-stage--children">{revealContent}</div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main>
       <GiftBox
-        title={`Oii En Alagu Pillaiye...${emojis.outerTitle}`}
-        invitationText={`I LOVE YOU PONDATIIIIIIII...${emojis.outerCaption}`}
-        buttonLabel={`Open Panri Ennavaley...${emojis.openButton}`}
+        title={`Oii Bablu Kutty...${emojis.outerTitle}`}
+        invitationText={`I Love You Thangame...${emojis.outerCaption}`}
+        buttonLabel={`Open Pannu Ammu Kutty...${emojis.openButton}`}
         hintText=""
         untyingText=""
         openingText=""
         watchText=""
         sealMonogram="PB"
-        sealLabel="AMMOIII I LOVE YOU"
+        sealLabel={`I LOVE YOU PAPA KUTTY...${emojis.cardLove}`}
         enableSound={false}
       >
-        <BirthdayReveal
-          sealMonogram="PB"
-          sealLabel={`I LOVE YOU DI EN ALAGU THANGAME...${emojis.revealLove}`}
-          headingEmoji={emojis.revealHeading}
-        />
+        {revealContent}
       </GiftBox>
     </main>
   );

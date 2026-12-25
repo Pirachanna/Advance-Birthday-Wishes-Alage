@@ -1,0 +1,15 @@
+/* =========================================================
+   CENTRAL VISUAL WINDOW FOR THE INTEGRATED COUPLE SCENE
+   Zero oval masks · Zero borders · Zero cutout frames
+   ========================================================= */
+
+.mr-central-silhouette {
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  margin-inline: auto;
+}

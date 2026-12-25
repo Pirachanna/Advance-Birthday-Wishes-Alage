@@ -1,26 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  /* Midnight Plum-Indigo, Champagne Moon-Gold & Rose-Blush Palette */
-  --p6-bg-deep: #090c1f;
-  --p6-bg-twilight: #1b1735;
-  --p6-velvet-body: #2c1e3e;
-  --p6-velvet-dark: #100b1e;
-  --p6-velvet-lid: #3f264f;
-  --p6-pearl-100: #fff8ee;
-  --p6-pearl-200: #f6e2cb;
-  --p6-blush-200: #f9cbd8;
-  --p6-blush-300: #eb9ab5;
-  --p6-blush-400: #c9688b;
-  --p6-gold-100: #fff4d6;
-  --p6-gold-200: #f8d89b;
-  --p6-gold-300: #e3af68;
-  --p6-gold-400: #b87e42;
-  --p6-lavender-200: #e6d6f5;
-  --p6-lavender-300: #a899cf;
-  --p6-lavender-500: #4c3b73;
+  /* Midnight Black, Deep Burgundy, Wine Red, Cherry & Rose-Gold Palette */
+  --mr-black-950: #060205;
+  --mr-black-900: #0c0409;
+  --mr-burgundy-900: #240710;
+  --mr-burgundy-800: #3a0b19;
+  --mr-wine-700: #5c1226;
+  --mr-wine-600: #781832;
+  --mr-cherry-500: #9e1f40;
+  --mr-cherry-400: #be2b51;
+  --mr-rose-gold-300: #e8b4a0;
+  --mr-rose-gold-200: #f3ccbc;
+  --mr-champagne-100: #fff6ea;
+  --mr-champagne-200: #f7e2be;
+  --mr-champagne-300: #e3ba7d;
+  --mr-warm-pink: #f4a6b8;
 
   --p6-font-display: 'Cormorant Garamond', Georgia, serif;
+  --p6-font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --p6-font-crest: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --p6-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
@@ -30,16 +28,30 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: 100%;
-  background-color: var(--p6-bg-deep);
-  color: var(--p6-pearl-100);
-  overflow-x: hidden;
+  height: 100%;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  max-height: 100dvh;
+  background-color: var(--mr-black-950);
+  color: var(--mr-champagne-100);
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar,
+main::-webkit-scrollbar {
+  display: none;
 }
 
 #root,
 main {
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  min-height: 100dvh;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
