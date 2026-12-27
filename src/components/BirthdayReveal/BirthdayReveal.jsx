@@ -1,11 +1,10 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import PBHeartLogo from '../PBHeartLogo.tsx';
 import RomanticSilhouettes from '../RomanticSilhouettes.tsx';
-import midnightLandscapeBackdrop from '../../assets/images/refined_couple_landscape.jpg';
-import midnightPortraitBackdrop from '../../assets/images/refined_couple_portrait.jpg';
+import midnightLandscapeBackdrop from '../../assets/images/sapphire_couple_landscape.jpg';
+import midnightPortraitBackdrop from '../../assets/images/sapphire_couple_portrait.jpg';
 import { buildShuffledWishes } from '../../utils/wishOrder.ts';
 import {
-  TARGET_TIME,
   computeCountdownUnits,
   computeRingFractions,
   getRemainingMs,
@@ -26,45 +25,27 @@ function pickNextWishLoveEmoji(previousDisplayed, previousForWish) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-/* Midnight Romantic Rose-Gold, Cherry-Crimson, Wine & Champagne hue palette */
-const WISH_ACCENT_HUES = [346, 354, 24, 338, 14, 330, 358, 28, 344, 18];
-
-/* Circular Progress Ring Geometry */
-const RING_SIZE = 128;
-const RING_CENTER = RING_SIZE / 2;
-const RING_RADIUS = 52;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-const TICK_RADIUS = 60.5;
-const TICK_CIRCUMFERENCE = 2 * Math.PI * TICK_RADIUS;
+/* Royal Sapphire, Periwinkle, Sky-Cyan, Lavender & Moonbeam hue palette */
+const WISH_ACCENT_HUES = [214, 226, 248, 200, 236, 258, 208, 220, 242, 196];
 
 /**
- * Updates an SVG progress ring arc and its glowing champagne-pearl tip beacon directly.
+ * Smoothly updates a facet's linear liquid-starlight progress rail and gliding
+ * moonstone tip bead directly at 60fps via refs.
  */
-function applyRingVisual(arcEl, glowEl, tipEl, rawFraction) {
+function applyFacetProgress(fillEl, beadEl, rawFraction) {
   const f = Math.max(0, Math.min(1, rawFraction));
-  const offset = RING_CIRCUMFERENCE * (1 - f);
-  const angle = -Math.PI / 2 + f * 2 * Math.PI;
-  const cx = RING_CENTER + RING_RADIUS * Math.cos(angle);
-  const cy = RING_CENTER + RING_RADIUS * Math.sin(angle);
-  const showTip = f > 0.002 ? '1' : '0';
-
-  if (arcEl) {
-    arcEl.style.strokeDashoffset = offset.toFixed(3);
+  const pct = (f * 100).toFixed(3);
+  if (fillEl) {
+    fillEl.style.transform = `scaleX(${f.toFixed(4)})`;
   }
-  if (glowEl) {
-    glowEl.setAttribute('cx', cx.toFixed(2));
-    glowEl.setAttribute('cy', cy.toFixed(2));
-    glowEl.style.opacity = showTip;
-  }
-  if (tipEl) {
-    tipEl.setAttribute('cx', cx.toFixed(2));
-    tipEl.setAttribute('cy', cy.toFixed(2));
-    tipEl.style.opacity = showTip;
+  if (beadEl) {
+    beadEl.style.left = `${pct}%`;
+    beadEl.style.opacity = f > 0.008 ? '1' : '0';
   }
 }
 
 /**
- * Preserved Dual Heartbeat ECG wing accent styled in rose-gold & cherry-crimson hues.
+ * Preserved Dual Heartbeat ECG wing accent styled in moonlight silver & starlight hues.
  */
 function HeartbeatAccent({ side }) {
   const heartWaveform =
@@ -100,7 +81,7 @@ function ChevronIcon({ direction }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="1.65"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -133,135 +114,71 @@ function renderWithTrailingEmoji(text) {
 }
 
 /**
- * Luminous Rose-Gold & Champagne Circular Countdown Dial.
- * Smooth 60fps SVG stroke animation is driven directly via refs synced to TARGET_TIME.
+ * Architectural Moonlight-Glass Chronograph Time Facet.
+ * Large editorial serif numeral + crisp tracked label + silky 60fps liquid-starlight
+ * progress rail with a gliding moonstone tip bead synced directly to TARGET_TIME.
  */
-function CountdownDial({
-  unitKey,
-  label,
-  value,
-  initialFraction,
-  gradientId,
-  tickCount,
-  registerRefs,
-}) {
-  const arcRef = useRef(null);
-  const glowRef = useRef(null);
-  const tipRef = useRef(null);
+function TimeFacet({ unitKey, label, value, initialFraction, registerRefs }) {
+  const fillRef = useRef(null);
+  const beadRef = useRef(null);
 
   useEffect(() => {
     registerRefs(unitKey, {
-      arc: arcRef.current,
-      glow: glowRef.current,
-      tip: tipRef.current,
+      fill: fillRef.current,
+      bead: beadRef.current,
     });
     return () => registerRefs(unitKey, null);
   }, [unitKey, registerRefs]);
 
   const formatted = String(value).padStart(2, '0');
   const clampedInitial = Math.max(0, Math.min(1, initialFraction));
-  const initialOffset = RING_CIRCUMFERENCE * (1 - clampedInitial);
-  const initialAngle = -Math.PI / 2 + clampedInitial * 2 * Math.PI;
-  const initialTipX = RING_CENTER + RING_RADIUS * Math.cos(initialAngle);
-  const initialTipY = RING_CENTER + RING_RADIUS * Math.sin(initialAngle);
-
-  const tickStep = TICK_CIRCUMFERENCE / tickCount;
-  const tickStroke = 1.15;
-  const tickGap = Math.max(1, tickStep - tickStroke);
 
   return (
     <article
-      className={`tc-dial tc-dial--${unitKey}`}
+      className={`tc-facet tc-facet--${unitKey}`}
       aria-label={`${value} ${label.toLowerCase()}`}
     >
-      <div className="tc-dial-ring-wrap">
-        <svg
-          viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
-          className="tc-ring-svg"
-          aria-hidden="true"
+      <div className="tc-facet-aura" aria-hidden="true" />
+
+      <div className="tc-facet-value-wrap">
+        <span
+          className={`tc-facet-number ${formatted.length >= 3 ? 'tc-facet-number--wide' : ''}`}
+          key={`${unitKey}-${formatted}`}
         >
-          <circle
-            cx={RING_CENTER}
-            cy={RING_CENTER}
-            r={TICK_RADIUS}
-            fill="none"
-            className="tc-ring-ticks"
-            strokeDasharray={`${tickStroke} ${tickGap}`}
-            transform={`rotate(-90 ${RING_CENTER} ${RING_CENTER})`}
-          />
+          {formatted}
+        </span>
+      </div>
 
-          <circle
-            cx={RING_CENTER}
-            cy={RING_CENTER}
-            r={RING_RADIUS}
-            fill="none"
-            className="tc-ring-track"
-          />
+      <span className="tc-facet-label">{label}</span>
 
-          <circle
-            cx={RING_CENTER}
-            cy={RING_CENTER}
-            r={RING_RADIUS - 6.8}
-            fill="none"
-            className="tc-ring-inner-halo"
-          />
-
-          <circle
-            ref={arcRef}
-            cx={RING_CENTER}
-            cy={RING_CENTER}
-            r={RING_RADIUS}
-            fill="none"
-            stroke={`url(#${gradientId})`}
-            strokeDasharray={RING_CIRCUMFERENCE}
-            strokeDashoffset={initialOffset}
-            strokeLinecap="round"
-            transform={`rotate(-90 ${RING_CENTER} ${RING_CENTER})`}
-            className="tc-ring-arc"
-          />
-
-          <circle
-            ref={glowRef}
-            cx={initialTipX}
-            cy={initialTipY}
-            r="6.2"
-            className="tc-ring-tip-glow"
-            style={{ opacity: clampedInitial > 0.002 ? 1 : 0 }}
-          />
-
-          <circle
-            ref={tipRef}
-            cx={initialTipX}
-            cy={initialTipY}
-            r="2.8"
-            className="tc-ring-tip-core"
-            style={{ opacity: clampedInitial > 0.002 ? 1 : 0 }}
-          />
-        </svg>
-
-        <div className="tc-dial-core">
-          <span
-            className={`tc-dial-number ${formatted.length >= 3 ? 'tc-dial-number--wide' : ''}`}
-            key={`${unitKey}-${formatted}`}
-          >
-            {formatted}
-          </span>
-          <span className="tc-dial-label">{label}</span>
-        </div>
+      <div className="tc-facet-rail" aria-hidden="true">
+        <div
+          ref={fillRef}
+          className="tc-facet-rail-fill"
+          style={{ transform: `scaleX(${clampedInitial.toFixed(4)})` }}
+        />
+        <span
+          ref={beadRef}
+          className="tc-facet-rail-bead"
+          style={{
+            left: `${(clampedInitial * 100).toFixed(3)}%`,
+            opacity: clampedInitial > 0.008 ? 1 : 0,
+          }}
+        />
       </div>
     </article>
   );
 }
 
 /**
- * Midnight Romantic Birthday Reveal Screen.
+ * Midnight Atelier Birthday Reveal Screen.
  * Preserves target date, countdown math, wish order/texts/timing/word-by-word animation,
- * and both ECG/heartbeat animations while introducing a luxurious midnight-burgundy
- * atmosphere, integrated rose-gold countdown dials, and non-overlapping couple silhouettes.
+ * and both ECG/heartbeat animations while presenting a sleek frosted moon-glass
+ * chronograph dock that keeps the moonlit couple completely unobstructed.
  */
 export default function BirthdayReveal({
   sealMonogram = 'PB',
-  sealLabel = 'I LOVE YOU AMULU BABY',
+  sealLabel = 'I LOVE YOU AMULU KUTTY',
   headingEmoji = '😘',
 } = {}) {
   const [remaining, setRemaining] = useState(() => getRemainingMs());
@@ -284,7 +201,7 @@ export default function BirthdayReveal({
   const messageTextRef = useRef(null);
   const switchTimeoutRef = useRef(null);
   const rotationRef = useRef(null);
-  const ringRefsMap = useRef({});
+  const facetRefsMap = useRef({});
   const lastSecondRef = useRef(Math.floor(getRemainingMs() / 1000));
 
   useEffect(() => {
@@ -299,15 +216,15 @@ export default function BirthdayReveal({
     };
   }, []);
 
-  const registerRingRefs = useCallback((unitKey, refs) => {
+  const registerFacetRefs = useCallback((unitKey, refs) => {
     if (refs) {
-      ringRefsMap.current[unitKey] = refs;
+      facetRefsMap.current[unitKey] = refs;
     } else {
-      delete ringRefsMap.current[unitKey];
+      delete facetRefsMap.current[unitKey];
     }
   }, []);
 
-  /* Synchronous 60fps ring animation + exact second-boundary countdown updates */
+  /* Synchronous 60fps progress rail animation + exact second-boundary countdown updates */
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -315,11 +232,11 @@ export default function BirthdayReveal({
 
     const syncVisuals = (nowRemaining) => {
       const fractions = computeRingFractions(nowRemaining);
-      const map = ringRefsMap.current;
+      const map = facetRefsMap.current;
       (['days', 'hours', 'minutes', 'seconds']).forEach((key) => {
         const entry = map[key];
         if (entry) {
-          applyRingVisual(entry.arc, entry.glow, entry.tip, fractions[key]);
+          applyFacetProgress(entry.fill, entry.bead, fractions[key]);
         }
       });
     };
@@ -453,38 +370,30 @@ export default function BirthdayReveal({
   const { days, hours, minutes, seconds } = computeCountdownUnits(remaining);
   const initialFractions = computeRingFractions(remaining);
 
-  const dialConfigs = [
+  const facetConfigs = [
     {
       unitKey: 'days',
       label: 'DAYS',
       value: days,
       initialFraction: initialFractions.days,
-      gradientId: 'mr-arc-days',
-      tickCount: 36,
     },
     {
       unitKey: 'hours',
       label: 'HOURS',
       value: hours,
       initialFraction: initialFractions.hours,
-      gradientId: 'mr-arc-hours',
-      tickCount: 24,
     },
     {
       unitKey: 'minutes',
       label: 'MINUTES',
       value: minutes,
       initialFraction: initialFractions.minutes,
-      gradientId: 'mr-arc-minutes',
-      tickCount: 60,
     },
     {
       unitKey: 'seconds',
       label: 'SECONDS',
       value: seconds,
       initialFraction: initialFractions.seconds,
-      gradientId: 'mr-arc-seconds',
-      tickCount: 60,
     },
   ];
 
@@ -493,38 +402,7 @@ export default function BirthdayReveal({
 
   return (
     <>
-      {/* Shared rose-gold, champagne, wine & cherry SVG gradients for all four countdown rings */}
-      <svg
-        width="0"
-        height="0"
-        style={{ position: 'absolute', pointerEvents: 'none' }}
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="mr-arc-days" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFF6EA" />
-            <stop offset="48%" stopColor="#F7E2BE" />
-            <stop offset="100%" stopColor="#D8957E" />
-          </linearGradient>
-          <linearGradient id="mr-arc-hours" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFF2E8" />
-            <stop offset="48%" stopColor="#E8B4A0" />
-            <stop offset="100%" stopColor="#B8254A" />
-          </linearGradient>
-          <linearGradient id="mr-arc-minutes" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FCE7EE" />
-            <stop offset="48%" stopColor="#F4A6B8" />
-            <stop offset="100%" stopColor="#9B1C3B" />
-          </linearGradient>
-          <linearGradient id="mr-arc-seconds" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFF9F2" />
-            <stop offset="46%" stopColor="#F3CCBC" />
-            <stop offset="100%" stopColor="#D49A6A" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      {/* Responsive Midnight-Burgundy Backdrop (Landscape / Portrait) */}
+      {/* Responsive Moonlit Sapphire Backdrop (Landscape / Portrait) */}
       <div className="tc-backdrop" aria-hidden="true">
         <img
           key={isPortrait ? 'reveal-portrait' : 'reveal-landscape'}
@@ -546,11 +424,12 @@ export default function BirthdayReveal({
         {/* Romantic Header — PB Monogram · Dedication · Poetic Heading */}
         <header className="tc-header">
           <span className="tc-badge-monogram" aria-hidden="true">
+            <span className="tc-badge-orbit" />
             {sealMonogram === 'PB' ? (
               <PBHeartLogo
                 className="tc-pb-logo"
-                primaryColor="#FFF6EA"
-                accentColor="#E8B4A0"
+                primaryColor="#F8FAFF"
+                accentColor="#F5E6C8"
               />
             ) : (
               sealMonogram
@@ -582,14 +461,12 @@ export default function BirthdayReveal({
           </h1>
         </header>
 
-        {/* Central Romantic Movie-Poster Couple Silhouette */}
+        {/* Central Open Window Keeping the Moonlit Couple Clear */}
         <RomanticSilhouettes />
 
-        {/* Seamlessly Integrated Midnight Observatory (No Boxy Rectangle) */}
+        {/* Seamlessly Anchored Moonlight Chronograph Observatory */}
         <div className="mr-observatory" role="region" aria-label="Birthday countdown">
-          <div className="mr-observatory-scrim" aria-hidden="true" />
-
-          {/* Wish Rotation Bar with Preserved Dual Heartbeat ECG Animations */}
+          {/* Sleek Wish Ribbon with Preserved Dual Heartbeat ECG Animations */}
           <div className="tc-wish-bar">
             <button
               type="button"
@@ -606,8 +483,8 @@ export default function BirthdayReveal({
               className="ms-reveal-message-row tc-wish-bay"
               style={{
                 '--p6-wish-hue': `${activeHue}`,
-                '--p6-wish-accent': `hsl(${activeHue} 78% 78%)`,
-                '--p6-wish-glow': `hsla(${activeHue}, 82%, 64%, 0.52)`,
+                '--p6-wish-accent': `hsl(${activeHue} 95% 86%)`,
+                '--p6-wish-glow': `hsla(${activeHue}, 95%, 74%, 0.86)`,
               }}
             >
               <HeartbeatAccent side="left" />
@@ -651,22 +528,23 @@ export default function BirthdayReveal({
             </button>
           </div>
 
-          {/* 4 Integrated Rose-Gold & Champagne Circular Countdown Dials */}
-          <div className="tc-dials-row" aria-label="Time remaining">
-            {dialConfigs.map((cfg, idx) => (
+          {/* Redesigned Unified Frosted Moon-Glass Chronograph Dock */}
+          <div className="tc-chrono-dock" aria-label="Time remaining">
+            <span className="tc-chrono-sheen" aria-hidden="true" />
+            {facetConfigs.map((cfg, idx) => (
               <Fragment key={cfg.unitKey}>
-                <CountdownDial
+                <TimeFacet
                   unitKey={cfg.unitKey}
                   label={cfg.label}
                   value={cfg.value}
                   initialFraction={cfg.initialFraction}
-                  gradientId={cfg.gradientId}
-                  tickCount={cfg.tickCount}
-                  registerRefs={registerRingRefs}
+                  registerRefs={registerFacetRefs}
                 />
-                {idx < dialConfigs.length - 1 && (
-                  <span className="tc-dial-separator" aria-hidden="true">
-                    <span className="tc-sep-dot" />
+                {idx < facetConfigs.length - 1 && (
+                  <span className="tc-facet-divider" aria-hidden="true">
+                    <svg viewBox="0 0 24 22" className="tc-divider-heart">
+                      <path d="M12 20.2 C12 20.2, 2.2 13.7, 2.2 7.2 C2.2 3.8, 4.8 1.5, 7.9 1.5 C9.8 1.5, 11.4 2.5, 12 4.1 C12.6 2.5, 14.2 1.5, 16.1 1.5 C19.2 1.5, 21.8 3.8, 21.8 7.2 C21.8 13.7, 12 20.2, 12 20.2 Z" />
+                    </svg>
                   </span>
                 )}
               </Fragment>
@@ -675,11 +553,15 @@ export default function BirthdayReveal({
 
           {/* Minimal Starlight Target Date Rule */}
           <p className="tc-target-date">
-            <span className="tc-date-star" aria-hidden="true">✦</span>
+            <svg viewBox="0 0 24 22" className="tc-date-heart" aria-hidden="true">
+              <path d="M12 20.2 C12 20.2, 2.2 13.7, 2.2 7.2 C2.2 3.8, 4.8 1.5, 7.9 1.5 C9.8 1.5, 11.4 2.5, 12 4.1 C12.6 2.5, 14.2 1.5, 16.1 1.5 C19.2 1.5, 21.8 3.8, 21.8 7.2 C21.8 13.7, 12 20.2, 12 20.2 Z" />
+            </svg>
             <span>3 February 2027</span>
             <span className="tc-date-dot" aria-hidden="true">·</span>
             <span>12:00 AM</span>
-            <span className="tc-date-star" aria-hidden="true">✦</span>
+            <svg viewBox="0 0 24 22" className="tc-date-heart" aria-hidden="true">
+              <path d="M12 20.2 C12 20.2, 2.2 13.7, 2.2 7.2 C2.2 3.8, 4.8 1.5, 7.9 1.5 C9.8 1.5, 11.4 2.5, 12 4.1 C12.6 2.5, 14.2 1.5, 16.1 1.5 C19.2 1.5, 21.8 3.8, 21.8 7.2 C21.8 13.7, 12 20.2, 12 20.2 Z" />
+            </svg>
           </p>
         </div>
       </section>
