@@ -261,7 +261,7 @@ function CountdownDial({
  */
 export default function BirthdayReveal({
   sealMonogram = 'PB',
-  sealLabel = 'I LOVE YOU DI EN ALAGU THAARAME',
+  sealLabel = 'I LOVE YOU AMULU BABY',
   headingEmoji = '😘',
 } = {}) {
   const [remaining, setRemaining] = useState(() => getRemainingMs());
