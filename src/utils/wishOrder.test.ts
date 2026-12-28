@@ -7,18 +7,18 @@ import {
   MIDDLE_WISHES,
 } from './wishOrder';
 
-test('total wish count is 58 with exact fixed first and final 5 positions', () => {
+test('total wish count is 60 with exact fixed first and final 5 positions', () => {
   const list = buildShuffledWishes(() => 0.42, '');
-  assert.equal(list.length, 58);
+  assert.equal(list.length, 60);
   assert.equal(list[0], FIRST_FIXED_WISH);
-  assert.deepEqual(list.slice(53), [...LAST_FIXED_WISHES]);
+  assert.deepEqual(list.slice(55), [...LAST_FIXED_WISHES]);
 });
 
-test('middle wishes 2-53 contain all 52 unique wishes including the newly added wishes', () => {
+test('middle wishes 2-55 contain all 54 unique wishes including the newly added wishes', () => {
   const list = buildShuffledWishes(undefined, '');
-  const middle = list.slice(1, 53);
+  const middle = list.slice(1, 55);
   assert.equal(middle.length, MIDDLE_WISHES.length);
-  assert.equal(middle.length, 52);
+  assert.equal(middle.length, 54);
   assert.deepEqual([...middle].sort(), [...MIDDLE_WISHES].sort());
   assert.ok(middle.includes('Advance Happy Birthday Di En Alagu Chamathu Kutty'));
   assert.ok(middle.includes('Advance Happy Birthday Chamathu Kutty'));
@@ -29,13 +29,15 @@ test('middle wishes 2-53 contain all 52 unique wishes including the newly added 
   assert.ok(middle.includes('Advance Happy Birthday Bablu Kutty'));
   assert.ok(middle.includes('Advance Happy Birthday Bommu Kutty'));
   assert.ok(middle.includes('Advance Happy Birthday Di En Alagu Bommu Kutty'));
+  assert.ok(middle.includes('Advance Happy Birthday Alageswari'));
+  assert.ok(middle.includes('Advance Happy Birthday Di En Alageswariiii ehhh'));
 });
 
 test('guaranteed different order from previous signature', () => {
   const first = buildShuffledWishes(() => 0.1, '');
-  const prevSig = first.slice(1, 53).join('||');
+  const prevSig = first.slice(1, 55).join('||');
   const second = buildShuffledWishes(() => 0.1, prevSig);
-  assert.notEqual(second.slice(1, 53).join('||'), prevSig);
+  assert.notEqual(second.slice(1, 55).join('||'), prevSig);
   assert.equal(second[0], FIRST_FIXED_WISH);
-  assert.deepEqual(second.slice(53), [...LAST_FIXED_WISHES]);
+  assert.deepEqual(second.slice(55), [...LAST_FIXED_WISHES]);
 });

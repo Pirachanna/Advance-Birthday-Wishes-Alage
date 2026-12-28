@@ -1,17 +1,17 @@
 /* =========================================================
-   MIDNIGHT ATELIER — MOONLIGHT GLASS CHRONOGRAPH REVEAL
-   Obsidian Navy · Sapphire · Opaline Silver · Champagne Starlight
+   VELVET EMBER — OBSIDIAN ARCH MEDALLION CHRONOGRAPH REVEAL
+   Obsidian Noir · Molten Amber · Burnished Copper · Champagne Gold
    ========================================================= */
 
 .ms-gift-root:has(.tc-stage) {
-  --mr-black: #03060f;
-  --mr-burgundy: #0d1a38;
-  --mr-wine: #1e3c78;
-  --mr-cherry: #3d6ed1;
-  --mr-rose-gold: #b4cdfa;
-  --mr-champagne: #f5e6c8;
-  --mr-warm-pink: #c4b8f8;
-  --mr-ivory: #f6f9ff;
+  --mr-black: #070403;
+  --mr-burgundy: #22110b;
+  --mr-wine: #592e18;
+  --mr-cherry: #b86d35;
+  --mr-rose-gold: #e8b88a;
+  --mr-champagne: #ffe4b5;
+  --mr-warm-pink: #e5a38e;
+  --mr-ivory: #fff8ee;
 
   --tc-font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --tc-font-serif: 'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif;
@@ -35,7 +35,7 @@
 }
 
 /* =========================================================
-   FULL-SCREEN RESPONSIVE SAPPHIRE MOONLIT BACKDROP
+   FULL-SCREEN RESPONSIVE MOLTEN AMBER MOONLIT BACKDROP
    ========================================================= */
 
 .tc-backdrop {
@@ -49,7 +49,7 @@
   min-height: 100dvh;
   z-index: 1;
   overflow: hidden;
-  background: #03060f;
+  background: #070403;
   animation: tcBackdropEnter 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -71,14 +71,14 @@
   max-width: none;
   object-fit: cover;
   object-position: 50% 48%;
-  filter: saturate(1.06) contrast(1.04) brightness(1);
+  filter: saturate(1.08) contrast(1.05) brightness(1);
   will-change: transform;
   animation: mrBackdropDrift 28s ease-in-out infinite alternate;
 }
 
 @media (orientation: portrait) {
   .tc-backdrop-img {
-    object-position: 50% 50%;
+    object-position: 50% 48%;
   }
 }
 
@@ -105,10 +105,10 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(3, 6, 15, 0.56) 0%,
-    rgba(8, 17, 40, 0.12) 22%,
-    rgba(8, 17, 40, 0.01) 66%,
-    rgba(3, 6, 15, 0.62) 100%
+    rgba(7, 4, 3, 0.62) 0%,
+    rgba(24, 12, 7, 0.14) 22%,
+    rgba(24, 12, 7, 0.02) 64%,
+    rgba(7, 4, 3, 0.7) 100%
   );
 }
 
@@ -117,8 +117,8 @@
   inset: 0;
   background: radial-gradient(
     ellipse 88% 82% at 50% 50%,
-    transparent 52%,
-    rgba(3, 6, 15, 0.42) 100%
+    transparent 50%,
+    rgba(7, 4, 3, 0.48) 100%
   );
 }
 
@@ -157,7 +157,7 @@
 }
 
 /* =========================================================
-   HEADER — ORBITAL PB MONOGRAM · DEDICATION · POETIC HEADING
+   HEADER — ORBITAL AMBER PB MONOGRAM · DEDICATION · POETIC HEADING
    ========================================================= */
 
 .tc-header {
@@ -167,31 +167,31 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: clamp(0.38rem, 0.9vh, 0.72rem);
+  gap: clamp(0.36rem, 0.85vh, 0.68rem);
   padding-top: clamp(0.12rem, 0.55vh, 0.4rem);
 }
 
 .tc-badge-monogram {
   position: relative;
   display: inline-flex;
-  height: clamp(2.8rem, 4.5vw, 3.5rem);
-  width: clamp(2.8rem, 4.5vw, 3.5rem);
+  height: clamp(2.85rem, 4.5vw, 3.55rem);
+  width: clamp(2.85rem, 4.5vw, 3.55rem);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   padding: 0.4rem;
-  border: 1px solid rgba(245, 230, 200, 0.58);
+  border: 1px solid rgba(255, 222, 168, 0.68);
   background: radial-gradient(
     circle at 32% 28%,
-    rgba(32, 62, 126, 0.88) 0%,
-    rgba(11, 24, 56, 0.92) 58%,
-    rgba(5, 11, 28, 0.96) 100%
+    rgba(116, 58, 24, 0.9) 0%,
+    rgba(44, 20, 10, 0.94) 58%,
+    rgba(14, 7, 4, 0.98) 100%
   );
   box-shadow:
-    0 0 22px rgba(61, 110, 209, 0.34),
-    0 0 34px rgba(245, 230, 200, 0.14),
-    inset 0 1px 0 rgba(255, 250, 240, 0.42);
+    0 0 24px rgba(217, 130, 56, 0.42),
+    0 0 38px rgba(255, 214, 148, 0.2),
+    inset 0 1px 0 rgba(255, 244, 222, 0.48);
 }
 
 .tc-badge-orbit {
@@ -199,8 +199,8 @@
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 1px dashed rgba(245, 230, 200, 0.36);
-  animation: tcOrbitSpin 28s linear infinite;
+  border: 1px dashed rgba(255, 216, 158, 0.44);
+  animation: tcOrbitSpin 26s linear infinite;
 }
 
 @keyframes tcOrbitSpin {
@@ -216,25 +216,37 @@
   width: 100%;
   height: 100%;
   filter:
-    drop-shadow(0 1px 4px rgba(3, 6, 15, 0.9))
-    drop-shadow(0 0 10px rgba(245, 230, 200, 0.38));
+    drop-shadow(0 1px 4px rgba(7, 4, 3, 0.92))
+    drop-shadow(0 0 11px rgba(255, 214, 148, 0.48));
 }
 
 .tc-dedication {
-  margin: clamp(0.45rem, 1.05vh, 0.78rem) 0 clamp(0.32rem, 0.8vh, 0.62rem);
+  margin: clamp(0.4rem, 0.95vh, 0.72rem) 0 clamp(0.26rem, 0.7vh, 0.54rem);
+  padding: 0.22rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 218, 162, 0.28);
+  background: linear-gradient(
+    90deg,
+    rgba(24, 12, 7, 0.28) 0%,
+    rgba(42, 20, 10, 0.54) 50%,
+    rgba(24, 12, 7, 0.28) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-family: var(--tc-font-crest);
-  font-size: clamp(0.62rem, 0.96vw, 0.82rem);
+  font-size: clamp(0.6rem, 0.94vw, 0.8rem);
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #edf2ff;
+  color: #fff2dc;
   text-shadow:
-    0 1px 12px rgba(3, 6, 15, 0.96),
-    0 0 16px rgba(245, 230, 200, 0.3);
+    0 1px 12px rgba(7, 4, 3, 0.98),
+    0 0 18px rgba(235, 162, 86, 0.38);
 }
 
 .tc-tight-tail {
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
+  margin-left: 0.04em;
 }
 
 .tc-title {
@@ -245,11 +257,11 @@
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: 0.012em;
-  color: #f6f9ff;
+  color: #fff8ee;
   text-wrap: balance;
   text-shadow:
-    0 2px 16px rgba(3, 6, 15, 0.98),
-    0 1px 4px rgba(3, 6, 15, 0.98);
+    0 2px 18px rgba(7, 4, 3, 0.98),
+    0 1px 4px rgba(7, 4, 3, 0.98);
 }
 
 .tc-title-accent-wrap {
@@ -259,30 +271,30 @@
 .tc-title-accent {
   font-style: italic;
   font-weight: 600;
-  color: #f5e6c8;
+  color: #ffdfb0;
   text-shadow:
-    0 2px 14px rgba(3, 6, 15, 0.98),
-    0 0 18px rgba(245, 230, 200, 0.44);
+    0 2px 14px rgba(7, 4, 3, 0.98),
+    0 0 20px rgba(242, 174, 102, 0.54);
 }
 
 .tc-title-emoji {
   font-style: normal;
   display: inline-block;
-  margin-left: 0.06em;
+  margin-left: 0.08em;
   color: initial;
   -webkit-text-fill-color: initial;
 }
 
 /* =========================================================
-   MOONLIGHT GLASS CHRONOGRAPH OBSERVATORY
-   Sleek low-profile open-air glass dock below the couple
+   VELVET EMBER OBSERVATORY
+   Sculpted Floating Smoked-Obsidian Medallion Chambers
    ========================================================= */
 
 .mr-observatory {
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 47rem;
+  max-width: 48rem;
   margin-top: auto;
   flex-direction: column;
   align-items: center;
@@ -301,55 +313,68 @@
   width: 100%;
   align-items: center;
   gap: clamp(0.35rem, 1.1vw, 0.7rem);
-  padding: 0.28rem clamp(0.2rem, 0.7vw, 0.45rem);
+  padding: 0.28rem clamp(0.28rem, 0.8vw, 0.56rem);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 214, 158, 0.2);
+  background: linear-gradient(
+    90deg,
+    rgba(24, 12, 7, 0.36) 0%,
+    rgba(38, 18, 9, 0.48) 50%,
+    rgba(24, 12, 7, 0.36) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 28px rgba(4, 2, 1, 0.48),
+    inset 0 1px 0 rgba(255, 232, 198, 0.14);
 }
 
 .tc-nav-btn {
   display: inline-flex;
-  height: 1.9rem;
-  width: 1.9rem;
+  height: 1.95rem;
+  width: 1.95rem;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(245, 230, 200, 0.28);
-  background: rgba(8, 17, 42, 0.42);
+  border: 1px solid rgba(255, 218, 162, 0.36);
+  background: rgba(24, 11, 6, 0.56);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #f4f7ff;
+  color: #fff3df;
   cursor: pointer;
   box-shadow:
-    inset 0 1px 0 rgba(255, 250, 240, 0.22),
-    0 6px 16px rgba(3, 6, 15, 0.44);
+    inset 0 1px 0 rgba(255, 240, 214, 0.26),
+    0 6px 16px rgba(4, 2, 1, 0.5);
   transition:
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms ease,
-    background 200ms ease,
-    box-shadow 200ms ease;
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .tc-nav-btn:hover {
-  transform: scale(1.08);
-  border-color: rgba(245, 230, 200, 0.78);
-  background: rgba(28, 56, 118, 0.62);
+  transform: scale(1.1);
+  border-color: rgba(255, 228, 184, 0.88);
+  background: rgba(112, 54, 22, 0.72);
   box-shadow:
-    0 0 18px rgba(245, 230, 200, 0.28),
-    0 6px 20px rgba(3, 6, 15, 0.56);
+    0 0 20px rgba(242, 174, 102, 0.38),
+    0 6px 20px rgba(4, 2, 1, 0.62);
 }
 
 .tc-nav-btn:focus-visible {
-  outline: 2px solid #f5e6c8;
+  outline: 2px solid #ffe0ad;
   outline-offset: 2px;
 }
 
 .tc-arrow-icon {
-  height: 0.86rem;
-  width: 0.86rem;
+  height: 0.88rem;
+  width: 0.88rem;
 }
 
 .ms-reveal-message-row.tc-wish-bay {
-  --p6-wish-accent: #d8e5ff;
-  --p6-wish-glow: rgba(180, 205, 250, 0.5);
+  --p6-wish-accent: #ffe0ad;
+  --p6-wish-glow: rgba(242, 174, 102, 0.6);
 
   position: relative;
   flex: 1 1 auto;
@@ -358,8 +383,8 @@
   align-items: center;
   justify-content: center;
   gap: clamp(0.38rem, 1.25vw, 0.78rem);
-  min-height: 2.35rem;
-  padding: 0.16rem 0.4rem;
+  min-height: 2.3rem;
+  padding: 0.14rem 0.36rem;
 }
 
 .ms-reveal-message.tc-wish-text {
@@ -368,15 +393,15 @@
   max-width: min(32rem, calc(100% - 126px));
   margin: 0;
   font-family: var(--tc-font-serif);
-  font-size: clamp(1.2rem, 1.98vw, 1.58rem);
+  font-size: clamp(1.18rem, 1.94vw, 1.54rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.24;
   text-align: center;
-  color: #f8faff;
+  color: #fff8ee;
   text-shadow:
-    0 2px 16px rgba(3, 6, 15, 0.98),
-    0 0 18px var(--p6-wish-glow);
+    0 2px 16px rgba(7, 4, 3, 0.98),
+    0 0 20px var(--p6-wish-glow);
   text-wrap: balance;
   opacity: 0;
   transform: translateY(6px);
@@ -509,7 +534,7 @@
 }
 
 .ms-reveal-heartbeat-wing-pulse {
-  background-color: #ffffff;
+  background-color: #fff6e6;
   filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 12px var(--p6-wish-glow));
   clip-path: inset(0 100% 0 0);
 }
@@ -575,7 +600,7 @@
 
 .ms-reveal-heartbeat-trace {
   fill: none;
-  stroke: #ffffff;
+  stroke: #fff6e6;
   stroke-width: 2.9;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -610,8 +635,8 @@
 }
 
 /* =========================================================
-   UNIFIED FROSTED MOON-GLASS CHRONOGRAPH DOCK
-   Architectural serif numerals · 60fps liquid-starlight rails
+   SCULPTED FLOATING OBSIDIAN-GLASS MEDALLION CHAMBERS
+   Distinct architectural redesign — 4 arched amber glass pods
    ========================================================= */
 
 .tc-chrono-dock {
@@ -622,55 +647,108 @@
   max-width: 44rem;
   align-items: stretch;
   justify-content: center;
-  overflow: hidden;
-  border-radius: 22px;
-  border: 1px solid rgba(245, 230, 200, 0.24);
-  background: linear-gradient(
-    180deg,
-    rgba(16, 32, 68, 0.44) 0%,
-    rgba(7, 15, 36, 0.56) 60%,
-    rgba(4, 10, 24, 0.66) 100%
-  );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow:
-    0 20px 54px rgba(3, 6, 15, 0.56),
-    inset 0 1px 0 rgba(255, 250, 240, 0.28),
-    inset 0 -1px 0 rgba(154, 184, 255, 0.1);
+  gap: clamp(0.28rem, 1vw, 0.72rem);
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
-/* Delicate horizontal moonlight sheen across top edge of the glass dock */
 .tc-chrono-sheen {
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  left: 8%;
-  right: 8%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(245, 230, 200, 0.72) 30%,
-    rgba(255, 255, 255, 0.92) 50%,
-    rgba(180, 205, 250, 0.72) 70%,
-    transparent 100%
-  );
-  z-index: 3;
+  display: none;
 }
 
 .tc-facet {
+  --tc-chamfer: 15px;
   position: relative;
   flex: 1 1 0;
   min-width: 0;
+  padding: 1px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 224, 178, 0.72) 0%,
+    rgba(196, 138, 86, 0.26) 50%,
+    rgba(255, 214, 158, 0.58) 100%
+  );
+  clip-path: polygon(
+    var(--tc-chamfer) 0,
+    calc(100% - var(--tc-chamfer)) 0,
+    100% var(--tc-chamfer),
+    100% calc(100% - var(--tc-chamfer)),
+    calc(100% - var(--tc-chamfer)) 100%,
+    var(--tc-chamfer) 100%,
+    0 calc(100% - var(--tc-chamfer)),
+    0 var(--tc-chamfer)
+  );
+  filter: drop-shadow(0 16px 26px rgba(4, 2, 1, 0.68));
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 280ms ease,
+    background 280ms ease;
+}
+
+.tc-facet-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: clamp(0.16rem, 0.4vh, 0.28rem);
-  padding: clamp(0.68rem, 1.5vh, 1.05rem) clamp(0.35rem, 1.2vw, 1rem)
-    clamp(0.76rem, 1.65vh, 1.16rem);
+  padding: clamp(0.72rem, 1.55vh, 1.08rem) clamp(0.35rem, 1.2vw, 0.95rem)
+    clamp(0.78rem, 1.65vh, 1.14rem);
   overflow: hidden;
-  transition: background 260ms ease;
+  background: linear-gradient(
+    165deg,
+    rgba(58, 30, 16, 0.66) 0%,
+    rgba(24, 12, 8, 0.78) 56%,
+    rgba(10, 5, 4, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  clip-path: polygon(
+    calc(var(--tc-chamfer) - 0.5px) 0,
+    calc(100% - var(--tc-chamfer) + 0.5px) 0,
+    100% calc(var(--tc-chamfer) - 0.5px),
+    100% calc(100% - var(--tc-chamfer) + 0.5px),
+    calc(100% - var(--tc-chamfer) + 0.5px) 100%,
+    calc(var(--tc-chamfer) - 0.5px) 100%,
+    0 calc(100% - var(--tc-chamfer) + 0.5px),
+    0 calc(var(--tc-chamfer) - 0.5px)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 214, 0.24),
+    inset 0 -1px 0 rgba(235, 162, 86, 0.14);
+}
+
+.tc-facet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--tc-chamfer) + 4px);
+  right: calc(var(--tc-chamfer) + 4px);
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 232, 194, 0.94) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tc-facet:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 236, 200, 0.92) 0%,
+    rgba(224, 162, 102, 0.48) 50%,
+    rgba(255, 224, 178, 0.82) 100%
+  );
+  filter: drop-shadow(0 18px 32px rgba(4, 2, 1, 0.78))
+    drop-shadow(0 0 14px rgba(235, 174, 102, 0.28));
 }
 
 .tc-facet-aura {
@@ -678,11 +756,11 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 80% 72% at 50% 42%,
-    var(--tc-facet-aura, rgba(180, 205, 250, 0.12)) 0%,
+    ellipse 86% 74% at 50% 42%,
+    var(--tc-facet-aura, rgba(242, 174, 102, 0.18)) 0%,
     transparent 74%
   );
-  opacity: 0.52;
+  opacity: 0.62;
   transition: opacity 280ms ease;
 }
 
@@ -690,33 +768,33 @@
   opacity: 1;
 }
 
-/* Celestial unit accents */
+/* Molten ember & champagne unit accents */
 .tc-facet--days {
-  --tc-facet-aura: rgba(214, 229, 255, 0.16);
-  --tc-facet-fill: linear-gradient(90deg, rgba(130, 170, 240, 0.55), #ffffff);
-  --tc-facet-glow: rgba(214, 229, 255, 0.78);
-  --tc-facet-label: #e4edff;
+  --tc-facet-aura: rgba(255, 230, 188, 0.2);
+  --tc-facet-fill: linear-gradient(90deg, rgba(186, 118, 52, 0.72), #fff6e6);
+  --tc-facet-glow: rgba(255, 224, 168, 0.85);
+  --tc-facet-label: #ffebd0;
 }
 
 .tc-facet--hours {
-  --tc-facet-aura: rgba(110, 160, 242, 0.16);
-  --tc-facet-fill: linear-gradient(90deg, rgba(61, 110, 209, 0.6), #b8d3ff);
-  --tc-facet-glow: rgba(132, 178, 255, 0.78);
-  --tc-facet-label: #b8d1fa;
+  --tc-facet-aura: rgba(235, 148, 72, 0.2);
+  --tc-facet-fill: linear-gradient(90deg, rgba(168, 86, 32, 0.72), #ffd49a);
+  --tc-facet-glow: rgba(242, 168, 92, 0.85);
+  --tc-facet-label: #f8cca0;
 }
 
 .tc-facet--minutes {
-  --tc-facet-aura: rgba(186, 170, 248, 0.16);
-  --tc-facet-fill: linear-gradient(90deg, rgba(114, 102, 212, 0.6), #dfd7ff);
-  --tc-facet-glow: rgba(196, 184, 248, 0.78);
-  --tc-facet-label: #d6cffc;
+  --tc-facet-aura: rgba(226, 134, 110, 0.2);
+  --tc-facet-fill: linear-gradient(90deg, rgba(154, 68, 56, 0.72), #ffcab8);
+  --tc-facet-glow: rgba(235, 152, 128, 0.84);
+  --tc-facet-label: #f4c2b2;
 }
 
 .tc-facet--seconds {
-  --tc-facet-aura: rgba(245, 230, 200, 0.18);
-  --tc-facet-fill: linear-gradient(90deg, rgba(206, 184, 140, 0.62), #fff6e6);
-  --tc-facet-glow: rgba(245, 230, 200, 0.88);
-  --tc-facet-label: #f5e6c8;
+  --tc-facet-aura: rgba(255, 206, 128, 0.24);
+  --tc-facet-fill: linear-gradient(90deg, rgba(212, 128, 48, 0.76), #fff0cc);
+  --tc-facet-glow: rgba(255, 212, 138, 0.94);
+  --tc-facet-label: #ffe2b0;
 }
 
 .tc-facet-value-wrap {
@@ -730,20 +808,20 @@
 
 .tc-facet-number {
   font-family: var(--tc-font-crest);
-  font-size: clamp(1.95rem, 4.1vw, 3.15rem);
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
   font-weight: 500;
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
   letter-spacing: 0.04em;
-  color: #f9fbff;
+  color: #fffaf2;
   text-shadow:
-    0 2px 16px rgba(3, 6, 15, 0.78),
-    0 0 22px var(--tc-facet-glow);
+    0 2px 16px rgba(7, 4, 3, 0.82),
+    0 0 24px var(--tc-facet-glow);
   animation: tcDigitPop 380ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
 
 .tc-facet-number--wide {
-  font-size: clamp(1.62rem, 3.4vw, 2.6rem);
+  font-size: clamp(1.58rem, 3.35vw, 2.55rem);
 }
 
 @keyframes tcDigitPop {
@@ -763,24 +841,24 @@
   position: relative;
   z-index: 2;
   font-family: var(--tc-font-sans);
-  font-size: clamp(0.48rem, 0.78vw, 0.6rem);
+  font-size: clamp(0.48rem, 0.76vw, 0.58rem);
   font-weight: 600;
   letter-spacing: 0.24em;
   line-height: 1;
   color: var(--tc-facet-label);
   text-transform: uppercase;
-  text-shadow: 0 1px 6px rgba(3, 6, 15, 0.9);
+  text-shadow: 0 1px 6px rgba(7, 4, 3, 0.94);
 }
 
-/* Silky 60fps liquid-starlight bottom rail inside each facet */
+/* Silky 60fps molten-gold bottom progress rail inside each chamber */
 .tc-facet-rail {
   position: relative;
   z-index: 2;
   width: min(82%, 6.8rem);
-  height: 2px;
+  height: 2.2px;
   margin-top: clamp(0.32rem, 0.65vh, 0.48rem);
   border-radius: 9999px;
-  background: rgba(214, 229, 255, 0.14);
+  background: rgba(255, 218, 168, 0.16);
 }
 
 .tc-facet-rail-fill {
@@ -790,24 +868,24 @@
   background: var(--tc-facet-fill);
   transform-origin: left center;
   will-change: transform;
-  box-shadow: 0 0 8px var(--tc-facet-glow);
+  box-shadow: 0 0 9px var(--tc-facet-glow);
 }
 
 .tc-facet-rail-bead {
   position: absolute;
   top: 50%;
-  width: 5.5px;
-  height: 5.5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: #ffffff;
+  background: #fff8ee;
   box-shadow:
     0 0 8px #ffffff,
-    0 0 14px var(--tc-facet-glow);
+    0 0 16px var(--tc-facet-glow);
   will-change: left, opacity;
 }
 
-/* Pure floating blinking heart separator between countdown units (no vertical rectangle) */
+/* Floating warm-gold pulsing heart separator between arch pods */
 .tc-facet-divider {
   position: relative;
   flex: 0 0 auto;
@@ -815,7 +893,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-inline: 0.1rem;
+  padding-inline: 0.04rem;
   background: none;
   height: auto;
 }
@@ -825,8 +903,8 @@
   height: 9px;
   flex-shrink: 0;
   display: block;
-  fill: #f5e6c8;
-  filter: drop-shadow(0 0 9px rgba(245, 230, 200, 0.92));
+  fill: #ffdfb0;
+  filter: drop-shadow(0 0 9px rgba(255, 206, 132, 0.95));
   animation: tcHeartPulseDivider 1.6s ease-in-out infinite;
 }
 
@@ -834,18 +912,18 @@
   0%,
   100% {
     opacity: 1;
-    transform: scale(1.16);
-    filter: drop-shadow(0 0 11px rgba(255, 246, 224, 1));
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 12px rgba(255, 232, 188, 1));
   }
   50% {
     opacity: 0.36;
-    transform: scale(0.84);
-    filter: drop-shadow(0 0 3px rgba(245, 230, 200, 0.45));
+    transform: scale(0.82);
+    filter: drop-shadow(0 0 3px rgba(235, 162, 86, 0.45));
   }
 }
 
 /* =========================================================
-   MINIMAL STARLIGHT TARGET DATE FOOTER
+   MINIMAL CHAMPAGNE TARGET DATE FOOTER
    ========================================================= */
 
 .tc-target-date {
@@ -863,9 +941,9 @@
   letter-spacing: 0.24em;
   line-height: 1.25;
   text-transform: uppercase;
-  color: rgba(244, 247, 255, 0.92);
+  color: rgba(255, 240, 218, 0.94);
   text-align: center;
-  text-shadow: 0 1px 8px rgba(3, 6, 15, 0.96);
+  text-shadow: 0 1px 8px rgba(7, 4, 3, 0.98);
 }
 
 .tc-target-date::before,
@@ -877,11 +955,11 @@
 }
 
 .tc-target-date::before {
-  background: linear-gradient(90deg, transparent, rgba(245, 230, 200, 0.54));
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 152, 0.62));
 }
 
 .tc-target-date::after {
-  background: linear-gradient(90deg, rgba(245, 230, 200, 0.54), transparent);
+  background: linear-gradient(90deg, rgba(255, 214, 152, 0.62), transparent);
 }
 
 .tc-date-heart {
@@ -889,18 +967,17 @@
   height: 9px;
   flex-shrink: 0;
   display: block;
-  fill: #f5e6c8;
-  filter: drop-shadow(0 0 8px rgba(245, 230, 200, 0.9));
+  fill: #ffdfb0;
+  filter: drop-shadow(0 0 8px rgba(255, 206, 132, 0.92));
   animation: tcHeartPulseDivider 1.6s ease-in-out infinite;
 }
 
 .tc-date-dot {
-  color: #b4cdfa;
+  color: #e8b88a;
 }
 
 /* =========================================================
    RESPONSIVE RULES — ALL RESOLUTIONS & ORIENTATIONS
-   Desktop · Laptop · Tablet · Mobile · Portrait · Landscape
    ========================================================= */
 
 @media (orientation: landscape) and (min-width: 1024px) {
@@ -939,12 +1016,12 @@
   }
 
   .ms-reveal-message-row.tc-wish-bay {
-    min-height: 2.3rem;
+    min-height: 2.25rem;
   }
 
   .ms-reveal-message.tc-wish-text {
     max-width: min(33rem, calc(100% - 104px));
-    font-size: clamp(1.14rem, 1.48vw, 1.38rem);
+    font-size: clamp(1.12rem, 1.46vw, 1.36rem);
   }
 
   .ms-reveal-heartbeat {
@@ -961,20 +1038,24 @@
   }
 
   .tc-chrono-dock {
-    max-width: 40rem;
-    border-radius: 20px;
+    max-width: 41rem;
+    gap: 0.65rem;
   }
 
   .tc-facet {
-    padding: 0.78rem 0.9rem 1.05rem;
+    --tc-chamfer: 15px;
+  }
+
+  .tc-facet-inner {
+    padding: 0.8rem 0.9rem 1.02rem;
   }
 
   .tc-facet-number {
-    font-size: clamp(2.1rem, 2.8vw, 2.75rem);
+    font-size: clamp(2.05rem, 2.75vw, 2.7rem);
   }
 
   .tc-facet-number--wide {
-    font-size: clamp(1.75rem, 2.3vw, 2.25rem);
+    font-size: clamp(1.7rem, 2.25vw, 2.2rem);
   }
 
   .tc-facet-label {
@@ -996,12 +1077,12 @@
   }
 
   .tc-badge-monogram {
-    height: 3rem;
-    width: 3rem;
+    height: 2.95rem;
+    width: 2.95rem;
   }
 
   .tc-dedication {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
   }
 
   .tc-title {
@@ -1014,22 +1095,26 @@
   }
 
   .tc-facet {
-    padding: 0.68rem 0.75rem 0.92rem;
+    --tc-chamfer: 13px;
+  }
+
+  .tc-facet-inner {
+    padding: 0.66rem 0.72rem 0.88rem;
   }
 
   .tc-facet-number {
-    font-size: clamp(1.78rem, 2.7vw, 2.35rem);
+    font-size: clamp(1.75rem, 2.65vw, 2.3rem);
   }
 
   .tc-facet-number--wide {
-    font-size: clamp(1.48rem, 2.2vw, 1.92rem);
+    font-size: clamp(1.46rem, 2.15vw, 1.88rem);
   }
 }
 
 /* Portrait tablets (768x1024, 820x1180) */
 @media (orientation: portrait) and (min-width: 640px) {
   .tc-backdrop-img {
-    object-position: 50% 32%;
+    object-position: 50% 34%;
   }
 
   .tc-title {
@@ -1038,7 +1123,7 @@
   }
 
   .mr-observatory {
-    max-width: 41rem;
+    max-width: 42rem;
     margin-bottom: clamp(0.35rem, 1.2vh, 0.85rem);
   }
 }
@@ -1046,7 +1131,7 @@
 /* Mobile widths (<= 639px) */
 @media (max-width: 639px) and (orientation: portrait) {
   .tc-backdrop-img {
-    object-position: 50% 44%;
+    object-position: 50% 42%;
     transform-origin: 50% 24%;
     transform: scale(1.04);
     animation: mrBackdropDriftMobile 28s ease-in-out infinite alternate;
@@ -1055,7 +1140,7 @@
 
 @media (max-width: 639px) {
   .ms-gift-root:has(.tc-stage) {
-    padding: 0.4rem 0.6rem max(0.45rem, env(safe-area-inset-bottom));
+    padding: 0.4rem 0.56rem max(0.45rem, env(safe-area-inset-bottom));
   }
 
   .tc-header {
@@ -1074,8 +1159,9 @@
   }
 
   .tc-dedication {
-    font-size: 0.56rem;
+    font-size: 0.54rem;
     letter-spacing: 0.14em;
+    padding: 0.16rem 0.78rem;
   }
 
   .tc-title {
@@ -1084,13 +1170,13 @@
   }
 
   .mr-observatory {
-    padding-inline: 0.1rem;
+    padding-inline: 0.08rem;
     gap: 0.38rem;
   }
 
   .tc-wish-bar {
     gap: 0.24rem;
-    padding: 0.18rem 0.1rem;
+    padding: 0.18rem 0.2rem;
   }
 
   .tc-nav-btn {
@@ -1104,19 +1190,19 @@
   }
 
   .ms-reveal-message-row.tc-wish-bay {
-    min-height: 2.2rem;
-    padding: 0.12rem 0.14rem;
+    min-height: 2.15rem;
+    padding: 0.1rem 0.12rem;
     gap: 0.26rem;
   }
 
   .ms-reveal-message.tc-wish-text {
     max-width: calc(100% - 96px);
-    font-size: clamp(0.98rem, 3.9vw, 1.18rem);
+    font-size: clamp(0.96rem, 3.85vw, 1.16rem);
     line-height: 1.22;
   }
 
   .ms-reveal-heartbeat {
-    min-width: 2.75rem;
+    min-width: 2.65rem;
   }
 
   .ms-reveal-heartbeat-wing {
@@ -1129,34 +1215,38 @@
   }
 
   .tc-chrono-dock {
-    border-radius: 16px;
+    gap: 0.22rem;
   }
 
   .tc-facet {
-    padding: 0.58rem 0.26rem 0.66rem;
-    gap: 0.14rem;
+    --tc-chamfer: 10px;
+  }
+
+  .tc-facet-inner {
+    padding: 0.56rem 0.22rem 0.64rem;
+    gap: 0.12rem;
   }
 
   .tc-facet-value-wrap {
-    min-height: 1.75rem;
+    min-height: 1.7rem;
   }
 
   .tc-facet-number {
-    font-size: clamp(1.5rem, 6.2vw, 2.05rem);
+    font-size: clamp(1.44rem, 5.9vw, 1.98rem);
   }
 
   .tc-facet-number--wide {
-    font-size: clamp(1.22rem, 5.1vw, 1.65rem);
+    font-size: clamp(1.18rem, 4.9vw, 1.6rem);
   }
 
   .tc-facet-label {
-    font-size: clamp(0.4rem, 1.75vw, 0.48rem);
-    letter-spacing: 0.13em;
+    font-size: clamp(0.39rem, 1.7vw, 0.46rem);
+    letter-spacing: 0.12em;
   }
 
   .tc-facet-rail {
     width: 78%;
-    margin-top: 0.28rem;
+    margin-top: 0.26rem;
   }
 
   .tc-facet-rail-bead {
@@ -1165,29 +1255,29 @@
   }
 
   .tc-divider-heart {
-    width: 8px;
-    height: 7.5px;
+    width: 7px;
+    height: 6.5px;
   }
 
   .tc-target-date {
-    font-size: 0.54rem;
-    letter-spacing: 0.15em;
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
     gap: 0.36rem;
   }
 }
 
 /* Short portrait phones (360x640, 375x667) */
 @media (orientation: portrait) and (max-width: 639px) and (max-height: 700px) {
-  .tc-facet {
-    padding: 0.48rem 0.2rem 0.56rem;
+  .tc-facet-inner {
+    padding: 0.46rem 0.18rem 0.54rem;
   }
 
   .tc-facet-number {
-    font-size: clamp(1.36rem, 5.8vw, 1.8rem);
+    font-size: clamp(1.32rem, 5.6vw, 1.76rem);
   }
 
   .tc-facet-number--wide {
-    font-size: clamp(1.12rem, 4.7vw, 1.46rem);
+    font-size: clamp(1.1rem, 4.5vw, 1.42rem);
   }
 }
 
@@ -1221,8 +1311,9 @@
   }
 
   .tc-dedication {
-    font-size: 0.54rem;
+    font-size: 0.52rem;
     letter-spacing: 0.15em;
+    padding: 0.12rem 0.72rem;
   }
 
   .tc-title {
@@ -1267,12 +1358,12 @@
     height: 18px;
   }
 
-  .tc-chrono-dock {
-    border-radius: 14px;
+  .tc-facet {
+    --tc-chamfer: 9px;
   }
 
-  .tc-facet {
-    padding: 0.38rem 0.35rem 0.44rem;
+  .tc-facet-inner {
+    padding: 0.36rem 0.3rem 0.42rem;
     gap: 0.08rem;
   }
 
@@ -1326,7 +1417,8 @@
 
   .ms-reveal-message.tc-wish-text,
   .tc-nav-btn,
-  .tc-facet-aura {
+  .tc-facet-aura,
+  .tc-facet {
     transition-duration: 0.01ms !important;
   }
 }

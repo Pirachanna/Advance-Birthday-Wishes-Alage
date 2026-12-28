@@ -53,6 +53,8 @@ export const MIDDLE_WISHES = [
   'Advance Happy Birthday Bablu Kutty',
   'Advance Happy Birthday Bommu Kutty',
   'Advance Happy Birthday Di En Alagu Bommu Kutty',
+  'Advance Happy Birthday Alageswari',
+  'Advance Happy Birthday Di En Alageswariiii ehhh',
 ] as const;
 
 export const LAST_FIXED_WISHES = [
@@ -93,8 +95,8 @@ function saveSignature(signature: string): void {
 }
 
 /**
- * Builds the 58-wish rotation with positions 1 (#0) and 54–58 (#53–#57) locked
- * in exact order, and positions 2–53 shuffled freshly on every visit/refresh.
+ * Builds the 60-wish rotation with positions 1 (#0) and 56–60 (#55–#59) locked
+ * in exact order, and positions 2–55 shuffled freshly on every visit/refresh.
  */
 export function buildShuffledWishes(
   rng: () => number = Math.random,

@@ -1,8 +1,8 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import PBHeartLogo from '../PBHeartLogo.tsx';
 import RomanticSilhouettes from '../RomanticSilhouettes.tsx';
-import midnightLandscapeBackdrop from '../../assets/images/sapphire_couple_landscape.jpg';
-import midnightPortraitBackdrop from '../../assets/images/sapphire_couple_portrait.jpg';
+import midnightLandscapeBackdrop from '../../assets/images/amber_couple_landscape.jpg';
+import midnightPortraitBackdrop from '../../assets/images/amber_couple_portrait.jpg';
 import { buildShuffledWishes } from '../../utils/wishOrder.ts';
 import {
   computeCountdownUnits,
@@ -25,8 +25,8 @@ function pickNextWishLoveEmoji(previousDisplayed, previousForWish) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-/* Royal Sapphire, Periwinkle, Sky-Cyan, Lavender & Moonbeam hue palette */
-const WISH_ACCENT_HUES = [214, 226, 248, 200, 236, 258, 208, 220, 242, 196];
+/* Warm Amber, Champagne Gold, Burnished Copper & Rose-Gold hue palette */
+const WISH_ACCENT_HUES = [34, 22, 42, 14, 30, 38, 10, 26, 46, 18];
 
 /**
  * Smoothly updates a facet's linear liquid-starlight progress rail and gliding
@@ -138,33 +138,35 @@ function TimeFacet({ unitKey, label, value, initialFraction, registerRefs }) {
       className={`tc-facet tc-facet--${unitKey}`}
       aria-label={`${value} ${label.toLowerCase()}`}
     >
-      <div className="tc-facet-aura" aria-hidden="true" />
+      <div className="tc-facet-inner">
+        <div className="tc-facet-aura" aria-hidden="true" />
 
-      <div className="tc-facet-value-wrap">
-        <span
-          className={`tc-facet-number ${formatted.length >= 3 ? 'tc-facet-number--wide' : ''}`}
-          key={`${unitKey}-${formatted}`}
-        >
-          {formatted}
-        </span>
-      </div>
+        <div className="tc-facet-value-wrap">
+          <span
+            className={`tc-facet-number ${formatted.length >= 3 ? 'tc-facet-number--wide' : ''}`}
+            key={`${unitKey}-${formatted}`}
+          >
+            {formatted}
+          </span>
+        </div>
 
-      <span className="tc-facet-label">{label}</span>
+        <span className="tc-facet-label">{label}</span>
 
-      <div className="tc-facet-rail" aria-hidden="true">
-        <div
-          ref={fillRef}
-          className="tc-facet-rail-fill"
-          style={{ transform: `scaleX(${clampedInitial.toFixed(4)})` }}
-        />
-        <span
-          ref={beadRef}
-          className="tc-facet-rail-bead"
-          style={{
-            left: `${(clampedInitial * 100).toFixed(3)}%`,
-            opacity: clampedInitial > 0.008 ? 1 : 0,
-          }}
-        />
+        <div className="tc-facet-rail" aria-hidden="true">
+          <div
+            ref={fillRef}
+            className="tc-facet-rail-fill"
+            style={{ transform: `scaleX(${clampedInitial.toFixed(4)})` }}
+          />
+          <span
+            ref={beadRef}
+            className="tc-facet-rail-bead"
+            style={{
+              left: `${(clampedInitial * 100).toFixed(3)}%`,
+              opacity: clampedInitial > 0.008 ? 1 : 0,
+            }}
+          />
+        </div>
       </div>
     </article>
   );
@@ -178,7 +180,7 @@ function TimeFacet({ unitKey, label, value, initialFraction, registerRefs }) {
  */
 export default function BirthdayReveal({
   sealMonogram = 'PB',
-  sealLabel = 'I LOVE YOU AMULU KUTTY',
+  sealLabel = 'I LOVE YOU ALAGU KUTTY',
   headingEmoji = '😘',
 } = {}) {
   const [remaining, setRemaining] = useState(() => getRemainingMs());
@@ -428,8 +430,8 @@ export default function BirthdayReveal({
             {sealMonogram === 'PB' ? (
               <PBHeartLogo
                 className="tc-pb-logo"
-                primaryColor="#F8FAFF"
-                accentColor="#F5E6C8"
+                primaryColor="#FFF8EE"
+                accentColor="#FFD494"
               />
             ) : (
               sealMonogram

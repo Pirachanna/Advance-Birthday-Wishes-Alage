@@ -14,7 +14,7 @@ export default function App() {
   const revealContent = (
     <BirthdayReveal
       sealMonogram="PB"
-      sealLabel={`I LOVE YOU AMULU KUTTY...${emojis.revealLove}`}
+      sealLabel={`I LOVE YOU ALAGU KUTTY...${emojis.revealLove}`}
       headingEmoji={emojis.revealHeading}
     />
   );
@@ -33,15 +33,15 @@ export default function App() {
   return (
     <main>
       <GiftBox
-        title={`Oii Bommu Kutty...${emojis.outerTitle}`}
-        invitationText={`Ammadiyo I Love You...${emojis.outerCaption}`}
-        buttonLabel={`Open Pannu Kutty Alagi...${emojis.openButton}`}
+        title={`Oii En Alagu Chella Kuttiye..${emojis.outerTitle}`}
+        invitationText={`I Love You Di En Alagiyeee...${emojis.outerCaption}`}
+        buttonLabel={`Open Pannuga Papa...${emojis.openButton}`}
         hintText=""
         untyingText=""
         openingText=""
         watchText=""
         sealMonogram="PB"
-        sealLabel={`I LOVE YOU HERMY ALAGI...${emojis.cardLove}`}
+        sealLabel={`ALAGESWARI I LOVE YOU...${emojis.cardLove}`}
         enableSound={false}
       >
         {revealContent}
