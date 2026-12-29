@@ -1,8 +1,10 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import PBHeartLogo from '../PBHeartLogo.tsx';
 import RomanticSilhouettes from '../RomanticSilhouettes.tsx';
-import midnightLandscapeBackdrop from '../../assets/images/amber_couple_landscape.jpg';
-import midnightPortraitBackdrop from '../../assets/images/amber_couple_portrait.jpg';
+import midnightLandscapeBackdrop from '../../assets/images/orchid_couple_knees.jpg';
+import midnightPortraitBackdrop from '../../assets/images/orchid_couple_knees.jpg';
+import ambientLandscapeBg from '../../assets/images/orchid_bg_landscape.jpg';
+import ambientPortraitBg from '../../assets/images/orchid_bg_portrait.jpg';
 import { buildShuffledWishes } from '../../utils/wishOrder.ts';
 import {
   computeCountdownUnits,
@@ -25,22 +27,62 @@ function pickNextWishLoveEmoji(previousDisplayed, previousForWish) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-/* Warm Amber, Champagne Gold, Burnished Copper & Rose-Gold hue palette */
-const WISH_ACCENT_HUES = [34, 22, 42, 14, 30, 38, 10, 26, 46, 18];
+/* Noir Orchid palette: Electric Rose, Blush Magenta, Lilac Pearl & Orchid Pink hues */
+const WISH_ACCENT_HUES = [332, 318, 344, 294, 326, 338, 306, 348, 312, 322];
+
+/* Ambient romantic bokeh orbs & twinkling stars filling the sides around the moon */
+const AMBIENT_BOKEH = [
+  { id: 1, left: '6%', top: '24%', size: 84, color: 'rgba(255, 118, 184, 0.16)', delay: '0s', duration: '11s' },
+  { id: 2, left: '15%', top: '62%', size: 112, color: 'rgba(186, 98, 255, 0.14)', delay: '-3s', duration: '13s' },
+  { id: 3, left: '24%', top: '38%', size: 58, color: 'rgba(255, 192, 224, 0.14)', delay: '-6s', duration: '10s' },
+  { id: 4, left: '84%', top: '22%', size: 96, color: 'rgba(244, 112, 184, 0.16)', delay: '-2s', duration: '12s' },
+  { id: 5, left: '76%', top: '58%', size: 118, color: 'rgba(194, 108, 255, 0.14)', delay: '-5s', duration: '14s' },
+  { id: 6, left: '91%', top: '44%', size: 64, color: 'rgba(255, 206, 232, 0.16)', delay: '-8s', duration: '9.5s' },
+  { id: 7, left: '11%', top: '45%', size: 42, color: 'rgba(255, 146, 202, 0.18)', delay: '-1s', duration: '8.5s' },
+  { id: 8, left: '88%', top: '69%', size: 72, color: 'rgba(232, 92, 168, 0.15)', delay: '-4s', duration: '11.5s' },
+];
+
+const AMBIENT_STARS = [
+  { id: 1, left: '4%', top: '16%', size: 2.2, delay: '0.2s', duration: '3.6s' },
+  { id: 2, left: '11%', top: '20%', size: 1.6, delay: '1.1s', duration: '4.4s' },
+  { id: 3, left: '18%', top: '12%', size: 2.4, delay: '0.6s', duration: '3.9s' },
+  { id: 4, left: '25%', top: '28%', size: 1.8, delay: '2.0s', duration: '4.8s' },
+  { id: 5, left: '9%', top: '38%', size: 2.0, delay: '1.5s', duration: '4.1s' },
+  { id: 6, left: '20%', top: '52%', size: 1.6, delay: '0.9s', duration: '5.0s' },
+  { id: 7, left: '7%', top: '68%', size: 2.2, delay: '2.4s', duration: '3.8s' },
+  { id: 8, left: '29%', top: '18%', size: 1.5, delay: '1.3s', duration: '4.6s' },
+  { id: 9, left: '71%', top: '16%', size: 1.6, delay: '0.5s', duration: '4.3s' },
+  { id: 10, left: '79%', top: '11%', size: 2.4, delay: '1.7s', duration: '3.7s' },
+  { id: 11, left: '86%', top: '26%', size: 1.9, delay: '0.4s', duration: '4.5s' },
+  { id: 12, left: '94%', top: '19%', size: 2.2, delay: '2.1s', duration: '3.9s' },
+  { id: 13, left: '82%', top: '42%', size: 1.7, delay: '1.2s', duration: '4.9s' },
+  { id: 14, left: '92%', top: '53%', size: 2.1, delay: '0.8s', duration: '4.2s' },
+  { id: 15, left: '75%', top: '66%', size: 1.6, delay: '1.9s', duration: '4.7s' },
+  { id: 16, left: '89%', top: '76%', size: 2.0, delay: '0.3s', duration: '3.8s' },
+];
+
+const DIAL_RADIUS = 51;
+const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS;
+
+const DIAL_GRADIENTS = {
+  days: ['#b9468e', '#ff9ec8', '#fff4f9'],
+  hours: ['#9f1e68', '#ff4d94', '#ffd8eb'],
+  minutes: ['#7630bd', '#c785ff', '#f3e5ff'],
+  seconds: ['#c8216c', '#ff5da2', '#fff0f7'],
+};
 
 /**
- * Smoothly updates a facet's linear liquid-starlight progress rail and gliding
- * moonstone tip bead directly at 60fps via refs.
+ * Smoothly updates an orbital dial's 60fps SVG progress arc and orbiting comet bead.
  */
-function applyFacetProgress(fillEl, beadEl, rawFraction) {
+function applyDialProgress(arcEl, orbitGroupEl, rawFraction) {
   const f = Math.max(0, Math.min(1, rawFraction));
-  const pct = (f * 100).toFixed(3);
-  if (fillEl) {
-    fillEl.style.transform = `scaleX(${f.toFixed(4)})`;
+  if (arcEl) {
+    arcEl.style.strokeDashoffset = (DIAL_CIRCUMFERENCE * (1 - f)).toFixed(2);
   }
-  if (beadEl) {
-    beadEl.style.left = `${pct}%`;
-    beadEl.style.opacity = f > 0.008 ? '1' : '0';
+  if (orbitGroupEl) {
+    const deg = (f * 360).toFixed(2);
+    orbitGroupEl.setAttribute('transform', `rotate(${deg} 60 60)`);
+    orbitGroupEl.style.opacity = f > 0.004 ? '1' : '0';
   }
 }
 
@@ -114,59 +156,101 @@ function renderWithTrailingEmoji(text) {
 }
 
 /**
- * Architectural Moonlight-Glass Chronograph Time Facet.
- * Large editorial serif numeral + crisp tracked label + silky 60fps liquid-starlight
- * progress rail with a gliding moonstone tip bead synced directly to TARGET_TIME.
+ * Luxury Haute-Horlogerie Orbital Ring Dial.
+ * Circular smoked-amethyst frosted glass dial framed by precision compass ticks,
+ * a silky 60fps SVG progress arc, and an orbiting luminous pearl-rose spark bead.
  */
-function TimeFacet({ unitKey, label, value, initialFraction, registerRefs }) {
-  const fillRef = useRef(null);
-  const beadRef = useRef(null);
+function OrbitalDial({ unitKey, label, value, initialFraction, registerRefs }) {
+  const arcRef = useRef(null);
+  const orbitRef = useRef(null);
 
   useEffect(() => {
     registerRefs(unitKey, {
-      fill: fillRef.current,
-      bead: beadRef.current,
+      arc: arcRef.current,
+      orbit: orbitRef.current,
     });
     return () => registerRefs(unitKey, null);
   }, [unitKey, registerRefs]);
 
   const formatted = String(value).padStart(2, '0');
   const clampedInitial = Math.max(0, Math.min(1, initialFraction));
+  const dashOffset = (DIAL_CIRCUMFERENCE * (1 - clampedInitial)).toFixed(2);
+  const initialAngle = (clampedInitial * 360).toFixed(2);
+  const [c1, c2, c3] = DIAL_GRADIENTS[unitKey] ?? DIAL_GRADIENTS.days;
+  const gradId = `no-dial-grad-${unitKey}`;
 
   return (
     <article
-      className={`tc-facet tc-facet--${unitKey}`}
+      className={`orb-dial orb-dial--${unitKey}`}
       aria-label={`${value} ${label.toLowerCase()}`}
     >
-      <div className="tc-facet-inner">
-        <div className="tc-facet-aura" aria-hidden="true" />
+      <div className="orb-dial-core" aria-hidden="true" />
+      <svg
+        viewBox="0 0 120 120"
+        className="orb-dial-svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={c1} />
+            <stop offset="52%" stopColor={c2} />
+            <stop offset="100%" stopColor={c3} />
+          </linearGradient>
+        </defs>
 
-        <div className="tc-facet-value-wrap">
-          <span
-            className={`tc-facet-number ${formatted.length >= 3 ? 'tc-facet-number--wide' : ''}`}
-            key={`${unitKey}-${formatted}`}
-          >
-            {formatted}
-          </span>
-        </div>
+        {/* Outer precision watch-bezel compass ticks */}
+        <circle
+          cx="60"
+          cy="60"
+          r="57.5"
+          className="orb-dial-ticks"
+        />
 
-        <span className="tc-facet-label">{label}</span>
+        {/* Delicate base track */}
+        <circle
+          cx="60"
+          cy="60"
+          r={DIAL_RADIUS}
+          className="orb-dial-track"
+        />
 
-        <div className="tc-facet-rail" aria-hidden="true">
-          <div
-            ref={fillRef}
-            className="tc-facet-rail-fill"
-            style={{ transform: `scaleX(${clampedInitial.toFixed(4)})` }}
-          />
-          <span
-            ref={beadRef}
-            className="tc-facet-rail-bead"
-            style={{
-              left: `${(clampedInitial * 100).toFixed(3)}%`,
-              opacity: clampedInitial > 0.008 ? 1 : 0,
-            }}
-          />
-        </div>
+        {/* Smooth 60fps progress arc starting at 12 o'clock */}
+        <circle
+          ref={arcRef}
+          cx="60"
+          cy="60"
+          r={DIAL_RADIUS}
+          className="orb-dial-arc"
+          stroke={`url(#${gradId})`}
+          strokeDasharray={DIAL_CIRCUMFERENCE.toFixed(2)}
+          strokeDashoffset={dashOffset}
+          transform="rotate(-90 60 60)"
+        />
+
+        {/* Orbiting pearl-rose comet tip bead */}
+        <g
+          ref={orbitRef}
+          className="orb-dial-orbit"
+          transform={`rotate(${initialAngle} 60 60)`}
+          style={{ opacity: clampedInitial > 0.004 ? 1 : 0 }}
+        >
+          <circle cx="60" cy="9" r="5.4" className="orb-dial-bead-halo" />
+          <circle cx="60" cy="9" r="2.7" className="orb-dial-bead" />
+        </g>
+
+        {/* Inner whisper hairline ring */}
+        <circle cx="60" cy="60" r="43.5" className="orb-dial-inner-ring" />
+      </svg>
+
+      <div className="orb-dial-readout">
+        <span
+          className={`orb-dial-number ${formatted.length >= 3 ? 'orb-dial-number--wide' : ''}`}
+          key={`${unitKey}-${formatted}`}
+        >
+          {formatted}
+        </span>
+        <span className="orb-dial-rule" aria-hidden="true" />
+        <span className="orb-dial-label">{label}</span>
       </div>
     </article>
   );
@@ -180,7 +264,7 @@ function TimeFacet({ unitKey, label, value, initialFraction, registerRefs }) {
  */
 export default function BirthdayReveal({
   sealMonogram = 'PB',
-  sealLabel = 'I LOVE YOU ALAGU KUTTY',
+  sealLabel = 'I LOVE YOU HERMY PAPA...',
   headingEmoji = '😘',
 } = {}) {
   const [remaining, setRemaining] = useState(() => getRemainingMs());
@@ -238,7 +322,7 @@ export default function BirthdayReveal({
       (['days', 'hours', 'minutes', 'seconds']).forEach((key) => {
         const entry = map[key];
         if (entry) {
-          applyFacetProgress(entry.fill, entry.bead, fractions[key]);
+          applyDialProgress(entry.arc, entry.orbit, fractions[key]);
         }
       });
     };
@@ -404,8 +488,59 @@ export default function BirthdayReveal({
 
   return (
     <>
-      {/* Responsive Moonlit Sapphire Backdrop (Landscape / Portrait) */}
+      {/* Responsive Noir Orchid Couple Backdrop + Rich Romantic Surrounding Scene */}
       <div className="tc-backdrop" aria-hidden="true">
+        {/* Layer 1: Full-bleed romantic orchid cloud & lake horizon filling empty sides */}
+        <img
+          key={isPortrait ? 'ambient-portrait' : 'ambient-landscape'}
+          src={isPortrait ? ambientPortraitBg : ambientLandscapeBg}
+          alt=""
+          referrerPolicy="no-referrer"
+          className="tc-backdrop-ambient"
+          decoding="async"
+        />
+
+        {/* Layer 2: Soft glowing rose & lilac nebula aura clouds on left & right */}
+        <div className="tc-backdrop-nebula" />
+
+        {/* Layer 3: Dreamy drifting blush-rose & amethyst bokeh orbs */}
+        <div className="tc-backdrop-bokeh">
+          {AMBIENT_BOKEH.map((orb) => (
+            <span
+              key={orb.id}
+              className="tc-bokeh-orb"
+              style={{
+                left: orb.left,
+                top: orb.top,
+                width: `${orb.size}px`,
+                height: `${orb.size}px`,
+                background: `radial-gradient(circle, ${orb.color} 0%, transparent 72%)`,
+                animationDelay: orb.delay,
+                animationDuration: orb.duration,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Layer 4: Delicate twinkling side starfield */}
+        <div className="tc-backdrop-stars">
+          {AMBIENT_STARS.map((star) => (
+            <span
+              key={star.id}
+              className="tc-side-star"
+              style={{
+                left: star.left,
+                top: star.top,
+                width: `${star.size}px`,
+                height: `${star.size}px`,
+                animationDelay: star.delay,
+                animationDuration: star.duration,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Layer 5: Full-lit kissing & embracing couple (calves extend naturally behind timer) */}
         <img
           key={isPortrait ? 'reveal-portrait' : 'reveal-landscape'}
           src={isPortrait ? midnightPortraitBackdrop : midnightLandscapeBackdrop}
@@ -423,15 +558,15 @@ export default function BirthdayReveal({
         className="ms-reveal-stage tc-stage"
         aria-label="Midnight Surprise Birthday Countdown"
       >
-        {/* Romantic Header — PB Monogram · Dedication · Poetic Heading */}
+        {/* Romantic Header — Twin-Arc PB Crest · Sleek Dedication Line · Poetic Heading */}
         <header className="tc-header">
           <span className="tc-badge-monogram" aria-hidden="true">
             <span className="tc-badge-orbit" />
             {sealMonogram === 'PB' ? (
               <PBHeartLogo
                 className="tc-pb-logo"
-                primaryColor="#FFF8EE"
-                accentColor="#FFD494"
+                primaryColor="#FFF2F7"
+                accentColor="#FF7EB3"
               />
             ) : (
               sealMonogram
@@ -439,18 +574,20 @@ export default function BirthdayReveal({
           </span>
 
           <p className="tc-dedication">
-            {sealLabel.includes('...') ? (
-              <>
-                {sealLabel.slice(0, sealLabel.indexOf('...'))}
-                <span className="tc-tight-tail">
-                  {renderWithTrailingEmoji(
-                    sealLabel.slice(sealLabel.indexOf('...')).replace(/\s+/g, '')
-                  )}
-                </span>
-              </>
-            ) : (
-              renderWithTrailingEmoji(sealLabel)
-            )}
+            <span className="tc-dedication-text">
+              {sealLabel.includes('...') ? (
+                <>
+                  {sealLabel.slice(0, sealLabel.indexOf('...'))}
+                  <span className="tc-tight-tail">
+                    {renderWithTrailingEmoji(
+                      sealLabel.slice(sealLabel.indexOf('...')).replace(/\s+/g, '')
+                    )}
+                  </span>
+                </>
+              ) : (
+                renderWithTrailingEmoji(sealLabel)
+              )}
+            </span>
           </p>
 
           <h1 className="tc-title">
@@ -530,12 +667,12 @@ export default function BirthdayReveal({
             </button>
           </div>
 
-          {/* Redesigned Unified Frosted Moon-Glass Chronograph Dock */}
-          <div className="tc-chrono-dock" aria-label="Time remaining">
-            <span className="tc-chrono-sheen" aria-hidden="true" />
+          {/* Completely Remodeled Haute-Horlogerie Orbital Ring Chronograph */}
+          <div className="orb-chrono-rail" aria-label="Time remaining">
+            <span className="orb-meridian" aria-hidden="true" />
             {facetConfigs.map((cfg, idx) => (
               <Fragment key={cfg.unitKey}>
-                <TimeFacet
+                <OrbitalDial
                   unitKey={cfg.unitKey}
                   label={cfg.label}
                   value={cfg.value}
@@ -543,7 +680,7 @@ export default function BirthdayReveal({
                   registerRefs={registerFacetRefs}
                 />
                 {idx < facetConfigs.length - 1 && (
-                  <span className="tc-facet-divider" aria-hidden="true">
+                  <span className="orb-link" aria-hidden="true">
                     <svg viewBox="0 0 24 22" className="tc-divider-heart">
                       <path d="M12 20.2 C12 20.2, 2.2 13.7, 2.2 7.2 C2.2 3.8, 4.8 1.5, 7.9 1.5 C9.8 1.5, 11.4 2.5, 12 4.1 C12.6 2.5, 14.2 1.5, 16.1 1.5 C19.2 1.5, 21.8 3.8, 21.8 7.2 C21.8 13.7, 12 20.2, 12 20.2 Z" />
                     </svg>

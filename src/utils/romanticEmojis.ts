@@ -1,13 +1,15 @@
 /**
  * Romantic emoji pool for all NON-wish texts (no fire emojis).
- * Persists the last visit's picks in localStorage so every time the
- * website is opened again, every single label gets a fresh emoji,
- * and no two labels share the same emoji in the same visit.
+ * `outerTitle` is permanently fixed to '😍' (heart-eyes emoji) and never shuffled.
+ * All other non-wish labels persist their last visit's picks in localStorage so
+ * every visit gives each label a fresh, unique emoji (never duplicating '😍').
  */
-const STORAGE_KEY = 'p6-last-nonwish-emojis';
+const STORAGE_KEY = 'p7-last-nonwish-emojis';
+
+export const FIXED_OUTER_TITLE_EMOJI = '😍';
 
 export const ROMANTIC_EMOJI_POOL = [
-  '🥰', '😘', '💞', '😍', '💗', '💓',
+  '🥰', '😘', '💞', '💗', '💓',
   '💖', '💕', '💘', '💝', '💋', '❤️',
 ] as const;
 
@@ -20,8 +22,7 @@ export interface NonWishEmojis {
   revealHeading: string;
 }
 
-const KEYS: (keyof NonWishEmojis)[] = [
-  'outerTitle',
+const SHUFFLED_KEYS: Exclude<keyof NonWishEmojis, 'outerTitle'>[] = [
   'outerCaption',
   'openButton',
   'cardLove',
@@ -60,10 +61,17 @@ function shuffle<T>(items: readonly T[]): T[] {
 
 export function pickFreshNonWishEmojis(): NonWishEmojis {
   const prev = readPrevious();
-  const used = new Set<string>();
-  const result = {} as NonWishEmojis;
+  const used = new Set<string>([FIXED_OUTER_TITLE_EMOJI]);
+  const result: NonWishEmojis = {
+    outerTitle: FIXED_OUTER_TITLE_EMOJI,
+    outerCaption: ROMANTIC_EMOJI_POOL[0],
+    openButton: ROMANTIC_EMOJI_POOL[1],
+    cardLove: ROMANTIC_EMOJI_POOL[2],
+    revealLove: ROMANTIC_EMOJI_POOL[3],
+    revealHeading: ROMANTIC_EMOJI_POOL[4],
+  };
 
-  for (const key of KEYS) {
+  for (const key of SHUFFLED_KEYS) {
     const shuffled = shuffle(ROMANTIC_EMOJI_POOL);
     const chosen =
       shuffled.find((emoji) => !used.has(emoji) && emoji !== prev[key]) ??

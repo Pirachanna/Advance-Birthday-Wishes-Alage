@@ -2,30 +2,44 @@ import { useEffect, useRef, useState } from 'react';
 import AtmosphereLayer from './AtmosphereLayer.jsx';
 import PBHeartLogo from '../PBHeartLogo.tsx';
 import { playBoxRevealChime, playRibbonChime } from './giftChime.js';
-import GIFTBOX_BACKDROP_SRC from '../../assets/images/amber_bg_landscape.jpg';
-import GIFTBOX_BACKDROP_PORTRAIT_SRC from '../../assets/images/amber_bg_portrait.jpg';
+import GIFTBOX_BACKDROP_SRC from '../../assets/images/orchid_bg_landscape.jpg';
+import GIFTBOX_BACKDROP_PORTRAIT_SRC from '../../assets/images/orchid_bg_portrait.jpg';
 import './GiftBox.css';
 
 const RISING_SPARKLES = [
-  { x: '-148px', y: '-190px', size: 4.5, delay: '0.04s', color: '#FFF6E6' },
-  { x: '132px', y: '-206px', size: 4, delay: '0.1s', color: '#FFD49A' },
-  { x: '-78px', y: '-252px', size: 5.5, delay: '0.16s', color: '#FFE4B5' },
+  { x: '-148px', y: '-190px', size: 4.5, delay: '0.04s', color: '#FFF4FA' },
+  { x: '132px', y: '-206px', size: 4, delay: '0.1s', color: '#FF9AC6' },
+  { x: '-78px', y: '-252px', size: 5.5, delay: '0.16s', color: '#E8BEFF' },
   { x: '72px', y: '-234px', size: 4, delay: '0.08s', color: '#FFFFFF' },
-  { x: '-18px', y: '-276px', size: 5, delay: '0.2s', color: '#F2B874' },
-  { x: '28px', y: '-196px', size: 3.5, delay: '0.14s', color: '#FFF0D8' },
-  { x: '-110px', y: '-152px', size: 4, delay: '0.26s', color: '#E8A388' },
-  { x: '112px', y: '-160px', size: 4, delay: '0.2s', color: '#F4BE82' },
+  { x: '-18px', y: '-276px', size: 5, delay: '0.2s', color: '#FF70AD' },
+  { x: '28px', y: '-196px', size: 3.5, delay: '0.14s', color: '#FFE8F4' },
+  { x: '-110px', y: '-152px', size: 4, delay: '0.26s', color: '#D8A2FF' },
+  { x: '112px', y: '-160px', size: 4, delay: '0.2s', color: '#FF8BC0' },
   { x: '-46px', y: '-212px', size: 3.5, delay: '0.28s', color: '#FFFFFF' },
-  { x: '52px', y: '-258px', size: 4.5, delay: '0.22s', color: '#FFE4B5' },
-  { x: '-158px', y: '-134px', size: 3, delay: '0.32s', color: '#F7C992' },
-  { x: '154px', y: '-140px', size: 3.5, delay: '0.28s', color: '#E8A878' },
-  { x: '0px', y: '-224px', size: 4, delay: '0.12s', color: '#FFF8EE' },
-  { x: '-94px', y: '-268px', size: 3, delay: '0.24s', color: '#E8A388' },
+  { x: '52px', y: '-258px', size: 4.5, delay: '0.22s', color: '#FFD4EA' },
+  { x: '-158px', y: '-134px', size: 3, delay: '0.32s', color: '#E6B8FF' },
+  { x: '154px', y: '-140px', size: 3.5, delay: '0.28s', color: '#FF99C8' },
+  { x: '0px', y: '-224px', size: 4, delay: '0.12s', color: '#FFF8FC' },
+  { x: '-94px', y: '-268px', size: 3, delay: '0.24s', color: '#F0B6FF' },
 ];
 
+function renderIsolatedEmoji(text) {
+  if (!text) return text;
+  const match = text.match(
+    /^(.*?)(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)$/u
+  );
+  if (!match) return text;
+  return (
+    <>
+      {match[1]}
+      <span style={{ letterSpacing: 0, fontStyle: 'normal' }}>{match[2]}</span>
+    </>
+  );
+}
+
 /**
- * Shared SVG gradient definitions for the couture 2-loop champagne-gold &
- * burnished-copper silk bow with a faceted amber-topaz clasp brooch.
+ * Shared SVG gradient definitions for the couture 2-loop blush-pearl &
+ * electric rose-orchid silk bow with a faceted rose-diamond clasp brooch.
  */
 function RomanticSilkBowDefs() {
   return (
@@ -36,97 +50,97 @@ function RomanticSilkBowDefs() {
             d="M0 1.5 H3 M1.5 0 V3"
             stroke="#FFFFFF"
             strokeWidth="0.28"
-            strokeOpacity="0.16"
+            strokeOpacity="0.18"
           />
         </pattern>
 
-        {/* Primary front sweeping luminous champagne-gold silk wings */}
+        {/* Primary front sweeping luminous blush-pearl & rose-magenta silk wings */}
         <linearGradient id="p6-wing-front-l" x1="10%" y1="6%" x2="90%" y2="96%">
-          <stop offset="0%" stopColor="#FFF8EB" />
-          <stop offset="24%" stopColor="#F8E4C2" />
-          <stop offset="56%" stopColor="#DEB070" />
-          <stop offset="84%" stopColor="#A66A36" />
-          <stop offset="100%" stopColor="#4F2612" />
+          <stop offset="0%" stopColor="#FFF5FA" />
+          <stop offset="24%" stopColor="#FFD2E6" />
+          <stop offset="56%" stopColor="#E568A2" />
+          <stop offset="84%" stopColor="#9A2660" />
+          <stop offset="100%" stopColor="#3B0D2B" />
         </linearGradient>
         <linearGradient id="p6-wing-front-r" x1="90%" y1="6%" x2="10%" y2="96%">
-          <stop offset="0%" stopColor="#FFF8EB" />
-          <stop offset="24%" stopColor="#F6E0BC" />
-          <stop offset="56%" stopColor="#D8A868" />
-          <stop offset="84%" stopColor="#9E6230" />
-          <stop offset="100%" stopColor="#492210" />
+          <stop offset="0%" stopColor="#FFF5FA" />
+          <stop offset="24%" stopColor="#FFCEE3" />
+          <stop offset="56%" stopColor="#DE5F9A" />
+          <stop offset="84%" stopColor="#92225A" />
+          <stop offset="100%" stopColor="#360B27" />
         </linearGradient>
 
-        {/* Deep mahogany-bronze back & hollow silk folds */}
+        {/* Deep plum-orchid back & hollow silk folds */}
         <linearGradient id="p6-wing-back-l" x1="6%" y1="0%" x2="94%" y2="100%">
-          <stop offset="0%" stopColor="#F6DCB4" />
-          <stop offset="40%" stopColor="#C88D4E" />
-          <stop offset="78%" stopColor="#7A4122" />
-          <stop offset="100%" stopColor="#32140C" />
+          <stop offset="0%" stopColor="#F9C5DF" />
+          <stop offset="40%" stopColor="#BA4A88" />
+          <stop offset="78%" stopColor="#611B48" />
+          <stop offset="100%" stopColor="#22081F" />
         </linearGradient>
         <linearGradient id="p6-wing-back-r" x1="94%" y1="0%" x2="6%" y2="100%">
-          <stop offset="0%" stopColor="#F6DCB4" />
-          <stop offset="40%" stopColor="#C28648" />
-          <stop offset="78%" stopColor="#723B1E" />
-          <stop offset="100%" stopColor="#2C110A" />
+          <stop offset="0%" stopColor="#F9C5DF" />
+          <stop offset="40%" stopColor="#B24280" />
+          <stop offset="78%" stopColor="#581741" />
+          <stop offset="100%" stopColor="#1D061B" />
         </linearGradient>
 
         <linearGradient id="p6-wing-hollow-l" x1="0%" y1="15%" x2="100%" y2="85%">
-          <stop offset="0%" stopColor="#6D321D" />
-          <stop offset="50%" stopColor="#38150E" />
-          <stop offset="100%" stopColor="#1B0907" />
+          <stop offset="0%" stopColor="#581542" />
+          <stop offset="50%" stopColor="#2B0924" />
+          <stop offset="100%" stopColor="#130412" />
         </linearGradient>
         <linearGradient id="p6-wing-hollow-r" x1="100%" y1="15%" x2="0%" y2="85%">
-          <stop offset="0%" stopColor="#6D321D" />
-          <stop offset="50%" stopColor="#38150E" />
-          <stop offset="100%" stopColor="#1B0907" />
+          <stop offset="0%" stopColor="#581542" />
+          <stop offset="50%" stopColor="#2B0924" />
+          <stop offset="100%" stopColor="#130412" />
         </linearGradient>
 
-        {/* Champagne-gold specular sheen */}
+        {/* Rose-pearl specular sheen */}
         <linearGradient id="p6-silk-sheen" x1="0%" y1="0%" x2="100%" y2="70%">
-          <stop offset="0%" stopColor="#FFFBF2" stopOpacity="0.92" />
-          <stop offset="44%" stopColor="#F7DCB0" stopOpacity="0.48" />
-          <stop offset="100%" stopColor="#9E622E" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FFF8FC" stopOpacity="0.94" />
+          <stop offset="44%" stopColor="#FBC4E2" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="#9E2B6B" stopOpacity="0" />
         </linearGradient>
 
-        {/* Graceful swallowtail silk streamers with warm gold piping */}
+        {/* Graceful swallowtail silk streamers with rose-silver piping */}
         <linearGradient id="p6-tail-silk-l" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#66311A" />
-          <stop offset="18%" stopColor="#D6995C" />
-          <stop offset="50%" stopColor="#FCF0DA" />
-          <stop offset="82%" stopColor="#C8874A" />
-          <stop offset="100%" stopColor="#562814" />
+          <stop offset="0%" stopColor="#4F153C" />
+          <stop offset="18%" stopColor="#D65292" />
+          <stop offset="50%" stopColor="#FFE6F2" />
+          <stop offset="82%" stopColor="#C44282" />
+          <stop offset="100%" stopColor="#421032" />
         </linearGradient>
         <linearGradient id="p6-tail-silk-r" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#562814" />
-          <stop offset="18%" stopColor="#C8874A" />
-          <stop offset="50%" stopColor="#FCF0DA" />
-          <stop offset="82%" stopColor="#D6995C" />
-          <stop offset="100%" stopColor="#66311A" />
+          <stop offset="0%" stopColor="#421032" />
+          <stop offset="18%" stopColor="#C44282" />
+          <stop offset="50%" stopColor="#FFE6F2" />
+          <stop offset="82%" stopColor="#D65292" />
+          <stop offset="100%" stopColor="#4F153C" />
         </linearGradient>
         <linearGradient id="p6-tail-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#1F0907" stopOpacity="0.82" />
-          <stop offset="22%" stopColor="#421810" stopOpacity="0.3" />
-          <stop offset="100%" stopColor="#421810" stopOpacity="0" />
+          <stop offset="0%" stopColor="#18051A" stopOpacity="0.84" />
+          <stop offset="22%" stopColor="#380E32" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#380E32" stopOpacity="0" />
         </linearGradient>
 
-        {/* Center silk knot + glowing amber-champagne diamond brooch */}
+        {/* Center silk knot + glowing rose-diamond brooch */}
         <linearGradient id="p6-knot-silk" x1="8%" y1="0%" x2="92%" y2="100%">
-          <stop offset="0%" stopColor="#66311A" />
-          <stop offset="26%" stopColor="#D99B5C" />
-          <stop offset="50%" stopColor="#FFF6E6" />
-          <stop offset="76%" stopColor="#C8874A" />
-          <stop offset="100%" stopColor="#4E2412" />
+          <stop offset="0%" stopColor="#52163E" />
+          <stop offset="26%" stopColor="#DB5998" />
+          <stop offset="50%" stopColor="#FFF5FA" />
+          <stop offset="76%" stopColor="#C44482" />
+          <stop offset="100%" stopColor="#3C0E2E" />
         </linearGradient>
         <radialGradient id="p6-pearl-gem" cx="34%" cy="28%" r="72%">
-          <stop offset="0%" stopColor="#FFFDF8" />
-          <stop offset="40%" stopColor="#FCE9C8" />
-          <stop offset="74%" stopColor="#E6AE68" />
-          <stop offset="100%" stopColor="#8A4820" />
+          <stop offset="0%" stopColor="#FFFDFE" />
+          <stop offset="40%" stopColor="#FFD6EA" />
+          <stop offset="74%" stopColor="#EA5C9B" />
+          <stop offset="100%" stopColor="#6D1647" />
         </radialGradient>
         <linearGradient id="p6-brooch-bezel" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFFBF2" />
-          <stop offset="48%" stopColor="#F8DAA8" />
-          <stop offset="100%" stopColor="#B87238" />
+          <stop offset="0%" stopColor="#FFF8FC" />
+          <stop offset="48%" stopColor="#FFC8E2" />
+          <stop offset="100%" stopColor="#A63472" />
         </linearGradient>
 
         <clipPath id="p6-knot-pill-clip">
@@ -329,8 +343,8 @@ export default function GiftBox({
                   <defs>
                     <linearGradient id="p6-orn-heart-gold" x1="15%" y1="0%" x2="85%" y2="100%">
                       <stop offset="0%" stopColor="#FFFFFF" />
-                      <stop offset="48%" stopColor="#FFE0AD" />
-                      <stop offset="100%" stopColor="#C87A3A" />
+                      <stop offset="48%" stopColor="#FFB0D4" />
+                      <stop offset="100%" stopColor="#C8286E" />
                     </linearGradient>
                   </defs>
                   <path
@@ -342,7 +356,7 @@ export default function GiftBox({
                 <span className="p6-ornament-line" />
               </div>
               {eyebrow && <p className="ms-gift-eyebrow">{eyebrow}</p>}
-              {title && <h1 className="ms-gift-title">{title}</h1>}
+              {title && <h1 className="ms-gift-title">{renderIsolatedEmoji(title)}</h1>}
             </div>
           )}
 
@@ -392,8 +406,8 @@ export default function GiftBox({
                     {sealMonogram === 'PB' ? (
                       <PBHeartLogo
                         className="ms-pb-logo ms-pb-logo--card"
-                        primaryColor="#FFF8EE"
-                        accentColor="#FFD494"
+                        primaryColor="#FFF2F7"
+                        accentColor="#FF7EB3"
                       />
                     ) : (
                       sealMonogram
@@ -480,8 +494,8 @@ export default function GiftBox({
                           <span className="p6-medallion-ring" />
                           <PBHeartLogo
                             className="ms-pb-logo ms-pb-logo--box"
-                            primaryColor="#FFF8EE"
-                            accentColor="#FFD494"
+                            primaryColor="#FFF2F7"
+                            accentColor="#FF7EB3"
                             outerStrokeWidth={4.2}
                           />
                         </div>
@@ -688,7 +702,7 @@ export default function GiftBox({
                             />
                             <path
                               d="M148 53 Q125 47 104 46 M148 59 Q124 60 100 62"
-                              stroke="#52260F"
+                              stroke="#420E32"
                               strokeWidth="1.2"
                               strokeLinecap="round"
                               fill="none"
@@ -726,7 +740,7 @@ export default function GiftBox({
                             />
                             <path
                               d="M8 53 Q31 47 52 46 M8 59 Q32 60 56 62"
-                              stroke="#52260F"
+                              stroke="#420E32"
                               strokeWidth="1.2"
                               strokeLinecap="round"
                               fill="none"
@@ -752,14 +766,14 @@ export default function GiftBox({
                               <rect x="10" y="0" width="40" height="54" fill="url(#p6-silk-weave)" />
                               <path
                                 d="M10 18 Q30 28 50 14"
-                                stroke="#52260F"
+                                stroke="#420E32"
                                 strokeWidth="1.25"
                                 fill="none"
                                 opacity="0.42"
                               />
                               <path
                                 d="M10 34 Q30 26 50 38"
-                                stroke="#52260F"
+                                stroke="#420E32"
                                 strokeWidth="1.15"
                                 fill="none"
                                 opacity="0.38"
@@ -809,7 +823,7 @@ export default function GiftBox({
           <div className="ms-gift-footer">
             {stage !== 'opened' && stageCaption && (
               <p key={stage} className="ms-gift-caption">
-                {stageCaption}
+                {renderIsolatedEmoji(stageCaption)}
               </p>
             )}
 
@@ -825,8 +839,8 @@ export default function GiftBox({
                     {sealMonogram === 'PB' ? (
                       <PBHeartLogo
                         className="ms-pb-logo ms-pb-logo--button"
-                        primaryColor="#FFF8EE"
-                        accentColor="#FFD494"
+                        primaryColor="#FFF2F7"
+                        accentColor="#FF7EB3"
                         outerStrokeWidth={5.2}
                       />
                     ) : (
@@ -838,7 +852,7 @@ export default function GiftBox({
                       <path d="M12 20.2 C12 20.2, 2.2 13.7, 2.2 7.2 C2.2 3.8, 4.8 1.5, 7.9 1.5 C9.8 1.5, 11.4 2.5, 12 4.1 C12.6 2.5, 14.2 1.5, 16.1 1.5 C19.2 1.5, 21.8 3.8, 21.8 7.2 C21.8 13.7, 12 20.2, 12 20.2 Z" />
                     </svg>
                   </span>
-                  <span className="p6-open-button-text">{buttonLabel}</span>
+                  <span className="p6-open-button-text">{renderIsolatedEmoji(buttonLabel)}</span>
                   <span className="p6-btn-heart p6-btn-heart--end" aria-hidden="true">
                     <svg viewBox="0 0 24 22" className="p6-btn-heart-svg">
                       <path d="M12 20.2 C12 20.2, 2.2 13.7, 2.2 7.2 C2.2 3.8, 4.8 1.5, 7.9 1.5 C9.8 1.5, 11.4 2.5, 12 4.1 C12.6 2.5, 14.2 1.5, 16.1 1.5 C19.2 1.5, 21.8 3.8, 21.8 7.2 C21.8 13.7, 12 20.2, 12 20.2 Z" />

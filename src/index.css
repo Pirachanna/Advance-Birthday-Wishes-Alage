@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Velvet Obsidian, Espresso, Molten Amber, Burnished Copper & Champagne Gold Palette */
-  --mr-black-950: #070403;
-  --mr-black-900: #120906;
-  --mr-burgundy-900: #22110b;
-  --mr-burgundy-800: #381c11;
-  --mr-wine-700: #592e18;
-  --mr-wine-600: #874923;
-  --mr-cherry-500: #b86d35;
-  --mr-cherry-400: #d99559;
-  --mr-rose-gold-300: #e8b88a;
-  --mr-rose-gold-200: #f4d8bc;
-  --mr-champagne-100: #fdf6ec;
-  --mr-champagne-200: #f9ebd8;
-  --mr-champagne-300: #ecc9a0;
-  --mr-warm-pink: #e5a38e;
-  --mr-starlight-gold: #ffe4b5;
+  /* Noir Orchid, Velvet Plum, Electric Rose-Magenta & Pearl Blush-Silver Palette */
+  --mr-black-950: #08030e;
+  --mr-black-900: #12061c;
+  --mr-burgundy-900: #21092e;
+  --mr-burgundy-800: #381142;
+  --mr-wine-700: #63194e;
+  --mr-wine-600: #9d2461;
+  --mr-cherry-500: #d6336c;
+  --mr-cherry-400: #f25c92;
+  --mr-rose-gold-300: #ff9bc0;
+  --mr-rose-gold-200: #ffd0e2;
+  --mr-champagne-100: #fff2f7;
+  --mr-champagne-200: #fde4ef;
+  --mr-champagne-300: #f3c1dc;
+  --mr-warm-pink: #ff85b3;
+  --mr-starlight-gold: #e7c6ff;
 
   --p6-font-display: 'Cormorant Garamond', Georgia, serif;
   --p6-font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --p6-font-crest: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --p6-font-numeral: 'Bodoni Moda', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --p6-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 

@@ -1,21 +1,23 @@
 /* =========================================================
-   VELVET EMBER — OBSIDIAN ARCH MEDALLION CHRONOGRAPH REVEAL
-   Obsidian Noir · Molten Amber · Burnished Copper · Champagne Gold
+   NOIR ORCHID — ARCHED VELVET-GLASS CHRONOGRAPH REVEAL
+   Obsidian Plum · Royal Violet · Electric Rose-Magenta · Blush Pearl
+   Massive hero focus for the passionate kissing & embracing couple
    ========================================================= */
 
 .ms-gift-root:has(.tc-stage) {
-  --mr-black: #070403;
-  --mr-burgundy: #22110b;
-  --mr-wine: #592e18;
-  --mr-cherry: #b86d35;
-  --mr-rose-gold: #e8b88a;
-  --mr-champagne: #ffe4b5;
-  --mr-warm-pink: #e5a38e;
-  --mr-ivory: #fff8ee;
+  --mr-black: #08030e;
+  --mr-burgundy: #21092e;
+  --mr-wine: #63194e;
+  --mr-cherry: #d6336c;
+  --mr-rose-gold: #ff9bc0;
+  --mr-champagne: #ffd4ea;
+  --mr-warm-pink: #ff85b3;
+  --mr-ivory: #fff3f8;
 
   --tc-font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --tc-font-serif: 'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif;
   --tc-font-crest: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --tc-font-numeral: 'Bodoni Moda', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --tc-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   height: 100%;
@@ -28,14 +30,14 @@
   justify-content: flex-start;
   overflow: hidden;
   scrollbar-width: none;
-  padding: clamp(0.6rem, 1.8vh, 1.35rem) clamp(0.75rem, 3vw, 2.2rem)
-    max(0.7rem, env(safe-area-inset-bottom));
+  padding: clamp(0.46rem, 1.3vh, 1.05rem) clamp(0.7rem, 2.8vw, 2rem)
+    max(0.55rem, env(safe-area-inset-bottom));
   background: var(--mr-black);
   color: var(--mr-ivory);
 }
 
 /* =========================================================
-   FULL-SCREEN RESPONSIVE MOLTEN AMBER MOONLIT BACKDROP
+   FULL-SCREEN RESPONSIVE NOIR ORCHID COUPLE HERO BACKDROP
    ========================================================= */
 
 .tc-backdrop {
@@ -49,7 +51,12 @@
   min-height: 100dvh;
   z-index: 1;
   overflow: hidden;
-  background: #070403;
+  background: radial-gradient(
+    ellipse 90% 72% at 50% 44%,
+    #2e0e38 0%,
+    #140620 56%,
+    #08030e 100%
+  );
   animation: tcBackdropEnter 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -62,41 +69,123 @@
   }
 }
 
-.tc-backdrop-img {
+/* Full-bleed romantic orchid cloud & lake reflection backdrop filling sides */
+.tc-backdrop-ambient {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  max-width: none;
   object-fit: cover;
-  object-position: 50% 48%;
-  filter: saturate(1.08) contrast(1.05) brightness(1);
-  will-change: transform;
-  animation: mrBackdropDrift 28s ease-in-out infinite alternate;
+  object-position: 50% 56%;
+  opacity: 0.78;
+  filter: saturate(1.22) contrast(1.06) brightness(0.92) blur(1.2px);
+  transform: scale(1.05);
 }
 
-@media (orientation: portrait) {
-  .tc-backdrop-img {
-    object-position: 50% 48%;
+/* Rich rose-magenta & royal-lilac aurora glow clouds filling left & right sides */
+.tc-backdrop-nebula {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 52% at 10% 34%, rgba(226, 62, 138, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 50% at 90% 32%, rgba(212, 72, 152, 0.26) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 46% at 16% 74%, rgba(138, 44, 186, 0.28) 0%, transparent 74%),
+    radial-gradient(ellipse 50% 48% at 86% 76%, rgba(154, 48, 178, 0.26) 0%, transparent 74%);
+  animation: tcNebulaBreath 14s ease-in-out infinite alternate;
+}
+
+@keyframes tcNebulaBreath {
+  0% {
+    opacity: 0.78;
+    transform: scale(1);
   }
+  100% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* Dreamy drifting bokeh orbs */
+.tc-backdrop-bokeh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tc-bokeh-orb {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(8px);
+  animation: tcBokehDrift 11s ease-in-out infinite alternate;
+}
+
+@keyframes tcBokehDrift {
+  0% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) translateY(0px) scale(0.92);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) translateY(-16px) scale(1.14);
+  }
+}
+
+/* Twinkling side starfield */
+.tc-backdrop-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.tc-side-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff4fa;
+  box-shadow:
+    0 0 8px rgba(255, 198, 232, 0.95),
+    0 0 16px rgba(232, 92, 168, 0.65);
+  animation: msAmbientTwinkle 4.2s ease-in-out infinite;
+}
+
+/* Desktop/landscape: full couple grounded naturally so knees sit just above wish bar
+   and below-knee calves/ankles extend right BEHIND the wish ribbon & orbital timer */
+.tc-backdrop-img {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: cover;
+  object-position: 50% 34%;
+  filter: saturate(1.08) contrast(1.05) brightness(1.06);
+  will-change: transform;
+  /* Softly feather side edges so the lush orchid clouds/lake blend right around the moon */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 10%, #000 26%, #000 74%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
+  mask-image:
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 10%, #000 26%, #000 74%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
+  animation: mrBackdropDrift 28s ease-in-out infinite alternate;
 }
 
 @keyframes mrBackdropDrift {
   0% {
-    transform: scale(1);
+    transform: translateX(-50%) scale(1);
   }
   100% {
-    transform: scale(1.035);
+    transform: translateX(-50%) scale(1.03);
   }
 }
 
 @keyframes mrBackdropDriftMobile {
   0% {
-    transform: scale(1.36);
+    transform: translateX(-50%) scale(1);
   }
   100% {
-    transform: scale(1.41);
+    transform: translateX(-50%) scale(1.03);
   }
 }
 
@@ -105,10 +194,10 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(7, 4, 3, 0.62) 0%,
-    rgba(24, 12, 7, 0.14) 22%,
-    rgba(24, 12, 7, 0.02) 64%,
-    rgba(7, 4, 3, 0.7) 100%
+    rgba(8, 3, 14, 0.44) 0%,
+    rgba(24, 7, 36, 0) 15%,
+    rgba(24, 7, 36, 0) 76%,
+    rgba(8, 3, 14, 0.54) 100%
   );
 }
 
@@ -116,14 +205,14 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 88% 82% at 50% 50%,
-    transparent 50%,
-    rgba(7, 4, 3, 0.48) 100%
+    ellipse 94% 90% at 50% 48%,
+    transparent 64%,
+    rgba(8, 3, 14, 0.36) 100%
   );
 }
 
 /* =========================================================
-   FOREGROUND STAGE — CENTER SAFE-ZONE FOR MOONLIT COUPLE
+   FOREGROUND STAGE — MAXIMUM CLEAR WINDOW FOR KISS & HUG
    ========================================================= */
 
 .ms-reveal-stage.tc-stage {
@@ -131,7 +220,7 @@
   z-index: 20;
   display: flex;
   width: 100%;
-  max-width: 74rem;
+  max-width: 76rem;
   height: 100%;
   max-height: 100%;
   min-height: 0;
@@ -139,7 +228,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem;
+  gap: 0.35rem;
   overflow: hidden;
   scrollbar-width: none;
   animation: tcStageLift 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -157,50 +246,55 @@
 }
 
 /* =========================================================
-   HEADER — ORBITAL AMBER PB MONOGRAM · DEDICATION · POETIC HEADING
+   HEADER — TWIN-ARC PB CREST · HAIRLINE DEDICATION · HEADING
+   Ultra-sleek profile so the kissing couple owns the frame
    ========================================================= */
 
 .tc-header {
   display: flex;
   width: 100%;
-  max-width: min(92vw, 56rem);
+  max-width: min(94vw, 56rem);
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: clamp(0.36rem, 0.85vh, 0.68rem);
-  padding-top: clamp(0.12rem, 0.55vh, 0.4rem);
+  gap: clamp(0.24rem, 0.65vh, 0.48rem);
+  padding-top: clamp(0.06rem, 0.35vh, 0.25rem);
 }
 
 .tc-badge-monogram {
   position: relative;
   display: inline-flex;
-  height: clamp(2.85rem, 4.5vw, 3.55rem);
-  width: clamp(2.85rem, 4.5vw, 3.55rem);
+  height: clamp(2.55rem, 4.1vw, 3.25rem);
+  width: clamp(2.55rem, 4.1vw, 3.25rem);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  padding: 0.4rem;
-  border: 1px solid rgba(255, 222, 168, 0.68);
+  padding: 0.36rem;
+  border: 1px solid rgba(255, 198, 228, 0.65);
   background: radial-gradient(
-    circle at 32% 28%,
-    rgba(116, 58, 24, 0.9) 0%,
-    rgba(44, 20, 10, 0.94) 58%,
-    rgba(14, 7, 4, 0.98) 100%
+    circle at 32% 26%,
+    rgba(134, 30, 96, 0.88) 0%,
+    rgba(50, 14, 58, 0.92) 58%,
+    rgba(14, 5, 24, 0.96) 100%
   );
   box-shadow:
-    0 0 24px rgba(217, 130, 56, 0.42),
-    0 0 38px rgba(255, 214, 148, 0.2),
-    inset 0 1px 0 rgba(255, 244, 222, 0.48);
+    0 0 22px rgba(226, 62, 142, 0.46),
+    0 0 38px rgba(196, 134, 255, 0.24),
+    inset 0 1px 0 rgba(255, 240, 248, 0.5);
 }
 
+/* Unique twin crescent rose-chrome arcs (replaces dashed orbit) */
 .tc-badge-orbit {
   pointer-events: none;
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 1px dashed rgba(255, 216, 158, 0.44);
-  animation: tcOrbitSpin 26s linear infinite;
+  border: 1.25px solid transparent;
+  border-top-color: rgba(255, 174, 218, 0.78);
+  border-bottom-color: rgba(220, 166, 255, 0.64);
+  filter: drop-shadow(0 0 6px rgba(255, 114, 184, 0.6));
+  animation: tcOrbitSpin 20s linear infinite;
 }
 
 @keyframes tcOrbitSpin {
@@ -216,52 +310,67 @@
   width: 100%;
   height: 100%;
   filter:
-    drop-shadow(0 1px 4px rgba(7, 4, 3, 0.92))
-    drop-shadow(0 0 11px rgba(255, 214, 148, 0.48));
+    drop-shadow(0 1px 4px rgba(8, 3, 14, 0.94))
+    drop-shadow(0 0 11px rgba(255, 128, 194, 0.56));
 }
 
+/* Airy editorial hairline dedication ribbon (no heavy pill box) */
 .tc-dedication {
-  margin: clamp(0.4rem, 0.95vh, 0.72rem) 0 clamp(0.26rem, 0.7vh, 0.54rem);
-  padding: 0.22rem 1.15rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 218, 162, 0.28);
-  background: linear-gradient(
-    90deg,
-    rgba(24, 12, 7, 0.28) 0%,
-    rgba(42, 20, 10, 0.54) 50%,
-    rgba(24, 12, 7, 0.28) 100%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  margin: clamp(0.14rem, 0.4vh, 0.28rem) 0 0;
+  width: 100%;
+  max-width: min(92vw, 38rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 1.4vw, 0.85rem);
   font-family: var(--tc-font-crest);
-  font-size: clamp(0.6rem, 0.94vw, 0.8rem);
+  font-size: clamp(0.62rem, 0.98vw, 0.82rem);
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #fff2dc;
+  color: #fff2f8;
   text-shadow:
-    0 1px 12px rgba(7, 4, 3, 0.98),
-    0 0 18px rgba(235, 162, 86, 0.38);
+    0 1px 4px rgba(6, 2, 12, 0.98),
+    0 2px 12px rgba(6, 2, 12, 0.96),
+    0 0 18px rgba(10, 3, 18, 0.92),
+    0 0 22px rgba(242, 84, 160, 0.56);
+}
+
+.tc-dedication::before,
+.tc-dedication::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  max-width: 6.5rem;
+}
+
+.tc-dedication::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 178, 218, 0.72));
+}
+
+.tc-dedication::after {
+  background: linear-gradient(90deg, rgba(255, 178, 218, 0.72), transparent);
 }
 
 .tc-tight-tail {
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   margin-left: 0.04em;
+  white-space: nowrap;
 }
 
 .tc-title {
   margin: 0;
-  max-width: min(88vw, 52rem);
+  max-width: min(90vw, 52rem);
   font-family: var(--tc-font-serif);
-  font-size: clamp(0.94rem, 1.48vw, 1.24rem);
+  font-size: clamp(0.84rem, 1.32vw, 1.12rem);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.28;
   letter-spacing: 0.012em;
-  color: #fff8ee;
+  color: #fff6fa;
   text-wrap: balance;
   text-shadow:
-    0 2px 18px rgba(7, 4, 3, 0.98),
-    0 1px 4px rgba(7, 4, 3, 0.98);
+    0 2px 18px rgba(8, 3, 14, 0.98),
+    0 1px 4px rgba(8, 3, 14, 0.98);
 }
 
 .tc-title-accent-wrap {
@@ -271,10 +380,10 @@
 .tc-title-accent {
   font-style: italic;
   font-weight: 600;
-  color: #ffdfb0;
+  color: #ff9bc8;
   text-shadow:
-    0 2px 14px rgba(7, 4, 3, 0.98),
-    0 0 20px rgba(242, 174, 102, 0.54);
+    0 2px 14px rgba(8, 3, 14, 0.98),
+    0 0 22px rgba(255, 92, 168, 0.68);
 }
 
 .tc-title-emoji {
@@ -286,24 +395,25 @@
 }
 
 /* =========================================================
-   VELVET EMBER OBSERVATORY
-   Sculpted Floating Smoked-Obsidian Medallion Chambers
+   NOIR ORCHID OBSERVATORY
+   Sleek low-profile floating frosted rose-glass sanctuary
    ========================================================= */
 
 .mr-observatory {
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 48rem;
+  max-width: 46rem;
   margin-top: auto;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.45rem, 0.95vh, 0.72rem);
-  padding: 0 clamp(0.35rem, 1.8vw, 1rem) clamp(0.15rem, 0.55vh, 0.45rem);
+  gap: clamp(0.36rem, 0.8vh, 0.62rem);
+  padding: 0 clamp(0.3rem, 1.6vw, 0.9rem) clamp(0.1rem, 0.4vh, 0.35rem);
 }
 
 /* =========================================================
-   SLEEK WISH RIBBON WITH PRESERVED DUAL HEARTBEAT ECG
+   FRAMELESS FLOATING LYRIC WISH RIBBON
+   Sleek open editorial layout + diamond hairline chevron controls
    ========================================================= */
 
 .tc-wish-bar {
@@ -311,41 +421,42 @@
   z-index: 2;
   display: flex;
   width: 100%;
+  max-width: 44rem;
   align-items: center;
-  gap: clamp(0.35rem, 1.1vw, 0.7rem);
-  padding: 0.28rem clamp(0.28rem, 0.8vw, 0.56rem);
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 214, 158, 0.2);
-  background: linear-gradient(
-    90deg,
-    rgba(24, 12, 7, 0.36) 0%,
-    rgba(38, 18, 9, 0.48) 50%,
-    rgba(24, 12, 7, 0.36) 100%
+  gap: clamp(0.45rem, 1.4vw, 0.9rem);
+  padding: 0.16rem clamp(0.18rem, 0.6vw, 0.4rem);
+  border: none;
+  border-radius: 0;
+  background: radial-gradient(
+    ellipse 76% 96% at 50% 50%,
+    rgba(22, 6, 30, 0.44) 0%,
+    rgba(22, 6, 30, 0.16) 56%,
+    transparent 100%
   );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow:
-    0 10px 28px rgba(4, 2, 1, 0.48),
-    inset 0 1px 0 rgba(255, 232, 198, 0.14);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 
+/* Delicate glowing diamond-framed hairline controls */
 .tc-nav-btn {
   display: inline-flex;
-  height: 1.95rem;
-  width: 1.95rem;
+  height: 1.56rem;
+  width: 1.56rem;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 218, 162, 0.36);
-  background: rgba(24, 11, 6, 0.56);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #fff3df;
+  border-radius: 4px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(255, 192, 224, 0.56);
+  background: rgba(34, 8, 42, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff2f8;
   cursor: pointer;
   box-shadow:
-    inset 0 1px 0 rgba(255, 240, 214, 0.26),
-    0 6px 16px rgba(4, 2, 1, 0.5);
+    inset 0 1px 0 rgba(255, 238, 248, 0.28),
+    0 4px 14px rgba(6, 2, 12, 0.56);
   transition:
     transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 220ms ease,
@@ -354,27 +465,28 @@
 }
 
 .tc-nav-btn:hover {
-  transform: scale(1.1);
-  border-color: rgba(255, 228, 184, 0.88);
-  background: rgba(112, 54, 22, 0.72);
+  transform: rotate(45deg) scale(1.12);
+  border-color: rgba(255, 222, 240, 0.98);
+  background: rgba(164, 34, 108, 0.78);
   box-shadow:
-    0 0 20px rgba(242, 174, 102, 0.38),
-    0 6px 20px rgba(4, 2, 1, 0.62);
+    0 0 18px rgba(255, 98, 174, 0.56),
+    0 6px 18px rgba(6, 2, 12, 0.68);
 }
 
 .tc-nav-btn:focus-visible {
-  outline: 2px solid #ffe0ad;
-  outline-offset: 2px;
+  outline: 2px solid #ff9ec8;
+  outline-offset: 4px;
 }
 
 .tc-arrow-icon {
-  height: 0.88rem;
-  width: 0.88rem;
+  height: 0.78rem;
+  width: 0.78rem;
+  transform: rotate(-45deg);
 }
 
 .ms-reveal-message-row.tc-wish-bay {
-  --p6-wish-accent: #ffe0ad;
-  --p6-wish-glow: rgba(242, 174, 102, 0.6);
+  --p6-wish-accent: #ffa8d0;
+  --p6-wish-glow: rgba(255, 98, 174, 0.68);
 
   position: relative;
   flex: 1 1 auto;
@@ -382,26 +494,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.38rem, 1.25vw, 0.78rem);
-  min-height: 2.3rem;
-  padding: 0.14rem 0.36rem;
+  gap: clamp(0.35rem, 1.2vw, 0.75rem);
+  min-height: 2.15rem;
+  padding: 0.1rem 0.32rem;
 }
 
 .ms-reveal-message.tc-wish-text {
   flex: 0 1 auto;
   width: max-content;
-  max-width: min(32rem, calc(100% - 126px));
+  max-width: min(32rem, calc(100% - 120px));
   margin: 0;
   font-family: var(--tc-font-serif);
-  font-size: clamp(1.18rem, 1.94vw, 1.54rem);
+  font-size: clamp(1.1rem, 1.82vw, 1.44rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 1.24;
+  line-height: 1.22;
   text-align: center;
-  color: #fff8ee;
+  color: #fff6fa;
   text-shadow:
-    0 2px 16px rgba(7, 4, 3, 0.98),
-    0 0 20px var(--p6-wish-glow);
+    0 2px 16px rgba(8, 3, 14, 0.98),
+    0 0 22px var(--p6-wish-glow);
   text-wrap: balance;
   opacity: 0;
   transform: translateY(6px);
@@ -465,7 +577,7 @@
   position: relative;
   display: flex;
   flex: 1 1 0;
-  min-width: 2.8rem;
+  min-width: 2.6rem;
   max-width: 9rem;
   align-items: center;
   color: var(--p6-wish-accent);
@@ -486,7 +598,7 @@
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  height: 26px;
+  height: 24px;
   overflow: hidden;
 }
 
@@ -534,7 +646,7 @@
 }
 
 .ms-reveal-heartbeat-wing-pulse {
-  background-color: #fffaf0;
+  background-color: #fff6fc;
   filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px var(--p6-wish-glow))
     drop-shadow(0 0 18px var(--p6-wish-glow));
   clip-path: inset(0 100% 0 0);
@@ -583,8 +695,8 @@
 .ms-reveal-heartbeat-heart {
   display: block;
   flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   overflow: visible;
   filter: drop-shadow(0 0 10px var(--p6-wish-glow));
   animation: tcHeartBlink 1.55s ease-in-out infinite;
@@ -601,7 +713,7 @@
 
 .ms-reveal-heartbeat-trace {
   fill: none;
-  stroke: #fffaf0;
+  stroke: #fff6fc;
   stroke-width: 3.1;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -636,199 +748,211 @@
 }
 
 /* =========================================================
-   SCULPTED FLOATING OBSIDIAN-GLASS MEDALLION CHAMBERS
-   Distinct architectural redesign — 4 arched amber glass pods
+   ORBITAL HAUTE-HORLOGERIE RING CHRONOGRAPH
+   4 floating circular smoked-amethyst dials with compass ticks,
+   60fps SVG progress arcs, orbiting comet beads & meridian thread
    ========================================================= */
 
-.tc-chrono-dock {
+.orb-chrono-rail {
   position: relative;
   z-index: 2;
   display: flex;
   width: 100%;
-  max-width: 44rem;
-  align-items: stretch;
+  max-width: 40rem;
+  align-items: center;
   justify-content: center;
-  gap: clamp(0.28rem, 1vw, 0.72rem);
-  overflow: visible;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  gap: clamp(0.18rem, 1.4vw, 1.05rem);
+  padding: 0.1rem 0;
 }
 
-.tc-chrono-sheen {
-  display: none;
-}
-
-.tc-facet {
-  --tc-chamfer: 15px;
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 1px;
+/* Delicate horizontal glowing meridian connecting all 4 orbital rings */
+.orb-meridian {
+  pointer-events: none;
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
   background: linear-gradient(
-    155deg,
-    rgba(255, 224, 178, 0.72) 0%,
-    rgba(196, 138, 86, 0.26) 50%,
-    rgba(255, 214, 158, 0.58) 100%
+    90deg,
+    transparent 0%,
+    rgba(255, 168, 214, 0.42) 18%,
+    rgba(218, 152, 255, 0.48) 50%,
+    rgba(255, 168, 214, 0.42) 82%,
+    transparent 100%
   );
-  clip-path: polygon(
-    var(--tc-chamfer) 0,
-    calc(100% - var(--tc-chamfer)) 0,
-    100% var(--tc-chamfer),
-    100% calc(100% - var(--tc-chamfer)),
-    calc(100% - var(--tc-chamfer)) 100%,
-    var(--tc-chamfer) 100%,
-    0 calc(100% - var(--tc-chamfer)),
-    0 var(--tc-chamfer)
-  );
-  filter: drop-shadow(0 16px 26px rgba(4, 2, 1, 0.68));
-  transition:
-    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 280ms ease,
-    background 280ms ease;
+  z-index: 0;
 }
 
-.tc-facet-inner {
+.orb-dial {
   position: relative;
+  z-index: 2;
+  width: clamp(4.75rem, 18.8vw, 6.9rem);
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orb-dial:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+/* Translucent smoked-amethyst frosted glass disc */
+.orb-dial-core {
+  position: absolute;
+  inset: 9.5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 24%,
+    rgba(104, 28, 86, 0.62) 0%,
+    rgba(30, 9, 42, 0.74) 56%,
+    rgba(10, 3, 18, 0.88) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 14px 28px rgba(6, 2, 12, 0.74),
+    0 0 24px var(--orb-glow, rgba(255, 108, 180, 0.22)),
+    inset 0 1px 0 rgba(255, 232, 246, 0.28),
+    inset 0 -8px 18px rgba(8, 2, 14, 0.55);
+}
+
+.orb-dial--days {
+  --orb-glow: rgba(255, 188, 224, 0.3);
+  --orb-label: #ffdcf0;
+}
+
+.orb-dial--hours {
+  --orb-glow: rgba(255, 88, 162, 0.32);
+  --orb-label: #ffc0df;
+}
+
+.orb-dial--minutes {
+  --orb-glow: rgba(196, 124, 255, 0.32);
+  --orb-label: #e7c8ff;
+}
+
+.orb-dial--seconds {
+  --orb-glow: rgba(255, 102, 178, 0.4);
+  --orb-label: #ffd0e8;
+}
+
+.orb-dial-svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orb-dial-ticks {
+  fill: none;
+  stroke: rgba(255, 206, 234, 0.36);
+  stroke-width: 1.6;
+  stroke-dasharray: 1.15 10.9;
+  stroke-linecap: round;
+  transform-origin: 60px 60px;
+  animation: tcOrbitSpin 48s linear infinite;
+}
+
+.orb-dial-track {
+  fill: none;
+  stroke: rgba(255, 198, 228, 0.16);
+  stroke-width: 2.6;
+}
+
+.orb-dial-arc {
+  fill: none;
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--orb-glow));
+  will-change: stroke-dashoffset;
+}
+
+.orb-dial-orbit {
+  will-change: transform, opacity;
+}
+
+.orb-dial-bead-halo {
+  fill: var(--orb-glow);
+  filter: blur(2.2px);
+}
+
+.orb-dial-bead {
+  fill: #fff8fc;
+  filter: drop-shadow(0 0 5px #ffffff);
+}
+
+.orb-dial-inner-ring {
+  fill: none;
+  stroke: rgba(255, 214, 238, 0.16);
+  stroke-width: 0.75;
+  stroke-dasharray: 2 3.5;
+}
+
+.orb-dial-readout {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.16rem, 0.4vh, 0.28rem);
-  padding: clamp(0.72rem, 1.55vh, 1.08rem) clamp(0.35rem, 1.2vw, 0.95rem)
-    clamp(0.78rem, 1.65vh, 1.14rem);
-  overflow: hidden;
-  background: linear-gradient(
-    165deg,
-    rgba(58, 30, 16, 0.66) 0%,
-    rgba(24, 12, 8, 0.78) 56%,
-    rgba(10, 5, 4, 0.88) 100%
-  );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  clip-path: polygon(
-    calc(var(--tc-chamfer) - 0.5px) 0,
-    calc(100% - var(--tc-chamfer) + 0.5px) 0,
-    100% calc(var(--tc-chamfer) - 0.5px),
-    100% calc(100% - var(--tc-chamfer) + 0.5px),
-    calc(100% - var(--tc-chamfer) + 0.5px) 100%,
-    calc(var(--tc-chamfer) - 0.5px) 100%,
-    0 calc(100% - var(--tc-chamfer) + 0.5px),
-    0 calc(var(--tc-chamfer) - 0.5px)
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 214, 0.24),
-    inset 0 -1px 0 rgba(235, 162, 86, 0.14);
+  gap: 0.12rem;
+  transform: translateY(1px);
 }
 
-.tc-facet::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: calc(var(--tc-chamfer) + 4px);
-  right: calc(var(--tc-chamfer) + 4px);
-  height: 1.5px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 232, 194, 0.94) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 3;
-}
-
-.tc-facet:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(
-    155deg,
-    rgba(255, 236, 200, 0.92) 0%,
-    rgba(224, 162, 102, 0.48) 50%,
-    rgba(255, 224, 178, 0.82) 100%
-  );
-  filter: drop-shadow(0 18px 32px rgba(4, 2, 1, 0.78))
-    drop-shadow(0 0 14px rgba(235, 174, 102, 0.28));
-}
-
-.tc-facet-aura {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 86% 74% at 50% 42%,
-    var(--tc-facet-aura, rgba(242, 174, 102, 0.18)) 0%,
-    transparent 74%
-  );
-  opacity: 0.62;
-  transition: opacity 280ms ease;
-}
-
-.tc-facet:hover .tc-facet-aura {
-  opacity: 1;
-}
-
-/* Molten ember & champagne unit accents */
-.tc-facet--days {
-  --tc-facet-aura: rgba(255, 230, 188, 0.2);
-  --tc-facet-fill: linear-gradient(90deg, rgba(186, 118, 52, 0.72), #fff6e6);
-  --tc-facet-glow: rgba(255, 224, 168, 0.85);
-  --tc-facet-label: #ffebd0;
-}
-
-.tc-facet--hours {
-  --tc-facet-aura: rgba(235, 148, 72, 0.2);
-  --tc-facet-fill: linear-gradient(90deg, rgba(168, 86, 32, 0.72), #ffd49a);
-  --tc-facet-glow: rgba(242, 168, 92, 0.85);
-  --tc-facet-label: #f8cca0;
-}
-
-.tc-facet--minutes {
-  --tc-facet-aura: rgba(226, 134, 110, 0.2);
-  --tc-facet-fill: linear-gradient(90deg, rgba(154, 68, 56, 0.72), #ffcab8);
-  --tc-facet-glow: rgba(235, 152, 128, 0.84);
-  --tc-facet-label: #f4c2b2;
-}
-
-.tc-facet--seconds {
-  --tc-facet-aura: rgba(255, 206, 128, 0.24);
-  --tc-facet-fill: linear-gradient(90deg, rgba(212, 128, 48, 0.76), #fff0cc);
-  --tc-facet-glow: rgba(255, 212, 138, 0.94);
-  --tc-facet-label: #ffe2b0;
-}
-
-.tc-facet-value-wrap {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: clamp(2.1rem, 4.4vh, 3.15rem);
-}
-
-.tc-facet-number {
-  font-family: var(--tc-font-crest);
-  font-size: clamp(1.9rem, 4vw, 3.1rem);
+.orb-dial-number {
+  font-family: var(--tc-font-numeral);
+  font-size: clamp(1.52rem, 3.35vw, 2.48rem);
   font-weight: 500;
+  font-optical-sizing: auto;
   font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  color: #fffaf2;
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  color: #fff6fb;
   text-shadow:
-    0 2px 16px rgba(7, 4, 3, 0.82),
-    0 0 24px var(--tc-facet-glow);
+    0 2px 12px rgba(8, 3, 14, 0.88),
+    0 0 20px var(--orb-glow);
   animation: tcDigitPop 380ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
 
-.tc-facet-number--wide {
-  font-size: clamp(1.58rem, 3.35vw, 2.55rem);
+.orb-dial-number--wide {
+  font-size: clamp(1.26rem, 2.65vw, 1.96rem);
+}
+
+.orb-dial-rule {
+  width: clamp(1.1rem, 2.8vw, 1.85rem);
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 214, 238, 0.78),
+    transparent
+  );
+  margin: 0.06rem 0 0.08rem;
+}
+
+.orb-dial-label {
+  font-family: var(--tc-font-sans);
+  font-size: clamp(0.38rem, 0.66vw, 0.5rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  color: var(--orb-label);
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(8, 3, 14, 0.96);
 }
 
 @keyframes tcDigitPop {
   0% {
     opacity: 0.62;
-    transform: translateY(5px) scale(0.95);
+    transform: translateY(4px) scale(0.95);
     filter: blur(1px);
   }
   100% {
@@ -838,74 +962,24 @@
   }
 }
 
-.tc-facet-label {
+/* Pulsing rose-orchid micro heart floating on the meridian between dials */
+.orb-link {
   position: relative;
   z-index: 2;
-  font-family: var(--tc-font-sans);
-  font-size: clamp(0.48rem, 0.76vw, 0.58rem);
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  line-height: 1;
-  color: var(--tc-facet-label);
-  text-transform: uppercase;
-  text-shadow: 0 1px 6px rgba(7, 4, 3, 0.94);
-}
-
-/* Silky 60fps molten-gold bottom progress rail inside each chamber */
-.tc-facet-rail {
-  position: relative;
-  z-index: 2;
-  width: min(82%, 6.8rem);
-  height: 2.2px;
-  margin-top: clamp(0.32rem, 0.65vh, 0.48rem);
-  border-radius: 9999px;
-  background: rgba(255, 218, 168, 0.16);
-}
-
-.tc-facet-rail-fill {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: var(--tc-facet-fill);
-  transform-origin: left center;
-  will-change: transform;
-  box-shadow: 0 0 9px var(--tc-facet-glow);
-}
-
-.tc-facet-rail-bead {
-  position: absolute;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: #fff8ee;
-  box-shadow:
-    0 0 8px #ffffff,
-    0 0 16px var(--tc-facet-glow);
-  will-change: left, opacity;
-}
-
-/* Floating warm-gold pulsing heart separator between arch pods */
-.tc-facet-divider {
-  position: relative;
   flex: 0 0 auto;
-  align-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-inline: 0.04rem;
-  background: none;
-  height: auto;
+  padding: 0 0.05rem;
 }
 
 .tc-divider-heart {
-  width: 10px;
-  height: 9px;
+  width: 9.5px;
+  height: 8.5px;
   flex-shrink: 0;
   display: block;
-  fill: #ffdfb0;
-  filter: drop-shadow(0 0 9px rgba(255, 206, 132, 0.95));
+  fill: #ff8dc4;
+  filter: drop-shadow(0 0 10px rgba(255, 92, 168, 0.96));
   animation: tcHeartPulseDivider 1.6s ease-in-out infinite;
 }
 
@@ -914,17 +988,17 @@
   100% {
     opacity: 1;
     transform: scale(1.18);
-    filter: drop-shadow(0 0 12px rgba(255, 232, 188, 1));
+    filter: drop-shadow(0 0 12px rgba(255, 194, 228, 1));
   }
   50% {
     opacity: 0.36;
     transform: scale(0.82);
-    filter: drop-shadow(0 0 3px rgba(235, 162, 86, 0.45));
+    filter: drop-shadow(0 0 3px rgba(232, 74, 152, 0.45));
   }
 }
 
 /* =========================================================
-   MINIMAL CHAMPAGNE TARGET DATE FOOTER
+   MINIMAL ROSE-CHROME TARGET DATE FOOTER
    ========================================================= */
 
 .tc-target-date {
@@ -935,16 +1009,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.56rem;
+  gap: 0.52rem;
   font-family: var(--tc-font-crest);
-  font-size: clamp(0.56rem, 0.9vw, 0.68rem);
+  font-size: clamp(0.55rem, 0.88vw, 0.66rem);
   font-weight: 500;
   letter-spacing: 0.24em;
   line-height: 1.25;
   text-transform: uppercase;
-  color: rgba(255, 240, 218, 0.94);
+  color: rgba(255, 232, 244, 0.94);
   text-align: center;
-  text-shadow: 0 1px 8px rgba(7, 4, 3, 0.98);
+  text-shadow: 0 1px 8px rgba(8, 3, 14, 0.98);
 }
 
 .tc-target-date::before,
@@ -956,25 +1030,25 @@
 }
 
 .tc-target-date::before {
-  background: linear-gradient(90deg, transparent, rgba(255, 214, 152, 0.62));
+  background: linear-gradient(90deg, transparent, rgba(255, 180, 220, 0.66));
 }
 
 .tc-target-date::after {
-  background: linear-gradient(90deg, rgba(255, 214, 152, 0.62), transparent);
+  background: linear-gradient(90deg, rgba(255, 180, 220, 0.66), transparent);
 }
 
 .tc-date-heart {
-  width: 10px;
-  height: 9px;
+  width: 9.5px;
+  height: 8.5px;
   flex-shrink: 0;
   display: block;
-  fill: #ffdfb0;
-  filter: drop-shadow(0 0 8px rgba(255, 206, 132, 0.92));
+  fill: #ff8dc4;
+  filter: drop-shadow(0 0 8px rgba(255, 92, 168, 0.92));
   animation: tcHeartPulseDivider 1.6s ease-in-out infinite;
 }
 
 .tc-date-dot {
-  color: #e8b88a;
+  color: #e6b8ff;
 }
 
 /* =========================================================
@@ -983,98 +1057,17 @@
 
 @media (orientation: landscape) and (min-width: 1024px) {
   .ms-gift-root:has(.tc-stage) {
-    padding-top: clamp(0.5rem, 1.3vh, 0.95rem);
-    padding-bottom: clamp(0.5rem, 1.3vh, 0.95rem);
+    padding-top: clamp(0.4rem, 1.1vh, 0.85rem);
+    padding-bottom: clamp(0.4rem, 1.1vh, 0.85rem);
   }
 
   .tc-stage {
-    max-width: min(94vw, 72rem);
+    max-width: min(94vw, 74rem);
   }
 
   .tc-header {
     max-width: 100%;
-    padding-top: 0.08rem;
-  }
-
-  .tc-badge-monogram {
-    height: 3.15rem;
-    width: 3.15rem;
-  }
-
-  .tc-dedication {
-    font-size: 0.72rem;
-  }
-
-  .tc-title {
-    max-width: 54rem;
-    font-size: clamp(0.92rem, 1.18vw, 1.12rem);
-    line-height: 1.28;
-  }
-
-  .mr-observatory {
-    max-width: 46rem;
-    gap: 0.44rem;
-  }
-
-  .ms-reveal-message-row.tc-wish-bay {
-    min-height: 2.25rem;
-  }
-
-  .ms-reveal-message.tc-wish-text {
-    max-width: min(33rem, calc(100% - 104px));
-    font-size: clamp(1.12rem, 1.46vw, 1.36rem);
-  }
-
-  .ms-reveal-heartbeat {
-    min-width: 2.6rem;
-  }
-
-  .ms-reveal-heartbeat-wing {
-    height: 22px;
-  }
-
-  .ms-reveal-heartbeat-heart {
-    width: 22px;
-    height: 22px;
-  }
-
-  .tc-chrono-dock {
-    max-width: 41rem;
-    gap: 0.65rem;
-  }
-
-  .tc-facet {
-    --tc-chamfer: 15px;
-  }
-
-  .tc-facet-inner {
-    padding: 0.8rem 0.9rem 1.02rem;
-  }
-
-  .tc-facet-number {
-    font-size: clamp(2.05rem, 2.75vw, 2.7rem);
-  }
-
-  .tc-facet-number--wide {
-    font-size: clamp(1.7rem, 2.25vw, 2.2rem);
-  }
-
-  .tc-facet-label {
-    font-size: 0.56rem;
-    letter-spacing: 0.22em;
-  }
-
-  .tc-target-date {
-    font-size: 0.6rem;
-    letter-spacing: 0.22em;
-  }
-}
-
-/* Laptop / shorter desktop heights (1280x720, 1366x768) */
-@media (min-width: 640px) and (max-height: 820px) {
-  .ms-gift-root:has(.tc-stage) {
-    padding-top: 0.42rem;
-    padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+    padding-top: 0.04rem;
   }
 
   .tc-badge-monogram {
@@ -1083,76 +1076,175 @@
   }
 
   .tc-dedication {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
   }
 
   .tc-title {
-    font-size: clamp(0.86rem, 1.24vw, 1.06rem);
+    max-width: 56rem;
+    font-size: clamp(0.88rem, 1.12vw, 1.06rem);
     line-height: 1.24;
   }
 
   .mr-observatory {
-    gap: 0.36rem;
+    max-width: 44rem;
+    gap: 0.4rem;
   }
 
-  .tc-facet {
-    --tc-chamfer: 13px;
+  .ms-reveal-message-row.tc-wish-bay {
+    min-height: 2.1rem;
   }
 
-  .tc-facet-inner {
-    padding: 0.66rem 0.72rem 0.88rem;
+  .ms-reveal-message.tc-wish-text {
+    max-width: min(32rem, calc(100% - 104px));
+    font-size: clamp(1.08rem, 1.38vw, 1.3rem);
   }
 
-  .tc-facet-number {
-    font-size: clamp(1.75rem, 2.65vw, 2.3rem);
+  .ms-reveal-heartbeat {
+    min-width: 2.6rem;
   }
 
-  .tc-facet-number--wide {
-    font-size: clamp(1.46rem, 2.15vw, 1.88rem);
+  .ms-reveal-heartbeat-wing {
+    height: 21px;
+  }
+
+  .ms-reveal-heartbeat-heart {
+    width: 21px;
+    height: 21px;
+  }
+
+  .orb-chrono-rail {
+    max-width: 39rem;
+    gap: 0.85rem;
+  }
+
+  .orb-dial {
+    width: clamp(5.9rem, 7.6vw, 6.7rem);
+  }
+
+  .orb-dial-number {
+    font-size: clamp(2rem, 2.55vw, 2.45rem);
+  }
+
+  .orb-dial-number--wide {
+    font-size: clamp(1.68rem, 2.15vw, 2.05rem);
+  }
+
+  .orb-dial-label {
+    font-size: 0.48rem;
+    letter-spacing: 0.18em;
+  }
+
+  .tc-target-date {
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+  }
+}
+
+/* Laptop / shorter desktop heights (1280x720, 1366x768) */
+@media (min-width: 640px) and (max-height: 820px) {
+  .ms-gift-root:has(.tc-stage) {
+    padding-top: 0.36rem;
+    padding-bottom: max(0.38rem, env(safe-area-inset-bottom));
+  }
+
+  .tc-badge-monogram {
+    height: 2.65rem;
+    width: 2.65rem;
+  }
+
+  .tc-dedication {
+    font-size: 0.66rem;
+  }
+
+  .tc-title {
+    font-size: clamp(0.82rem, 1.18vw, 1rem);
+    line-height: 1.22;
+  }
+
+  .mr-observatory {
+    gap: 0.32rem;
+  }
+
+  .orb-dial {
+    width: clamp(5.1rem, 7vw, 5.95rem);
+  }
+
+  .orb-dial-number {
+    font-size: clamp(1.78rem, 2.3vw, 2.15rem);
+  }
+
+  .orb-dial-number--wide {
+    font-size: clamp(1.5rem, 1.9vw, 1.82rem);
   }
 }
 
 /* Portrait tablets (768x1024, 820x1180) */
 @media (orientation: portrait) and (min-width: 640px) {
   .tc-backdrop-img {
-    object-position: 50% 34%;
+    top: 8%;
+    width: 100%;
+    height: 92%;
+    object-fit: cover;
+    object-position: 50% 44%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
   }
 
   .tc-title {
     max-width: 44rem;
-    font-size: clamp(0.94rem, 1.85vw, 1.18rem);
+    font-size: clamp(0.9rem, 1.72vw, 1.14rem);
   }
 
   .mr-observatory {
     max-width: 42rem;
-    margin-bottom: clamp(0.35rem, 1.2vh, 0.85rem);
+    margin-bottom: clamp(0.3rem, 1vh, 0.75rem);
   }
 }
 
-/* Mobile widths (<= 639px) */
+/* =========================================================
+   MOBILE PORTRAIT — FULL LIT COUPLE GROUNDED NATURALLY
+   Knees visible right above wish ribbon; below-knee legs flow BEHIND timer
+   ========================================================= */
 @media (max-width: 639px) and (orientation: portrait) {
   .tc-backdrop-img {
-    object-position: 50% 42%;
-    transform-origin: 50% 35%;
-    transform: scale(1.36);
+    top: 10%;
+    width: 100%;
+    height: 90%;
+    object-fit: cover;
+    object-position: 50% 48%;
+    transform-origin: 50% 50%;
+    transform: translateX(-50%) scale(1);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
     animation: mrBackdropDriftMobile 28s ease-in-out infinite alternate;
+  }
+
+  /* Feather only extreme top/bottom — keep knees & calves glowing behind dials */
+  .tc-backdrop-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 3, 14, 0.5) 0%,
+      rgba(18, 5, 28, 0) 14%,
+      rgba(18, 5, 28, 0) 78%,
+      rgba(8, 3, 14, 0.56) 100%
+    );
   }
 }
 
 @media (max-width: 639px) {
   .ms-gift-root:has(.tc-stage) {
-    padding: 0.4rem 0.56rem max(0.45rem, env(safe-area-inset-bottom));
+    padding: 0.36rem 0.52rem max(0.42rem, env(safe-area-inset-bottom));
   }
 
   .tc-header {
-    gap: 0.32rem;
-    padding-top: 0.05rem;
+    gap: 0.24rem;
+    padding-top: 0.04rem;
   }
 
   .tc-badge-monogram {
-    height: 2.48rem;
-    width: 2.48rem;
-    padding: 0.24rem;
+    height: 2.3rem;
+    width: 2.3rem;
+    padding: 0.22rem;
   }
 
   .tc-badge-orbit {
@@ -1160,52 +1252,57 @@
   }
 
   .tc-dedication {
-    font-size: 0.54rem;
-    letter-spacing: 0.14em;
-    padding: 0.16rem 0.78rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    gap: 0.4rem;
+  }
+
+  .tc-dedication::before,
+  .tc-dedication::after {
+    max-width: 3rem;
   }
 
   .tc-title {
-    font-size: clamp(0.76rem, 2.9vw, 0.9rem);
-    line-height: 1.24;
+    font-size: clamp(0.7rem, 2.7vw, 0.84rem);
+    line-height: 1.22;
   }
 
   .mr-observatory {
-    padding-inline: 0.08rem;
-    gap: 0.38rem;
+    padding-inline: 0.04rem;
+    gap: 0.32rem;
   }
 
   .tc-wish-bar {
-    gap: 0.3rem;
-    padding: 0.32rem 0.34rem;
-    border-radius: 22px;
+    gap: 0.42rem;
+    padding: 0.14rem 0.22rem;
+    border-radius: 0;
   }
 
   .tc-nav-btn {
-    height: 1.78rem;
-    width: 1.78rem;
+    height: 1.38rem;
+    width: 1.38rem;
   }
 
   .tc-arrow-icon {
-    height: 0.8rem;
-    width: 0.8rem;
+    height: 0.68rem;
+    width: 0.68rem;
   }
 
   .ms-reveal-message-row.tc-wish-bay {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 2.6rem;
-    padding: 0.08rem 0.2rem 0.02rem;
-    gap: 0.14rem;
+    min-height: 2.35rem;
+    padding: 0.04rem 0.16rem 0;
+    gap: 0.1rem;
   }
 
   .ms-reveal-message.tc-wish-text {
     order: 1;
     width: 100%;
     max-width: 100%;
-    font-size: clamp(0.96rem, 3.9vw, 1.14rem);
-    line-height: 1.24;
+    font-size: clamp(0.9rem, 3.65vw, 1.08rem);
+    line-height: 1.22;
   }
 
   .ms-reveal-heartbeat--right {
@@ -1221,91 +1318,84 @@
   }
 
   .ms-reveal-heartbeat-wing {
-    height: 20px;
+    height: 18px;
   }
 
   .ms-reveal-heartbeat-wing-base,
   .ms-reveal-heartbeat-wing-pulse {
-    -webkit-mask-size: 38px 100%;
-    mask-size: 38px 100%;
+    -webkit-mask-size: 36px 100%;
+    mask-size: 36px 100%;
   }
 
   .ms-reveal-heartbeat-heart {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
   }
 
-  .tc-chrono-dock {
-    gap: 0.22rem;
+  .orb-chrono-rail {
+    gap: 0.14rem;
   }
 
-  .tc-facet {
-    --tc-chamfer: 10px;
+  .orb-dial {
+    width: clamp(4.55rem, 20.8vw, 5.2rem);
   }
 
-  .tc-facet-inner {
-    padding: 0.56rem 0.22rem 0.64rem;
-    gap: 0.12rem;
+  .orb-dial-number {
+    font-size: clamp(1.48rem, 6.2vw, 1.88rem);
   }
 
-  .tc-facet-value-wrap {
-    min-height: 1.7rem;
+  .orb-dial-number--wide {
+    font-size: clamp(1.24rem, 5.2vw, 1.56rem);
   }
 
-  .tc-facet-number {
-    font-size: clamp(1.44rem, 5.9vw, 1.98rem);
+  .orb-dial-rule {
+    width: 1.05rem;
+    margin: 0.04rem 0 0.06rem;
   }
 
-  .tc-facet-number--wide {
-    font-size: clamp(1.18rem, 4.9vw, 1.6rem);
-  }
-
-  .tc-facet-label {
-    font-size: clamp(0.39rem, 1.7vw, 0.46rem);
+  .orb-dial-label {
+    font-size: clamp(0.35rem, 1.55vw, 0.43rem);
     letter-spacing: 0.12em;
   }
 
-  .tc-facet-rail {
-    width: 78%;
-    margin-top: 0.26rem;
-  }
-
-  .tc-facet-rail-bead {
-    width: 4.5px;
-    height: 4.5px;
+  .orb-link {
+    padding: 0;
   }
 
   .tc-divider-heart {
-    width: 7px;
-    height: 6.5px;
+    width: 6.5px;
+    height: 6px;
   }
 
   .tc-target-date {
-    font-size: 0.52rem;
+    font-size: 0.5rem;
     letter-spacing: 0.14em;
-    gap: 0.36rem;
+    gap: 0.34rem;
   }
 }
 
 /* Short portrait phones (360x640, 375x667) */
 @media (orientation: portrait) and (max-width: 639px) and (max-height: 700px) {
-  .tc-facet-inner {
-    padding: 0.46rem 0.18rem 0.54rem;
+  .orb-dial {
+    width: clamp(4.2rem, 19.6vw, 4.75rem);
   }
 
-  .tc-facet-number {
-    font-size: clamp(1.32rem, 5.6vw, 1.76rem);
+  .orb-dial-number {
+    font-size: clamp(1.36rem, 5.6vw, 1.68rem);
   }
 
-  .tc-facet-number--wide {
-    font-size: clamp(1.1rem, 4.5vw, 1.42rem);
+  .orb-dial-number--wide {
+    font-size: clamp(1.16rem, 4.8vw, 1.42rem);
   }
 }
 
 /* Very short viewports & landscape phones */
 @media (max-height: 520px) {
   .tc-backdrop-img {
-    object-position: 50% 30%;
+    top: 0%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 34%;
   }
 
   .ms-gift-root:has(.tc-stage) {
@@ -1317,13 +1407,13 @@
   }
 
   .tc-header {
-    gap: 0.22rem;
+    gap: 0.2rem;
     padding-top: 0.04rem;
   }
 
   .tc-badge-monogram {
-    height: 2.15rem;
-    width: 2.15rem;
+    height: 2.1rem;
+    width: 2.1rem;
     padding: 0.16rem;
   }
 
@@ -1334,7 +1424,6 @@
   .tc-dedication {
     font-size: 0.52rem;
     letter-spacing: 0.15em;
-    padding: 0.12rem 0.72rem;
   }
 
   .tc-title {
@@ -1348,13 +1437,13 @@
   }
 
   .tc-nav-btn {
-    width: 1.65rem;
-    height: 1.65rem;
+    width: 1.34rem;
+    height: 1.34rem;
   }
 
   .tc-arrow-icon {
-    height: 0.72rem;
-    width: 0.72rem;
+    height: 0.66rem;
+    width: 0.66rem;
   }
 
   .ms-reveal-message-row.tc-wish-bay {
@@ -1379,34 +1468,21 @@
     height: 18px;
   }
 
-  .tc-facet {
-    --tc-chamfer: 9px;
+  .orb-dial {
+    width: 4.05rem;
   }
 
-  .tc-facet-inner {
-    padding: 0.36rem 0.3rem 0.42rem;
-    gap: 0.08rem;
-  }
-
-  .tc-facet-value-wrap {
-    min-height: 1.45rem;
-  }
-
-  .tc-facet-number {
+  .orb-dial-number {
     font-size: 1.38rem;
   }
 
-  .tc-facet-number--wide {
-    font-size: 1.14rem;
+  .orb-dial-number--wide {
+    font-size: 1.15rem;
   }
 
-  .tc-facet-label {
-    font-size: 0.38rem;
-    letter-spacing: 0.12em;
-  }
-
-  .tc-facet-rail {
-    margin-top: 0.2rem;
+  .orb-dial-label {
+    font-size: 0.34rem;
+    letter-spacing: 0.11em;
   }
 
   .tc-target-date {
@@ -1423,8 +1499,12 @@
   .tc-divider-heart,
   .tc-date-heart,
   .tc-badge-orbit,
+  .orb-dial-ticks,
+  .tc-backdrop-nebula,
+  .tc-bokeh-orb,
+  .tc-side-star,
   .p6-wish-word,
-  .tc-facet-number,
+  .orb-dial-number,
   .ms-reveal-heartbeat-heart {
     animation: none !important;
   }
@@ -1438,8 +1518,7 @@
 
   .ms-reveal-message.tc-wish-text,
   .tc-nav-btn,
-  .tc-facet-aura,
-  .tc-facet {
+  .orb-dial {
     transition-duration: 0.01ms !important;
   }
 }
