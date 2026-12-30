@@ -1,10 +1,10 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import PBHeartLogo from '../PBHeartLogo.tsx';
 import RomanticSilhouettes from '../RomanticSilhouettes.tsx';
-import midnightLandscapeBackdrop from '../../assets/images/orchid_couple_knees.jpg';
-import midnightPortraitBackdrop from '../../assets/images/orchid_couple_knees.jpg';
-import ambientLandscapeBg from '../../assets/images/orchid_bg_landscape.jpg';
-import ambientPortraitBg from '../../assets/images/orchid_bg_portrait.jpg';
+import midnightLandscapeBackdrop from '../../assets/images/emerald_couple_closeup_landscape.jpg';
+import midnightPortraitBackdrop from '../../assets/images/emerald_couple_fulllegs_portrait.jpg';
+import ambientLandscapeBg from '../../assets/images/emerald_bg_landscape.jpg';
+import ambientPortraitBg from '../../assets/images/emerald_bg_portrait.jpg';
 import { buildShuffledWishes } from '../../utils/wishOrder.ts';
 import {
   computeCountdownUnits,
@@ -27,19 +27,19 @@ function pickNextWishLoveEmoji(previousDisplayed, previousForWish) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-/* Noir Orchid palette: Electric Rose, Blush Magenta, Lilac Pearl & Orchid Pink hues */
-const WISH_ACCENT_HUES = [332, 318, 344, 294, 326, 338, 306, 348, 312, 322];
+/* Emerald Velvet palette: Aurora Mint, Jade Teal, Seafoam Pearl & Champagne Gold hues */
+const WISH_ACCENT_HUES = [162, 152, 44, 174, 166, 146, 48, 178, 158, 168];
 
 /* Ambient romantic bokeh orbs & twinkling stars filling the sides around the moon */
 const AMBIENT_BOKEH = [
-  { id: 1, left: '6%', top: '24%', size: 84, color: 'rgba(255, 118, 184, 0.16)', delay: '0s', duration: '11s' },
-  { id: 2, left: '15%', top: '62%', size: 112, color: 'rgba(186, 98, 255, 0.14)', delay: '-3s', duration: '13s' },
-  { id: 3, left: '24%', top: '38%', size: 58, color: 'rgba(255, 192, 224, 0.14)', delay: '-6s', duration: '10s' },
-  { id: 4, left: '84%', top: '22%', size: 96, color: 'rgba(244, 112, 184, 0.16)', delay: '-2s', duration: '12s' },
-  { id: 5, left: '76%', top: '58%', size: 118, color: 'rgba(194, 108, 255, 0.14)', delay: '-5s', duration: '14s' },
-  { id: 6, left: '91%', top: '44%', size: 64, color: 'rgba(255, 206, 232, 0.16)', delay: '-8s', duration: '9.5s' },
-  { id: 7, left: '11%', top: '45%', size: 42, color: 'rgba(255, 146, 202, 0.18)', delay: '-1s', duration: '8.5s' },
-  { id: 8, left: '88%', top: '69%', size: 72, color: 'rgba(232, 92, 168, 0.15)', delay: '-4s', duration: '11.5s' },
+  { id: 1, left: '6%', top: '24%', size: 84, color: 'rgba(72, 224, 189, 0.16)', delay: '0s', duration: '11s' },
+  { id: 2, left: '15%', top: '62%', size: 112, color: 'rgba(242, 202, 116, 0.13)', delay: '-3s', duration: '13s' },
+  { id: 3, left: '24%', top: '38%', size: 58, color: 'rgba(156, 250, 226, 0.14)', delay: '-6s', duration: '10s' },
+  { id: 4, left: '84%', top: '22%', size: 96, color: 'rgba(56, 208, 172, 0.16)', delay: '-2s', duration: '12s' },
+  { id: 5, left: '76%', top: '58%', size: 118, color: 'rgba(245, 212, 134, 0.13)', delay: '-5s', duration: '14s' },
+  { id: 6, left: '91%', top: '44%', size: 64, color: 'rgba(182, 252, 234, 0.15)', delay: '-8s', duration: '9.5s' },
+  { id: 7, left: '11%', top: '45%', size: 42, color: 'rgba(246, 216, 142, 0.16)', delay: '-1s', duration: '8.5s' },
+  { id: 8, left: '88%', top: '69%', size: 72, color: 'rgba(42, 198, 162, 0.15)', delay: '-4s', duration: '11.5s' },
 ];
 
 const AMBIENT_STARS = [
@@ -65,10 +65,10 @@ const DIAL_RADIUS = 51;
 const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS;
 
 const DIAL_GRADIENTS = {
-  days: ['#b9468e', '#ff9ec8', '#fff4f9'],
-  hours: ['#9f1e68', '#ff4d94', '#ffd8eb'],
-  minutes: ['#7630bd', '#c785ff', '#f3e5ff'],
-  seconds: ['#c8216c', '#ff5da2', '#fff0f7'],
+  days: ['#0f7a60', '#58e2bf', '#f3fff9'],
+  hours: ['#9f7224', '#f2ca74', '#fff7e0'],
+  minutes: ['#0d6e66', '#4bdcd0', '#e6fffb'],
+  seconds: ['#b88732', '#f8dc94', '#fffdf2'],
 };
 
 /**
@@ -565,8 +565,8 @@ export default function BirthdayReveal({
             {sealMonogram === 'PB' ? (
               <PBHeartLogo
                 className="tc-pb-logo"
-                primaryColor="#FFF2F7"
-                accentColor="#FF7EB3"
+                primaryColor="#F3FFF9"
+                accentColor="#F2CA74"
               />
             ) : (
               sealMonogram
