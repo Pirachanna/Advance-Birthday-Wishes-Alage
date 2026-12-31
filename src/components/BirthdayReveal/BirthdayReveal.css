@@ -625,8 +625,8 @@
   position: absolute;
   inset: 0;
   background-color: currentColor;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44' viewBox='0 0 60 44'%3E%3Cpath d='M0 22H16L20 18L24 27L29 8L35 28L39 22H60' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44' viewBox='0 0 60 44'%3E%3Cpath d='M0 22H16L20 18L24 27L29 8L35 28L39 22H60' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44' viewBox='0 0 60 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22H16L20 18L24 27L29 8L35 28L39 22H60' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44' viewBox='0 0 60 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22H16L20 18L24 27L29 8L35 28L39 22H60' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   -webkit-mask-repeat: repeat-x;
   mask-repeat: repeat-x;
   -webkit-mask-size: auto 100%;
@@ -701,6 +701,7 @@
   flex: 0 0 auto;
   width: 24px;
   height: 24px;
+  margin-inline: -2px;
   overflow: visible;
   filter: drop-shadow(0 0 10px var(--p6-wish-glow));
   animation: tcHeartBlink 1.55s ease-in-out infinite;
@@ -1318,18 +1319,19 @@
   }
 
   .ms-reveal-heartbeat-wing {
-    height: 18px;
+    height: 20px;
   }
 
   .ms-reveal-heartbeat-wing-base,
   .ms-reveal-heartbeat-wing-pulse {
-    -webkit-mask-size: 36px 100%;
-    mask-size: 36px 100%;
+    -webkit-mask-size: auto 100%;
+    mask-size: auto 100%;
   }
 
   .ms-reveal-heartbeat-heart {
     width: 20px;
     height: 20px;
+    margin-inline: -1.5px;
   }
 
   .orb-chrono-rail {
